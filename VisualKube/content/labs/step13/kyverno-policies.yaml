@@ -1,0 +1,37 @@
+# 실습 파일: labs/step13/kyverno-policies.yaml
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: kubemart-baseline
+spec:
+  background: true                     # 기존 리소스도 감사 보고서에 반영
+  rules:
+    - name: require-requests
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["kubemart-*"]
+      validate:
+        failureAction: Enforce         # 위반 시 생성 거부 (도입 초기에는 Audit 권장)
+        message: "모든 컨테이너에 CPU·메모리 requests가 필요합니다."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  requests:
+                    cpu: "?*"
+                    memory: "?*"
+    - name: disallow-latest-tag
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["kubemart-*"]
+      validate:
+        failureAction: Enforce
+        message: "latest 태그 대신 고정 버전 태그를 사용하세요."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"

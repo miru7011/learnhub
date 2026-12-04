@@ -1,0 +1,13 @@
+# 실습 파일: labs/step00/kind-cluster.yaml
+# kind 클러스터 설정 파일 (쿠버네티스 리소스 아님 — kind CLI가 읽는 설정)
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: visualkube            # 클러스터 이름 → 컨텍스트 이름은 kind-visualkube
+nodes:
+  - role: control-plane     # API Server, etcd, Scheduler 등이 실행될 노드
+    extraPortMappings:      # 호스트 8080 → 노드 30080 (NodePort 실습용)
+      - containerPort: 30080
+        hostPort: 8080
+        protocol: TCP
+  - role: worker            # 애플리케이션 Pod가 실행될 노드 1
+  - role: worker            # 애플리케이션 Pod가 실행될 노드 2

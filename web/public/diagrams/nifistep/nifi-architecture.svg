@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="title desc">
+  <title id="title">Apache NiFi 아키텍처</title>
+  <desc id="desc">FlowFile이 Processor와 Connection 큐를 지나고, 세 저장소가 내용·속성·계보를 보관하는 구조</desc>
+  <rect width="1040" height="620" fill="#e7eef0"/>
+  <g stroke="#c5d2d6" stroke-width="1">
+    <path d="M0 40 H1040 M0 80 H1040 M0 120 H1040 M0 160 H1040 M0 200 H1040 M0 240 H1040 M0 280 H1040 M0 320 H1040 M0 360 H1040 M0 400 H1040 M0 440 H1040 M0 480 H1040 M0 520 H1040 M0 560 H1040 M0 600 H1040"/>
+    <path d="M40 0 V620 M80 0 V620 M120 0 V620 M160 0 V620 M200 0 V620 M240 0 V620 M280 0 V620 M320 0 V620 M360 0 V620 M400 0 V620 M440 0 V620 M480 0 V620 M520 0 V620 M560 0 V620 M600 0 V620 M640 0 V620 M680 0 V620 M720 0 V620 M760 0 V620 M800 0 V620 M840 0 V620 M880 0 V620 M920 0 V620 M960 0 V620 M1000 0 V620"/>
+  </g>
+  <text x="36" y="42" fill="#24343c" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700">데이터가 흐르는 네 조각</text>
+  <text x="36" y="68" fill="#3d5158" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14">위에서 아래로 읽습니다. 상자 이름을 화면의 메뉴 이름과 그대로 맞추세요.</text>
+
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="36" y="96" width="250" height="210" rx="8" fill="#fff" stroke="#24343c" stroke-width="2"/>
+    <rect x="36" y="96" width="12" height="210" rx="6" fill="#e36b1a"/>
+    <text x="64" y="128" font-size="18" font-weight="700" fill="#24343c">FlowFile</text>
+    <text x="64" y="152" font-size="13" fill="#3d5158">NiFi가 옮기는 데이터 한 건</text>
+    <rect x="64" y="170" width="196" height="52" rx="6" fill="#fff4ec" stroke="#e36b1a"/>
+    <text x="76" y="192" font-size="14" font-weight="700" fill="#9a4b12">Content</text>
+    <text x="76" y="210" font-size="12" fill="#3d5158">파일 바이트 그 자체</text>
+    <rect x="64" y="232" width="196" height="52" rx="6" fill="#e8f4f4" stroke="#1f6f78"/>
+    <text x="76" y="254" font-size="14" font-weight="700" fill="#1f6f78">Attributes</text>
+    <text x="76" y="272" font-size="12" fill="#3d5158">filename, path, uuid …</text>
+
+    <path d="M286 200 H330" stroke="#24343c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="336" y="120" width="200" height="150" rx="8" fill="#fff" stroke="#24343c" stroke-width="2"/>
+    <rect x="336" y="120" width="200" height="36" fill="#24343c"/>
+    <text x="352" y="144" font-size="16" font-weight="700" fill="#fff">Processor</text>
+    <text x="352" y="184" font-size="15" fill="#24343c">GetFile</text>
+    <text x="352" y="208" font-size="13" fill="#3d5158">폴더에서 파일을 꺼냄</text>
+    <text x="352" y="246" font-size="12" fill="#1f7a4d">success</text>
+    <text x="430" y="246" font-size="12" fill="#b43333">failure</text>
+
+    <path d="M536 196 H590" stroke="#24343c" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="548" y="214" width="86" height="46" rx="6" fill="#24343c"/>
+    <text x="560" y="234" font-size="12" fill="#fff">Connection</text>
+    <text x="568" y="252" font-size="12" fill="#f3d2b0">Queue</text>
+
+    <rect x="640" y="120" width="220" height="150" rx="8" fill="#fff" stroke="#24343c" stroke-width="2"/>
+    <rect x="640" y="120" width="220" height="36" fill="#1f6f78"/>
+    <text x="656" y="144" font-size="16" font-weight="700" fill="#fff">Processor</text>
+    <text x="656" y="184" font-size="15" fill="#24343c">PutDatabaseRecord</text>
+    <text x="656" y="208" font-size="13" fill="#3d5158">표에 행으로 넣음</text>
+    <text x="656" y="246" font-size="12" fill="#1f7a4d">success</text>
+    <text x="760" y="246" font-size="12" fill="#b43333">failure / retry</text>
+  </g>
+
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <text x="36" y="360" font-size="16" font-weight="700" fill="#24343c">세 저장소 — 화면에는 안 보이지만 디스크에 남습니다</text>
+    <rect x="36" y="380" width="300" height="110" rx="8" fill="#fff" stroke="#24343c"/>
+    <text x="52" y="412" font-size="15" font-weight="700" fill="#24343c">FlowFile Repository</text>
+    <text x="52" y="436" font-size="13" fill="#3d5158">지금 큐에 있는 FlowFile의</text>
+    <text x="52" y="456" font-size="13" fill="#3d5158">속성·위치·상태</text>
+    <rect x="360" y="380" width="300" height="110" rx="8" fill="#fff" stroke="#24343c"/>
+    <text x="376" y="412" font-size="15" font-weight="700" fill="#24343c">Content Repository</text>
+    <text x="376" y="436" font-size="13" fill="#3d5158">Content 바이트.</text>
+    <text x="376" y="456" font-size="13" fill="#3d5158">속성과 분리해서 보관</text>
+    <rect x="684" y="380" width="320" height="110" rx="8" fill="#fff" stroke="#e36b1a" stroke-width="2"/>
+    <text x="700" y="412" font-size="15" font-weight="700" fill="#9a4b12">Provenance Repository</text>
+    <text x="700" y="436" font-size="13" fill="#3d5158">누가, 언제, 어떤 Processor를</text>
+    <text x="700" y="456" font-size="13" fill="#3d5158">거쳤는지 — 데이터 계보</text>
+    <text x="36" y="530" font-size="14" fill="#24343c">Process Group은 이 흐름 전체를 하나의 상자로 접어 둔 폴더입니다. 캔버스 위의 점선 상자가 그것입니다.</text>
+    <text x="36" y="568" font-size="14" fill="#3d5158">Back Pressure: 큐가 너무 많이 차면 앞 Processor가 잠깐 멈춥니다. 빨간 큐는 고장이 아니라 속도를 맞추는 신호입니다.</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#24343c"/>
+    </marker>
+  </defs>
+</svg>

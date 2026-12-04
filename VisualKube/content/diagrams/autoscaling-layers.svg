@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">오토스케일링 계층</title>
+<desc id="desc">트래픽이 늘면 HPA가 Pod 수를 늘리고, 노드에 자리가 없으면 Pod가 Pending이 된다. Cluster Autoscaler나 Karpenter가 Pending Pod를 보고 노드를 추가하면 Pod가 배치된다. VPA는 과거 사용량으로 Pod의 requests 권장값을 계산한다. 트래픽이 줄면 HPA가 Pod를 줄이고 노드 오토스케일러가 저사용 노드를 통합한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">오토스케일링 계층: Pod 수 · Pod 크기 · 노드 수</text>
+<text x="48" y="90" font-size="16" fill="#475569">세 계층이 연쇄적으로 동작한다. 총 반응 시간 = 노드 부팅 + 이미지 pull + 앱 기동</text>
+<rect x="40" y="120" width="760" height="540" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">노드 계층: Cluster Autoscaler · Karpenter</text>
+<rect x="70" y="170" width="700" height="290" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="88" y="200" font-size="16" font-weight="700" fill="#326CE5">Pod 수 계층: HPA · KEDA</text>
+<rect x="100" y="220" width="145" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="172.5" y="255.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod 1</text>
+<text x="172.5" y="278.5" font-size="14" fill="#475569" text-anchor="middle">Running</text>
+<rect x="265" y="220" width="145" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="337.5" y="255.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod 2</text>
+<text x="337.5" y="278.5" font-size="14" fill="#475569" text-anchor="middle">Running</text>
+<rect x="430" y="220" width="145" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="502.5" y="255.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod 3</text>
+<text x="502.5" y="278.5" font-size="14" fill="#475569" text-anchor="middle">새로 추가</text>
+<rect x="595" y="220" width="145" height="80" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="667.5" y="255.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod 4</text>
+<text x="667.5" y="278.5" font-size="14" fill="#475569" text-anchor="middle">Pending</text>
+<rect x="100" y="330" width="640" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="420" y="366" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod 크기 계층: VPA</text>
+<text x="420" y="388" font-size="13" fill="#475569" text-anchor="middle">과거 사용량 → requests 권장값 (updateMode: Off로 권장만)</text>
+<text x="420" y="408" font-size="13" fill="#475569" text-anchor="middle">HPA와 같은 지표를 동시에 자동 조정하지 않기</text>
+<rect x="100" y="490" width="200" height="140" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="200" y="556" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">노드 A</text>
+<text x="200" y="579" font-size="14" fill="#475569" text-anchor="middle">가득 참</text>
+<rect x="330" y="490" width="200" height="140" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="430" y="556" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">노드 B</text>
+<text x="430" y="579" font-size="14" fill="#475569" text-anchor="middle">가득 참</text>
+<rect x="560" y="490" width="200" height="140" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="660" y="556" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">노드 C (신규)</text>
+<text x="660" y="579" font-size="14" fill="#475569" text-anchor="middle">Pending Pod 배치</text>
+<rect x="860" y="120" width="380" height="100" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1050" y="165.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">① 트래픽 증가</text>
+<text x="1050" y="188.5" font-size="14" fill="#475569" text-anchor="middle">CPU · 요청 수 · 큐 길이 상승</text>
+<rect x="860" y="250" width="380" height="100" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1050" y="295.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">② HPA가 replicas 증가</text>
+<text x="1050" y="318.5" font-size="14" fill="#475569" text-anchor="middle">자리가 없는 Pod는 Pending</text>
+<rect x="860" y="380" width="380" height="100" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1050" y="425.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">③ 노드 오토스케일러 반응</text>
+<text x="1050" y="448.5" font-size="14" fill="#475569" text-anchor="middle">Pending Pod 요구에 맞는 노드 추가</text>
+<rect x="860" y="510" width="380" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1050" y="555" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">④ Pod 배치 · 트래픽 처리</text>
+<text x="1050" y="578" font-size="14" fill="#475569" text-anchor="middle">감소 시: Pod 축소 → 저사용 노드 통합</text>
+<text x="1050" y="599" font-size="14" fill="#475569" text-anchor="middle">대형 이벤트 전에는 사전 확장</text>
+<line x1="1050" y1="220" x2="1050" y2="248" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<line x1="1050" y1="350" x2="1050" y2="378" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<line x1="1050" y1="480" x2="1050" y2="508" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<path d="M 740 260 L 755 260 L 755 470 L 660 470 L 660 488" fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ahg)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="92" y="690" font-size="14" fill="#475569">연쇄 순서</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">Pending(자리 없음)</text>
+<rect x="398.96000000000004" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="442.96000000000004" y="690" font-size="14" fill="#475569">새로 생긴 자원</text>
+</svg>

@@ -1,0 +1,33 @@
+# 실습 파일: labs/step06/shop-gateway.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shop-gateway
+spec:
+  gatewayClassName: example-gateway-class   # kubectl get gatewayclass 로 확인한 이름으로 변경
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same                         # 같은 네임스페이스의 Route만 연결 허용
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop-route
+spec:
+  parentRefs:
+    - name: shop-gateway                     # 위 Gateway에 붙는다
+  hostnames:
+    - "shop.local"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: shop                         # Service 이름
+          port: 80
+          weight: 100                        # 카나리 시 다른 Service와 가중치 분할 가능

@@ -1,0 +1,24 @@
+# 실습 파일: labs/step12/canary-httproute.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalog-canary
+  namespace: kubemart-order
+spec:
+  parentRefs:
+    - name: shop-gateway
+      namespace: default             # 다른 네임스페이스의 Gateway: allowedRoutes가 이 네임스페이스를 허용해야 함
+  hostnames:
+    - "kubemart.local"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /catalog
+      backendRefs:
+        - name: catalog-stable       # 안정 버전 Service
+          port: 80
+          weight: 95
+        - name: catalog-canary       # 카나리 버전 Service
+          port: 80
+          weight: 5

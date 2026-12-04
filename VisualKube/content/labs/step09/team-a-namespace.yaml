@@ -1,0 +1,42 @@
+# 실습 파일: labs/step09/team-a-namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+  labels:
+    # Pod Security Admission: restricted 수준을 강제, 경고·감사도 restricted
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-a-quota
+  namespace: team-a
+spec:
+  hard:
+    requests.cpu: "2"            # 네임스페이스 전체 requests 합계 상한
+    requests.memory: 2Gi
+    limits.cpu: "4"
+    limits.memory: 4Gi
+    pods: "10"
+    persistentvolumeclaims: "3"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: team-a-defaults
+  namespace: team-a
+spec:
+  limits:
+    - type: Container
+      defaultRequest:            # requests 미지정 시 기본값
+        cpu: 100m
+        memory: 64Mi
+      default:                   # limits 미지정 시 기본값
+        cpu: 500m
+        memory: 256Mi
+      max:                       # 컨테이너 하나의 최대값
+        cpu: "1"
+        memory: 1Gi

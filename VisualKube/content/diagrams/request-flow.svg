@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">kubectl apply 요청 흐름</title>
+<desc id="desc">kubectl apply부터 컨테이너 실행까지 8단계: kubectl 요청, API Server의 인증·인가·어드미션, etcd 저장, Deployment 컨트롤러의 ReplicaSet 생성, ReplicaSet 컨트롤러의 Pod 생성, Scheduler의 노드 배정, kubelet과 CRI의 컨테이너 실행, 상태 보고와 Service 엔드포인트 등록.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">요청 흐름: kubectl apply부터 컨테이너 실행까지</text>
+<text x="48" y="90" font-size="16" fill="#475569">모든 단계가 &quot;감시하고, 차이를 발견하면, 조정한다&quot;는 같은 패턴으로 움직인다</text>
+<rect x="40" y="170" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="172.5" y="231" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubectl apply</text>
+<text x="172.5" y="254" font-size="14" fill="#475569" text-anchor="middle">YAML → HTTPS 요청</text>
+<circle cx="64" cy="194" r="13" fill="#326CE5"/>
+<text x="64" y="199" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="345" y="170" width="265" height="130" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="477.5" y="231" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">API Server</text>
+<text x="477.5" y="254" font-size="14" fill="#DCE7FB" text-anchor="middle">인증 → 인가 → 어드미션</text>
+<circle cx="369" cy="194" r="13" fill="#FFFFFF"/>
+<text x="369" y="199" font-size="14" font-weight="700" fill="#326CE5" text-anchor="middle">2</text>
+<rect x="650" y="170" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="782.5" y="231" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">etcd 저장</text>
+<text x="782.5" y="254" font-size="14" fill="#475569" text-anchor="middle">원하는 상태 기록</text>
+<circle cx="674" cy="194" r="13" fill="#326CE5"/>
+<text x="674" y="199" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="955" y="170" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1087.5" y="231" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Deployment 컨트롤러</text>
+<text x="1087.5" y="254" font-size="14" fill="#475569" text-anchor="middle">ReplicaSet 생성</text>
+<circle cx="979" cy="194" r="13" fill="#326CE5"/>
+<text x="979" y="199" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="955" y="420" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1087.5" y="481" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">ReplicaSet 컨트롤러</text>
+<text x="1087.5" y="504" font-size="14" fill="#475569" text-anchor="middle">Pod 오브젝트 생성(Pending)</text>
+<circle cx="979" cy="444" r="13" fill="#326CE5"/>
+<text x="979" y="449" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="650" y="420" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="782.5" y="481" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Scheduler</text>
+<text x="782.5" y="504" font-size="14" fill="#475569" text-anchor="middle">노드 선택 · 바인딩</text>
+<circle cx="674" cy="444" r="13" fill="#326CE5"/>
+<text x="674" y="449" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="345" y="420" width="265" height="130" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="477.5" y="481" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubelet + CRI</text>
+<text x="477.5" y="504" font-size="14" fill="#475569" text-anchor="middle">이미지 pull · 컨테이너 실행</text>
+<circle cx="369" cy="444" r="13" fill="#326CE5"/>
+<text x="369" y="449" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="40" y="420" width="265" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="172.5" y="481" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">상태 보고 · 엔드포인트</text>
+<text x="172.5" y="504" font-size="14" fill="#475569" text-anchor="middle">Running · Ready → Service 연결</text>
+<circle cx="64" cy="444" r="13" fill="#326CE5"/>
+<text x="64" y="449" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<line x1="305" y1="235" x2="343" y2="235" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="610" y1="235" x2="648" y2="235" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="915" y1="235" x2="953" y2="235" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<path d="M 1092 300 L 1092 360 L 1092 418" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="955" y1="485" x2="917" y2="485" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="650" y1="485" x2="612" y2="485" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="345" y1="485" x2="307" y2="485" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="640" y="345" font-size="15" fill="#475569" text-anchor="middle">각 구성 요소는 API Server를 watch하다가 자기 차례의 변화를 발견하면 행동한다</text>
+<text x="640" y="600" font-size="14" fill="#475569" text-anchor="middle">kubectl get events -w 로 ScalingReplicaSet → SuccessfulCreate → Scheduled → Pulling → Started 순서를 직접 확인할 수 있다</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">처리 순서</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">컨트롤 플레인 단계</text>
+<rect x="388.59999999999997" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="432.59999999999997" y="690" font-size="14" fill="#475569">노드에서 실행</text>
+</svg>

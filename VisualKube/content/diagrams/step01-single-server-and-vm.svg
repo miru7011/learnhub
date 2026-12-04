@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">물리 서버, 가상 머신, 컨테이너 구조 비교</title>
+<desc id="desc">물리 서버는 하나의 OS 위에 여러 앱이 섞여 의존성 충돌과 장애 전파가 생긴다. 가상 머신은 하이퍼바이저 위에 VM마다 게스트 OS를 두어 격리는 강하지만 무겁다. 컨테이너는 하나의 호스트 커널을 공유하며 격리된 프로세스로 실행되어 가볍다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">격리 단위의 진화: 물리 서버 → 가상 머신 → 컨테이너</text>
+<text x="48" y="90" font-size="16" fill="#475569">아래에서 위로 쌓이는 계층을 비교해 보자</text>
+<rect x="40" y="130" width="370" height="470" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="160" font-size="16" font-weight="700" fill="#475569">① 물리 서버 한 대</text>
+<rect x="65" y="460" width="320" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="225" y="491.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">하드웨어</text>
+<text x="225" y="513.5" font-size="13" fill="#475569" text-anchor="middle">CPU · 메모리 · 디스크</text>
+<rect x="65" y="380" width="320" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="225" y="411.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">운영체제 (OS)</text>
+<text x="225" y="433.5" font-size="13" fill="#475569" text-anchor="middle">라이브러리 공유</text>
+<rect x="65" y="250" width="320" height="122" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="225" y="306.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">앱 A · 앱 B · 앱 C</text>
+<text x="225" y="328.5" font-size="13" fill="#475569" text-anchor="middle">같은 OS에 섞여 실행</text>
+<text x="225" y="630" font-size="15" fill="#475569" text-anchor="middle">의존성 충돌 · 장애 전파 · 자원 낭비</text>
+<rect x="455" y="130" width="370" height="470" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="473" y="160" font-size="16" font-weight="700" fill="#475569">② 가상 머신(VM)</text>
+<rect x="480" y="460" width="320" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="491.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">하드웨어</text>
+<text x="640" y="513.5" font-size="13" fill="#475569" text-anchor="middle">CPU · 메모리 · 디스크</text>
+<rect x="480" y="380" width="320" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="411.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">하이퍼바이저</text>
+<text x="640" y="433.5" font-size="13" fill="#475569" text-anchor="middle">ESXi · KVM · Hyper-V</text>
+<rect x="480" y="290" width="320" height="82" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="326.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">게스트 OS × 3</text>
+<text x="640" y="348.5" font-size="13" fill="#475569" text-anchor="middle">VM마다 커널 하나씩</text>
+<rect x="480" y="200" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="236.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">VM1 앱 · VM2 앱 · VM3 앱</text>
+<text x="640" y="258.5" font-size="13" fill="#475569" text-anchor="middle">강한 격리</text>
+<text x="640" y="630" font-size="15" fill="#475569" text-anchor="middle">강한 격리 · 무거운 게스트 OS · 느린 부팅</text>
+<rect x="870" y="130" width="370" height="470" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="888" y="160" font-size="16" font-weight="700" fill="#047857">③ 컨테이너</text>
+<rect x="895" y="460" width="320" height="72" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1055" y="491.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">하드웨어 (또는 VM)</text>
+<text x="1055" y="513.5" font-size="13" fill="#475569" text-anchor="middle">클라우드 노드는 대개 VM</text>
+<rect x="895" y="380" width="320" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1055" y="411.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">호스트 OS 커널 하나</text>
+<text x="1055" y="433.5" font-size="13" fill="#475569" text-anchor="middle">namespace · cgroup</text>
+<rect x="895" y="300" width="320" height="72" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1055" y="331.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">컨테이너 런타임</text>
+<text x="1055" y="353.5" font-size="13" fill="#475569" text-anchor="middle">containerd · CRI-O</text>
+<rect x="895" y="200" width="320" height="92" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1055" y="241.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">컨테이너 A · B · C</text>
+<text x="1055" y="263.5" font-size="13" fill="#475569" text-anchor="middle">격리된 프로세스</text>
+<text x="1055" y="630" font-size="15" fill="#475569" text-anchor="middle">가벼움 · 빠른 기동 · 커널 공유</text>
+<line x1="415" y1="365" x2="450" y2="365" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="830" y1="365" x2="865" y2="365" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">충돌 위험 구간</text>
+<rect x="220.39999999999998" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="264.4" y="690" font-size="14" fill="#475569">격리 계층</text>
+<rect x="360.59999999999997" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="404.59999999999997" y="690" font-size="14" fill="#475569">격리된 실행 단위</text>
+</svg>

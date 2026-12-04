@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">임시 디버그 컨테이너 구조</title>
+<desc id="desc">실행 중인 Pod에 kubectl debug로 busybox 임시 컨테이너를 추가한다. 임시 컨테이너는 Pod의 네트워크와 볼륨을 공유하고, --target 옵션을 주면 대상 앱 컨테이너의 프로세스 네임스페이스를 공유해 ps로 앱 프로세스를 볼 수 있다. 앱 컨테이너는 재시작되지 않는다. 그 밖에 --copy-to로 Pod를 복제해 명령을 바꾸는 방법과, node 디버그로 호스트 파일시스템을 /host에 마운트하는 방법이 있다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">kubectl debug: 셸 없는 컨테이너 들여다보기</text>
+<text x="48" y="90" font-size="16" fill="#475569">재시작 없이 같은 Pod 안에 도구 컨테이너를 붙인다</text>
+<rect x="40" y="120" width="700" height="420" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#326CE5">Pod order-7c9d… (실행 중, 재시작 없음)</text>
+<rect x="80" y="180" width="280" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="220" y="240" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">앱 컨테이너 (distroless)</text>
+<text x="220" y="263" font-size="14" fill="#475569" text-anchor="middle">/app/server</text>
+<text x="220" y="284" font-size="14" fill="#475569" text-anchor="middle">셸 · 도구 없음</text>
+<rect x="420" y="180" width="280" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="560" y="240" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">임시 컨테이너 (busybox)</text>
+<text x="560" y="263" font-size="14" fill="#475569" text-anchor="middle">sh · ps · wget · nslookup</text>
+<text x="560" y="284" font-size="14" fill="#475569" text-anchor="middle">한 번 추가하면 제거 불가</text>
+<line x1="420" y1="255" x2="362" y2="255" stroke="#10B981" stroke-width="2.5" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+<rect x="352.9" y="219" width="74.2" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="390" y="236" font-size="13" fill="#047857" text-anchor="middle">--target</text>
+<rect x="80" y="370" width="620" height="36" rx="18" fill="#EBF1FC"/>
+<text x="390" y="393" font-size="14" font-weight="600" fill="#326CE5" text-anchor="middle">공유: 네트워크(같은 IP · localhost) · 볼륨 · (--target 시) 프로세스 네임스페이스</text>
+<text x="390" y="450" font-size="15" fill="#0F172A" text-anchor="middle">kubectl debug -it &lt;pod&gt; --image=busybox:1.36 --target=app -- sh</text>
+<text x="390" y="485" font-size="13" fill="#475569" text-anchor="middle">restricted 네임스페이스에서는 보안 컨텍스트 조건을 만족해야 한다</text>
+<rect x="790" y="120" width="450" height="190" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1015" y="148" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">복제 디버그 --copy-to</text>
+<text x="1015" y="171" font-size="14" fill="#475569" text-anchor="middle">원본은 그대로 두고 복제 Pod 생성</text>
+<text x="1015" y="192" font-size="14" fill="#475569" text-anchor="middle">명령을 sh로 바꿔 CrashLoop 앱 조사</text>
+<text x="1015" y="213" font-size="14" fill="#475569" text-anchor="middle">조사 후 복제 Pod 반드시 삭제</text>
+<rect x="790" y="350" width="450" height="190" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1015" y="378" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">노드 디버그 node/&lt;node&gt;</text>
+<text x="1015" y="401" font-size="14" fill="#475569" text-anchor="middle">호스트 네임스페이스로 Pod 실행</text>
+<text x="1015" y="422" font-size="14" fill="#475569" text-anchor="middle">노드 파일시스템이 /host에 마운트</text>
+<text x="1015" y="443" font-size="14" fill="#475569" text-anchor="middle">kubelet 로그 · 디스크 확인</text>
+<rect x="40" y="570" width="1200" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="605.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">먼저 시도할 순서</text>
+<text x="640" y="628.5" font-size="14" fill="#475569" text-anchor="middle">logs --previous → describe → exec(셸이 있을 때) → debug --target → debug --copy-to → debug node</text>
+</svg>

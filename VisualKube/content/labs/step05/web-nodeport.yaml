@@ -1,0 +1,14 @@
+# 실습 파일: labs/step05/web-nodeport.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-nodeport
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080          # 30000~32767 범위. 생략하면 자동 할당

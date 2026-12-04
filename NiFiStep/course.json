@@ -1,0 +1,10 @@
+{
+  "slug": "nifistep",
+  "title": "NiFiStep",
+  "tagline": "그림으로 따라 하는 Apache NiFi",
+  "summary": "데이터 흐름 그림을 먼저 보고, 설치·UI·DB 연결·ETL을 그 그림 순서대로 클릭합니다.",
+  "kind": "native",
+  "order": 1,
+  "accent": "#e36b1a",
+  "heroDiagram": "/diagrams/nifistep/nifi-architecture.svg"
+}

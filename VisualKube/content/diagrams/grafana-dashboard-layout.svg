@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Grafana 서비스 대시보드 레이아웃 예시</title>
+<desc id="desc">서비스 대시보드는 위에서 아래로 SLO 요약(30일 가용성, 남은 에러 버짓, 번 레이트), 골든 시그널(요청 수, 5xx 비율, p95·p99 지연, 포화도), 자원(Pod별 CPU와 requests·limits, 메모리 working set과 limits, 스로틀링, 재시작), 의존성(DB 커넥션 풀, 외부 API 지연), 로그·이벤트 순서로 배치한다. 상단에는 namespace, service, pod 변수가 있고, 그래프에는 배포 시점 주석과 임계선을 표시한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Grafana 대시보드 레이아웃: 보는 순서 = 진단 순서</text>
+<text x="48" y="90" font-size="16" fill="#475569">변수로 템플릿화하고, 배포 주석과 임계선을 함께 그린다</text>
+<rect x="40" y="115" width="1200" height="560" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="60" y="128" width="180" height="26" rx="13" fill="#EBF1FC"/>
+<text x="150" y="146" font-size="12" font-weight="600" fill="#326CE5" text-anchor="middle">namespace: kubemart-order</text>
+<rect x="250" y="128" width="120" height="26" rx="13" fill="#EBF1FC"/>
+<text x="310" y="146" font-size="12" font-weight="600" fill="#326CE5" text-anchor="middle">service: order</text>
+<rect x="380" y="128" width="90" height="26" rx="13" fill="#EBF1FC"/>
+<text x="425" y="146" font-size="12" font-weight="600" fill="#326CE5" text-anchor="middle">pod: All</text>
+<text x="1220" y="146" font-size="13" fill="#475569" text-anchor="end">① SLO  ② 골든 시그널  ③ 자원  ④ 의존성  ⑤ 로그</text>
+<rect x="60" y="165" width="280" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="191" font-size="14" font-weight="700" fill="#0F172A">30일 가용성</text>
+<text x="200" y="253" font-size="30" font-weight="700" fill="#326CE5" text-anchor="middle">99.95%</text>
+<rect x="355" y="165" width="280" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="369" y="191" font-size="14" font-weight="700" fill="#0F172A">남은 에러 버짓</text>
+<text x="495" y="253" font-size="30" font-weight="700" fill="#326CE5" text-anchor="middle">62%</text>
+<rect x="650" y="165" width="280" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="664" y="191" font-size="14" font-weight="700" fill="#0F172A">번 레이트 (1h)</text>
+<text x="790" y="253" font-size="30" font-weight="700" fill="#326CE5" text-anchor="middle">1.2×</text>
+<rect x="945" y="165" width="275" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="959" y="191" font-size="14" font-weight="700" fill="#0F172A">배포 이력 주석</text>
+<rect x="965" y="239" width="31.166666666666664" height="20" fill="#10B981"/>
+<rect x="1004.1666666666666" y="212" width="31.166666666666664" height="47" fill="#10B981"/>
+<rect x="1043.3333333333333" y="221" width="31.166666666666664" height="38" fill="#10B981"/>
+<rect x="1082.5" y="231" width="31.166666666666664" height="28" fill="#10B981"/>
+<rect x="1121.6666666666667" y="204" width="31.166666666666664" height="55" fill="#B45309"/>
+<rect x="1160.8333333333333" y="213" width="31.166666666666664" height="46" fill="#10B981"/>
+<rect x="60" y="290" width="285" height="140" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="316" font-size="14" font-weight="700" fill="#0F172A">요청 수 (RPS)</text>
+<polyline points="76,380 101.3,357.51697567359884 126.6,367.9716346574992 151.9,396.04787704762606 177.2,400.61394196680357 202.5,374.98053361128433 227.8,356.7006552745926 253.1,372.55437154518177 278.4,399.3159509453319 303.7,397.77961695811075 329,370.19610247404506" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="76" y1="338" x2="329" y2="338" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="355" y="290" width="285" height="140" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="369" y="316" font-size="14" font-weight="700" fill="#0F172A">5xx 비율</text>
+<polyline points="371,380 396.3,357.51697567359884 421.6,367.9716346574992 446.9,396.04787704762606 472.2,400.61394196680357 497.5,374.98053361128433 522.8,356.7006552745926 548.1,372.55437154518177 573.4,399.3159509453319 598.7,397.77961695811075 624,370.19610247404506" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="371" y1="338" x2="624" y2="338" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="650" y="290" width="285" height="140" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="664" y="316" font-size="14" font-weight="700" fill="#0F172A">p95 · p99 지연</text>
+<polyline points="666,380 691.3,357.51697567359884 716.6,367.9716346574992 741.9,396.04787704762606 767.2,400.61394196680357 792.5,374.98053361128433 817.8,356.7006552745926 843.1,372.55437154518177 868.4,399.3159509453319 893.7,397.77961695811075 919,370.19610247404506" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="666" y1="338" x2="919" y2="338" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="945" y="290" width="275" height="140" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="959" y="316" font-size="14" font-weight="700" fill="#0F172A">포화도 (큐 길이)</text>
+<polyline points="961,380 985.3,357.51697567359884 1009.6,367.9716346574992 1033.9,396.04787704762606 1058.2,400.61394196680357 1082.5,374.98053361128433 1106.8,356.7006552745926 1131.1,372.55437154518177 1155.4,399.3159509453319 1179.7,397.77961695811075 1204,370.19610247404506" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="961" y1="338" x2="1204" y2="338" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="60" y="445" width="380" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="471" font-size="14" font-weight="700" fill="#0F172A">CPU vs requests</text>
+<polyline points="76,517 110.8,504.15255752777074 145.6,510.1266483757138 180.4,526.1702154557863 215.2,528.779395409602 250,514.1317334921624 284.8,503.68608872833863 319.6,512.7453551686754 354.4,528.0376862544754 389.2,527.1597811189205 424,511.39777284231144" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="76" y1="493" x2="424" y2="493" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="455" y="445" width="380" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="469" y="471" font-size="14" font-weight="700" fill="#0F172A">메모리 vs limits</text>
+<polyline points="471,517 505.8,504.15255752777074 540.6,510.1266483757138 575.4,526.1702154557863 610.2,528.779395409602 645,514.1317334921624 679.8,503.68608872833863 714.6,512.7453551686754 749.4,528.0376862544754 784.2,527.1597811189205 819,511.39777284231144" fill="none" stroke="#326CE5" stroke-width="2.5"/>
+<line x1="471" y1="493" x2="819" y2="493" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="850" y="445" width="370" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="864" y="471" font-size="14" font-weight="700" fill="#0F172A">재시작 · 스로틀링</text>
+<rect x="870" y="519" width="47" height="20" fill="#10B981"/>
+<rect x="925" y="492" width="47" height="47" fill="#10B981"/>
+<rect x="980" y="501" width="47" height="38" fill="#10B981"/>
+<rect x="1035" y="511" width="47" height="28" fill="#10B981"/>
+<rect x="1090" y="484" width="47" height="55" fill="#B45309"/>
+<rect x="1145" y="493" width="47" height="46" fill="#10B981"/>
+<rect x="60" y="570" width="570" height="95" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="596" font-size="14" font-weight="700" fill="#0F172A">의존성: DB 풀 · 외부 API 지연</text>
+<rect x="80" y="634" width="80.33333333333333" height="15" fill="#10B981"/>
+<rect x="168.33333333333331" y="614" width="80.33333333333333" height="35" fill="#10B981"/>
+<rect x="256.66666666666663" y="621" width="80.33333333333333" height="28" fill="#10B981"/>
+<rect x="345" y="628" width="80.33333333333333" height="21" fill="#10B981"/>
+<rect x="433.3333333333333" y="608" width="80.33333333333333" height="41" fill="#B45309"/>
+<rect x="521.6666666666666" y="615" width="80.33333333333333" height="34" fill="#10B981"/>
+<rect x="645" y="570" width="575" height="95" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="659" y="596" font-size="14" font-weight="700" fill="#0F172A">오류 로그 (Loki) · Warning 이벤트</text>
+<rect x="659" y="612" width="547" height="16" rx="4" fill="#F1F5F9" stroke="none" stroke-width="1.5"/>
+<rect x="659" y="636" width="547" height="16" rx="4" fill="#FDECEC" stroke="none" stroke-width="1.5"/>
+<line x1="48" y1="700" x2="82" y2="700" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahr)"/>
+<text x="92" y="705" font-size="14" fill="#475569">임계선(SLO · limits)</text>
+<rect x="272.48" y="689" width="30" height="20" rx="5" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="316.48" y="705" font-size="14" fill="#475569">시계열</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">rollout undo 흐름</title>
+<desc id="desc">Deployment는 Pod 템플릿이 바뀔 때마다 리비전별 ReplicaSet을 남긴다. 리비전 7(1.4.2)에서 리비전 8(1.4.3)로 배포했다가 문제가 생기면, rollout undo는 리비전 7 ReplicaSet의 템플릿을 Deployment에 다시 적용해 리비전 9를 만들고 그 ReplicaSet을 늘리며 리비전 8을 줄인다. GitOps 환경에서는 Git revert가 원천을 되돌리는 방법이다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">rollout undo: 이전 템플릿으로 새 리비전 만들기</text>
+<text x="48" y="90" font-size="16" fill="#475569">리비전 번호는 계속 증가하고, 옛 ReplicaSet은 revisionHistoryLimit만큼 남는다</text>
+<rect x="40" y="140" width="260" height="130" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="170" y="190.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Deployment order</text>
+<text x="170" y="213.5" font-size="14" fill="#DCE7FB" text-anchor="middle">template: order:1.4.3</text>
+<text x="170" y="234.5" font-size="14" fill="#DCE7FB" text-anchor="middle">revision 8</text>
+<rect x="380" y="130" width="250" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="505" y="170.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RS rev 7 · 1.4.2</text>
+<text x="505" y="193.5" font-size="14" fill="#475569" text-anchor="middle">replicas 0 (보관)</text>
+<rect x="380" y="240" width="250" height="90" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="505" y="280.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RS rev 8 · 1.4.3</text>
+<text x="505" y="303.5" font-size="14" fill="#475569" text-anchor="middle">replicas 4 · 오류율 ↑</text>
+<line x1="300" y1="205" x2="378" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="300" y1="205" x2="378" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="630" y1="230" x2="718" y2="230" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<rect x="624.0" y="194" width="100.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="674" y="211" font-size="13" fill="#326CE5" text-anchor="middle">rollout undo</text>
+<rect x="720" y="140" width="520" height="180" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="980" y="168" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">① rev 7의 Pod 템플릿을 Deployment에 다시 적용</text>
+<text x="980" y="191" font-size="14" fill="#475569" text-anchor="middle">② 같은 템플릿의 ReplicaSet(옛 rev 7)이 rev 9로 승격</text>
+<text x="980" y="212" font-size="14" fill="#475569" text-anchor="middle">③ 롤링 방식으로 rev 9를 늘리고 rev 8을 줄임</text>
+<text x="980" y="233" font-size="14" fill="#475569" text-anchor="middle">④ rollout status로 완료 확인</text>
+<rect x="40" y="380" width="580" height="260" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="58" y="410" font-size="16" font-weight="700" fill="#047857">결과</text>
+<rect x="70" y="430" width="250" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="195" y="465.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RS rev 9 · 1.4.2</text>
+<text x="195" y="488.5" font-size="14" fill="#475569" text-anchor="middle">replicas 4 · 정상</text>
+<rect x="340" y="430" width="250" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="465" y="465.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RS rev 8 · 1.4.3</text>
+<text x="465" y="488.5" font-size="14" fill="#475569" text-anchor="middle">replicas 0 (보관)</text>
+<text x="330" y="560" font-size="14" fill="#475569" text-anchor="middle">history에서 rev 7은 사라지고 rev 9로 나타난다</text>
+<text x="330" y="590" font-size="14" fill="#475569" text-anchor="middle">--to-revision=&lt;n&gt; 으로 특정 리비전 지정 가능</text>
+<rect x="660" y="380" width="580" height="260" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="678" y="410" font-size="16" font-weight="700" fill="#B45309">GitOps 환경이라면</text>
+<rect x="690" y="430" width="520" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="950" y="465.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Git에서 revert 커밋</text>
+<text x="950" y="488.5" font-size="14" fill="#475569" text-anchor="middle">설정 저장소의 이미지 태그를 1.4.2로</text>
+<line x1="950" y1="510" x2="950" y2="538" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="690" y="540" width="520" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="950" y="575.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Argo CD 동기화</text>
+<text x="950" y="598.5" font-size="14" fill="#475569" text-anchor="middle">selfHeal 중에는 kubectl undo가 곧 되돌려짐</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="92" y="690" font-size="14" fill="#475569">롤백 동작</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">문제 리비전</text>
+<rect x="342.4" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="386.4" y="690" font-size="14" fill="#475569">복구된 리비전</text>
+</svg>

@@ -1,0 +1,44 @@
+# 실습 파일: labs/step12/namespace-baseline.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubemart-order
+  labels:
+    team: order                                  # 비용·알림 라우팅에 쓰는 공통 레이블
+    env: prod
+    pod-security.kubernetes.io/enforce: baseline # 운영 기본: baseline 강제
+    pod-security.kubernetes.io/warn: restricted  # restricted 위반은 경고로 알림
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: order-quota
+  namespace: kubemart-order
+spec:
+  hard:
+    requests.cpu: "8"
+    requests.memory: 16Gi
+    limits.memory: 24Gi
+    pods: "60"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: order-defaults
+  namespace: kubemart-order
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+      default:
+        memory: 256Mi            # CPU limits 기본값은 두지 않는다(스로틀링 회피 정책)
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: business-critical
+value: 100000                    # 숫자가 클수록 먼저 스케줄, 자원 부족 시 나중에 축출
+globalDefault: false
+description: "주문·결제 등 매출 직결 서비스"

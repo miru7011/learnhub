@@ -1,0 +1,12 @@
+# 실습 파일: labs/step10/kustomize/base/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+spec:
+  selector:
+    app: catalog
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

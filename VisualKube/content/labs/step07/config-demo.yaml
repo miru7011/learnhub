@@ -1,0 +1,53 @@
+# 실습 파일: labs/step07/config-demo.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-demo
+  template:
+    metadata:
+      labels:
+        app: config-demo
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          env:
+            - name: LOG_LEVEL                 # ConfigMap의 키 하나만 골라 주입
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: LOG_LEVEL
+            - name: DB_PASSWORD               # Secret의 키 하나 주입
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: DB_PASSWORD
+          envFrom:
+            - prefix: CFG_                    # ConfigMap의 모든 키를 CFG_ 접두사로 주입
+              configMapRef:
+                name: app-config
+          volumeMounts:
+            - name: nginx-conf                # 설정 파일을 디렉터리로 마운트 (갱신 반영됨)
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+            - name: db-secret                 # Secret을 파일로 마운트 (tmpfs)
+              mountPath: /etc/secrets/db
+              readOnly: true
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: app-config
+            items:
+              - key: default.conf             # 이 키만 default.conf 파일로
+                path: default.conf
+        - name: db-secret
+          secret:
+            secretName: db-credentials
+            defaultMode: 0400                 # 소유자 읽기 전용

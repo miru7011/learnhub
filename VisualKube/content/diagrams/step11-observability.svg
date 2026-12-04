@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">관측 가능성의 세 기둥 수집 구조</title>
+<desc id="desc">클러스터의 Pod와 노드에서 나온 메트릭은 Prometheus가 수집하고 Alertmanager가 알림을 보낸다. 로그는 노드별 수집 에이전트를 거쳐 Loki로 모이고, 트레이스는 OpenTelemetry Collector를 거쳐 트레이스 저장소로 모인다. Grafana 대시보드 하나에서 세 신호를 함께 본다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">관측 가능성: 메트릭 · 로그 · 트레이스</text>
+<text x="48" y="90" font-size="16" fill="#475569">세 신호를 각자의 경로로 모아 한 화면에서 연결해 본다</text>
+<rect x="40" y="120" width="330" height="530" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#047857">클러스터</text>
+<rect x="65" y="170" width="280" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="205" y="215.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">애플리케이션 Pod</text>
+<text x="205" y="238.5" font-size="14" fill="#475569" text-anchor="middle">/metrics (RED 지표)</text>
+<text x="205" y="259.5" font-size="14" fill="#475569" text-anchor="middle">stdout 로그 · OTel SDK</text>
+<rect x="65" y="315" width="280" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="205" y="358" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">노드</text>
+<text x="205" y="381" font-size="14" fill="#475569" text-anchor="middle">node-exporter · kubelet/cAdvisor</text>
+<rect x="65" y="435" width="280" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="205" y="478" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">오브젝트 상태</text>
+<text x="205" y="501" font-size="14" fill="#475569" text-anchor="middle">kube-state-metrics</text>
+<rect x="65" y="555" width="280" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="205" y="586" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">쿠버네티스 이벤트</text>
+<text x="205" y="607" font-size="12" fill="#475569" text-anchor="middle">약 1시간 보관 → 외부로</text>
+<text x="470" y="130" font-size="15" font-weight="700" fill="#326CE5">메트릭</text>
+<rect x="470" y="140" width="230" height="90" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="585" y="181" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus</text>
+<text x="585" y="204" font-size="14" fill="#475569" text-anchor="middle">pull(scrape) · PromQL</text>
+<line x1="345" y1="230" x2="468" y2="190" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="345" y1="362" x2="468" y2="200" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="345" y1="482" x2="468" y2="210" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="700" y1="185" x2="778" y2="185" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="780" y="140" width="210" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="885" y="181" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Alertmanager</text>
+<text x="885" y="204" font-size="14" fill="#475569" text-anchor="middle">묶기 · 억제 · 라우팅</text>
+<line x1="990" y1="185" x2="1048" y2="185" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="1050" y="140" width="190" height="90" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1145" y="181" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">온콜 · 채팅</text>
+<text x="1145" y="204" font-size="14" fill="#475569" text-anchor="middle">페이지 · 알림</text>
+<text x="470" y="290" font-size="15" font-weight="700" fill="#326CE5">로그</text>
+<rect x="470" y="300" width="230" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="585" y="341" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">수집 에이전트</text>
+<text x="585" y="364" font-size="14" fill="#475569" text-anchor="middle">Fluent Bit 등 (DaemonSet)</text>
+<line x1="345" y1="250" x2="468" y2="340" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="700" y1="345" x2="778" y2="345" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="780" y="300" width="210" height="90" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="885" y="341" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Loki</text>
+<text x="885" y="364" font-size="14" fill="#475569" text-anchor="middle">레이블 인덱스 · LogQL</text>
+<text x="470" y="450" font-size="15" font-weight="700" fill="#326CE5">트레이스</text>
+<rect x="470" y="460" width="230" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="585" y="501" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">OTel Collector</text>
+<text x="585" y="524" font-size="14" fill="#475569" text-anchor="middle">수신 · 가공 · 전송</text>
+<line x1="345" y1="270" x2="468" y2="500" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="700" y1="505" x2="778" y2="505" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="780" y="460" width="210" height="90" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="885" y="501" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Tempo · Jaeger</text>
+<text x="885" y="524" font-size="14" fill="#475569" text-anchor="middle">스팬 트리 저장</text>
+<rect x="1050" y="300" width="190" height="250" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1145" y="400" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Grafana</text>
+<text x="1145" y="423" font-size="14" fill="#DCE7FB" text-anchor="middle">메트릭 · 로그 · 트레이스</text>
+<text x="1145" y="444" font-size="14" fill="#DCE7FB" text-anchor="middle">하나의 대시보드에서</text>
+<text x="1145" y="465" font-size="14" fill="#DCE7FB" text-anchor="middle">trace_id로 연결</text>
+<line x1="990" y1="345" x2="1048" y2="380" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="990" y1="505" x2="1048" y2="470" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 585 230 L 585 270 L 1145 270 L 1145 298" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">신호 수집 경로</text>
+<line x1="220.39999999999998" y1="685" x2="254.39999999999998" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="264.4" y="690" font-size="14" fill="#475569">조회·알림</text>
+<rect x="364.24" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="408.24" y="690" font-size="14" fill="#475569">저장소</text>
+</svg>

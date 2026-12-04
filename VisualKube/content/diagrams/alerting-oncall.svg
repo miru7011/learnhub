@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">알림 라우팅과 온콜 흐름</title>
+<desc id="desc">PrometheusRule의 알림이 발생하면 Alertmanager가 알림을 묶고 억제 규칙을 적용한 뒤 심각도와 팀 레이블로 라우팅한다. severity=page는 온콜 호출 도구로, 팀 레이블은 팀 채팅 채널로, severity=ticket은 티켓 시스템으로 간다. 페이지는 1차 온콜이 5분 안에 확인하지 않으면 15분 후 2차 온콜, 이어서 팀 리드로 에스컬레이션되며 모든 페이지에는 런북 링크가 붙는다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">알림 라우팅과 온콜</text>
+<text x="48" y="90" font-size="16" fill="#475569">사용자 영향이 있을 때만 사람을 깨우고, 나머지는 채팅과 티켓으로</text>
+<rect x="40" y="150" width="230" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="155" y="200.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">PrometheusRule</text>
+<text x="155" y="223.5" font-size="14" fill="#475569" text-anchor="middle">SLO 번 레이트</text>
+<text x="155" y="244.5" font-size="14" fill="#475569" text-anchor="middle">재시작 · 인증서 만료</text>
+<line x1="270" y1="215" x2="318" y2="215" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="320" y="130" width="300" height="170" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="470" y="190" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Alertmanager</text>
+<text x="470" y="213" font-size="14" fill="#DCE7FB" text-anchor="middle">group_by: alertname, team</text>
+<text x="470" y="234" font-size="14" fill="#DCE7FB" text-anchor="middle">억제: page가 뜨면 ticket 억제</text>
+<text x="470" y="255" font-size="14" fill="#DCE7FB" text-anchor="middle">라우팅: severity · team</text>
+<path d="M 620 170 L 690 170 L 690 160 L 728 160" fill="none" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<path d="M 620 215 L 728 215" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 620 260 L 690 260 L 690 270 L 728 270" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="730" y="115" width="230" height="60" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="845" y="140.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">severity=page</text>
+<text x="845" y="162.5" font-size="13" fill="#475569" text-anchor="middle">온콜 호출 도구</text>
+<rect x="730" y="185" width="230" height="60" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="845" y="210.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">team=order</text>
+<text x="845" y="232.5" font-size="13" fill="#475569" text-anchor="middle">팀 채팅 채널</text>
+<rect x="730" y="255" width="230" height="60" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="845" y="280.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">severity=ticket</text>
+<text x="845" y="302.5" font-size="13" fill="#475569" text-anchor="middle">티켓 시스템</text>
+<rect x="40" y="360" width="1200" height="270" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="58" y="390" font-size="16" font-weight="700" fill="#B45309">에스컬레이션 (페이지 알림)</text>
+<rect x="70" y="410" width="260" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="200" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">1차 온콜</text>
+<text x="200" y="473.5" font-size="14" fill="#475569" text-anchor="middle">5분 내 확인(ack)</text>
+<text x="200" y="494.5" font-size="14" fill="#475569" text-anchor="middle">런북 따라 1차 대응</text>
+<line x1="330" y1="465" x2="418" y2="465" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="330.8" y="429" width="86.5" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="374" y="446" font-size="13" fill="#B91C1C" text-anchor="middle">15분 무응답</text>
+<rect x="420" y="410" width="260" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">2차 온콜</text>
+<text x="550" y="473.5" font-size="14" fill="#475569" text-anchor="middle">자동 호출</text>
+<text x="550" y="494.5" font-size="14" fill="#475569" text-anchor="middle">함께 대응</text>
+<line x1="680" y1="465" x2="768" y2="465" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="681.5" y="429" width="84.9" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="724" y="446" font-size="13" fill="#B91C1C" text-anchor="middle">추가 무응답</text>
+<rect x="770" y="410" width="230" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="885" y="461" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">팀 리드</text>
+<text x="885" y="484" font-size="14" fill="#475569" text-anchor="middle">Sev 판정 · IC 지정</text>
+<rect x="1030" y="410" width="180" height="110" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1120" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">런북 링크</text>
+<text x="1120" y="473.5" font-size="14" fill="#475569" text-anchor="middle">모든 페이지에</text>
+<text x="1120" y="494.5" font-size="14" fill="#475569" text-anchor="middle">대시보드 링크도</text>
+<text x="640" y="575" font-size="15" fill="#475569" text-anchor="middle">주간 로테이션 · 인수인계 노트 · 매주 알림 품질 리뷰(오탐 제거)</text>
+<path d="M 960 160 L 1000 160 L 1000 340 L 200 340 L 200 408" fill="none" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="1010" y="130" width="230" height="170" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1125" y="181" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">번 레이트 알림</text>
+<text x="1125" y="203" font-size="13" fill="#475569" text-anchor="middle">1시간 창에서</text>
+<text x="1125" y="223" font-size="13" fill="#475569" text-anchor="middle">버짓 소모 속도 14.4배</text>
+<text x="1125" y="243" font-size="13" fill="#475569" text-anchor="middle">= 30일 버짓의 2%를</text>
+<text x="1125" y="263" font-size="13" fill="#475569" text-anchor="middle">1시간에 소모</text>
+<line x1="48" y1="695" x2="82" y2="695" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="92" y="700" font-size="14" fill="#475569">페이지(즉시 호출) 경로</text>
+<line x1="278.08000000000004" y1="695" x2="312.08000000000004" y2="695" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="322.08000000000004" y="700" font-size="14" fill="#475569">일반 라우팅</text>
+</svg>

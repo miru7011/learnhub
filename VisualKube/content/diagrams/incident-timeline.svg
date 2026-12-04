@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">장애 대응 타임라인</title>
+<desc id="desc">장애 발생, 탐지, 확인, 완화, 복구, 포스트모템 순서의 타임라인. 장애 발생부터 탐지까지가 MTTD, 탐지부터 확인까지가 MTTA, 장애 발생부터 복구까지가 MTTR이다. 심각도는 Sev1부터 Sev4까지 나누고, IC·Ops·커뮤니케이션으로 역할을 나누며, 완화를 원인 분석보다 먼저 하고, 비난 없는 포스트모템으로 마무리한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">장애 대응 타임라인</text>
+<text x="48" y="90" font-size="16" fill="#475569">줄여야 할 시간: 탐지(MTTD) · 확인(MTTA) · 복구(MTTR)</text>
+<line x1="80" y1="300" x2="1200" y2="300" stroke="#CBD5E1" stroke-width="4"/>
+<circle cx="100" cy="300" r="14" fill="#B91C1C"/>
+<text x="100" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">장애 발생</text>
+<text x="100" y="340" font-size="14" fill="#475569" text-anchor="middle">사용자 영향 시작</text>
+<circle cx="310" cy="300" r="14" fill="#B45309"/>
+<text x="310" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">탐지</text>
+<text x="310" y="340" font-size="14" fill="#475569" text-anchor="middle">알림 발생</text>
+<circle cx="520" cy="300" r="14" fill="#B45309"/>
+<text x="520" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">확인(ack)</text>
+<text x="520" y="340" font-size="14" fill="#475569" text-anchor="middle">온콜 응답 · Sev 판정</text>
+<circle cx="730" cy="300" r="14" fill="#326CE5"/>
+<text x="730" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">완화</text>
+<text x="730" y="340" font-size="14" fill="#475569" text-anchor="middle">롤백 · 우회 · 확장</text>
+<circle cx="940" cy="300" r="14" fill="#10B981"/>
+<text x="940" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">복구</text>
+<text x="940" y="340" font-size="14" fill="#475569" text-anchor="middle">정상화 · 검증</text>
+<circle cx="1150" cy="300" r="14" fill="#475569"/>
+<text x="1150" y="260" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">포스트모템</text>
+<text x="1150" y="340" font-size="14" fill="#475569" text-anchor="middle">5영업일 내 회고</text>
+<path d="M 100 388 L 100 400 L 310 400 L 310 388" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="205" y="426" font-size="15" font-weight="700" fill="#326CE5" text-anchor="middle">MTTD</text>
+<text x="205" y="448" font-size="13" fill="#475569" text-anchor="middle">탐지까지 걸린 시간</text>
+<path d="M 310 388 L 310 400 L 520 400 L 520 388" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="415" y="426" font-size="15" font-weight="700" fill="#326CE5" text-anchor="middle">MTTA</text>
+<text x="415" y="448" font-size="13" fill="#475569" text-anchor="middle">확인까지</text>
+<path d="M 100 478 L 100 490 L 940 490 L 940 478" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="520" y="516" font-size="15" font-weight="700" fill="#326CE5" text-anchor="middle">MTTR</text>
+<text x="520" y="538" font-size="13" fill="#475569" text-anchor="middle">사용자 영향 시작부터 복구까지</text>
+<rect x="40" y="570" width="380" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="610.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">역할 분담</text>
+<text x="230" y="633.5" font-size="14" fill="#475569" text-anchor="middle">IC(지휘) · Ops(조치) · 커뮤니케이션</text>
+<rect x="450" y="570" width="380" height="90" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="610.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">완화가 먼저</text>
+<text x="640" y="633.5" font-size="14" fill="#475569" text-anchor="middle">원인 분석은 출혈을 멈춘 뒤</text>
+<rect x="860" y="570" width="380" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="610.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">비난 없는 포스트모템</text>
+<text x="1050" y="633.5" font-size="14" fill="#475569" text-anchor="middle">타임라인 · 근본 원인 · 후속 조치(담당·기한)</text>
+<rect x="40" y="120" width="1200" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="160.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">심각도</text>
+<text x="640" y="183.5" font-size="14" fill="#475569" text-anchor="middle">Sev1 결제·주문 불가 / Sev2 핵심 기능 일부 장애 / Sev3 부가 기능, 우회 가능 / Sev4 사용자 영향 없음</text>
+</svg>

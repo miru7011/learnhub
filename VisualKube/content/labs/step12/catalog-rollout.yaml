@@ -1,0 +1,50 @@
+# 실습 파일: labs/step12/catalog-rollout.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: catalog
+  namespace: kubemart-order
+spec:
+  replicas: 4
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: catalog
+  template:
+    metadata:
+      labels:
+        app: catalog
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.26          # nginx:1.27로 바꾸면 카나리가 시작된다
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25              # Pod 비율 기준 25% (트래픽 라우터 연동 시 정밀한 % 분할)
+        - pause: {duration: 30s}     # 30초 관찰
+        - setWeight: 50
+        - pause: {}                  # 사람이 승인(promote)할 때까지 대기 = 승인 게이트
+        - setWeight: 100
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+  namespace: kubemart-order
+spec:
+  selector:
+    app: catalog
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

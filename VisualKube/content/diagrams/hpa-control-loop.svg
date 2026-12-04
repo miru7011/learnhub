@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">HPA 제어 루프</title>
+<desc id="desc">kubelet이 컨테이너 자원 사용량을 측정하고, metrics-server가 이를 모아 metrics API로 제공한다. HPA 컨트롤러는 주기적으로 지표를 읽어 원하는 replicas를 계산하고 Deployment의 scale을 갱신한다. ReplicaSet이 Pod를 늘리거나 줄이면 Pod당 부하가 바뀌고 다시 측정된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">HPA 제어 루프</text>
+<text x="48" y="90" font-size="16" fill="#475569">측정 → 계산 → 조정 → 다시 측정을 주기적으로 반복한다</text>
+<rect x="500" y="130" width="280" height="110" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="170.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">① 측정</text>
+<text x="640" y="193.5" font-size="14" fill="#475569" text-anchor="middle">kubelet(cAdvisor)이 컨테이너</text>
+<text x="640" y="214.5" font-size="14" fill="#475569" text-anchor="middle">CPU·메모리 사용량 측정</text>
+<rect x="900" y="300" width="300" height="120" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1050" y="345.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">② 수집</text>
+<text x="1050" y="368.5" font-size="14" fill="#475569" text-anchor="middle">metrics-server가 모아서</text>
+<text x="1050" y="389.5" font-size="14" fill="#475569" text-anchor="middle">metrics.k8s.io API로 제공</text>
+<rect x="500" y="480" width="280" height="120" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="525.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 계산</text>
+<text x="640" y="548.5" font-size="14" fill="#DCE7FB" text-anchor="middle">HPA 컨트롤러가 지표를 읽고</text>
+<text x="640" y="569.5" font-size="14" fill="#DCE7FB" text-anchor="middle">원하는 replicas 계산</text>
+<rect x="80" y="300" width="300" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="230" y="345.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">④ 조정</text>
+<text x="230" y="368.5" font-size="14" fill="#475569" text-anchor="middle">Deployment scale 갱신 →</text>
+<text x="230" y="389.5" font-size="14" fill="#475569" text-anchor="middle">ReplicaSet이 Pod 증감</text>
+<path d="M 780 185 Q 1050 185 1050 296" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 1050 420 Q 1050 540 784 540" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 500 540 Q 230 540 230 424" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 230 300 Q 230 185 496 185" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="174.7" y="199" width="110.6" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="230" y="216" font-size="13" fill="#047857" text-anchor="middle">Pod당 부하 변화</text>
+<rect x="450" y="290" width="380" height="140" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="334.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">계산식</text>
+<text x="640" y="357.5" font-size="14" fill="#475569" text-anchor="middle">ceil(4 × 90% ÷ 60%) = 6</text>
+<text x="640" y="378.5" font-size="14" fill="#475569" text-anchor="middle">허용 오차 내 변화는 무시</text>
+<text x="640" y="399.5" font-size="14" fill="#475569" text-anchor="middle">축소는 안정화 창(기본 300초) 후</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="92" y="690" font-size="14" fill="#475569">제어 루프</text>
+<line x1="188.2" y1="685" x2="222.2" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">부하 변화가 다시 측정됨</text>
+</svg>

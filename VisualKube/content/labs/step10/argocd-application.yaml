@@ -1,0 +1,21 @@
+# 실습 파일: labs/step10/argocd-application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalog-prod
+  namespace: argocd                    # Application은 argocd 네임스페이스에 만든다
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<your-org>/<config-repo>.git   # 본인 설정 저장소로 변경
+    targetRevision: main
+    path: kustomize/overlays/prod      # kustomization.yaml이 있는 경로
+  destination:
+    server: https://kubernetes.default.svc   # Argo CD가 설치된 같은 클러스터
+    namespace: catalog-prod
+  syncPolicy:
+    automated:
+      prune: true                      # Git에서 지운 리소스는 클러스터에서도 삭제
+      selfHeal: true                   # 클러스터 직접 변경(드리프트)을 Git 상태로 복구
+    syncOptions:
+      - CreateNamespace=true

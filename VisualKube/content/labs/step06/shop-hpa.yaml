@@ -1,0 +1,26 @@
+# 실습 파일: labs/step06/shop-hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: shop
+spec:
+  scaleTargetRef:                  # 조정할 대상
+    apiVersion: apps/v1
+    kind: Deployment
+    name: shop
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50   # requests.cpu(20m)의 50% = 10m 를 목표로
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60   # 실습용으로 축소 대기를 1분으로 단축(기본 300초)
+      policies:
+        - type: Pods
+          value: 1                     # 1분에 최대 1개씩 축소
+          periodSeconds: 60

@@ -1,0 +1,19 @@
+# 실습 파일: labs/step16/app-servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: shop-app
+  namespace: monitoring
+  labels:
+    release: monitoring              # Prometheus가 읽는 셀렉터 레이블(릴리스 이름)
+spec:
+  namespaceSelector:
+    matchNames: ["kubemart-order"]   # 다른 네임스페이스의 Service를 수집
+  selector:
+    matchLabels:
+      app: order
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s

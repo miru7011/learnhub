@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" role="img" aria-labelledby="title desc">
+  <title id="title">NiFi 설치와 첫 접속 순서</title>
+  <desc id="desc">JDK 확인, 압축 해제, nifi.properties 수정, 실행, 웹 로그인까지 다섯 단계</desc>
+  <rect width="1040" height="560" fill="#e7eef0"/>
+  <text x="36" y="46" fill="#24343c" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700">설치는 이 다섯 칸 순서입니다</text>
+  <text x="36" y="74" fill="#3d5158" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14">한 칸이 끝나야 다음 칸으로 갑니다. 막히면 그 칸의 확인 명령을 다시 실행하세요.</text>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <g>
+      <rect x="36" y="110" width="176" height="250" rx="10" fill="#fff" stroke="#24343c" stroke-width="2"/>
+      <circle cx="68" cy="146" r="16" fill="#e36b1a"/>
+      <text x="62" y="152" fill="#fff" font-size="16" font-weight="700">1</text>
+      <text x="96" y="152" font-size="16" font-weight="700" fill="#24343c">JDK</text>
+      <text x="52" y="190" font-size="13" fill="#3d5158">Java 21</text>
+      <text x="52" y="214" font-size="13" fill="#3d5158">JAVA_HOME</text>
+      <text x="52" y="250" font-size="12" fill="#1f6f78">확인</text>
+      <text x="52" y="272" font-size="12" fill="#24343c">java -version</text>
+    </g>
+    <path d="M212 230 H236" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="240" y="110" width="176" height="250" rx="10" fill="#fff" stroke="#24343c" stroke-width="2"/>
+      <circle cx="272" cy="146" r="16" fill="#e36b1a"/>
+      <text x="266" y="152" fill="#fff" font-size="16" font-weight="700">2</text>
+      <text x="300" y="152" font-size="16" font-weight="700" fill="#24343c">압축 해제</text>
+      <text x="256" y="190" font-size="13" fill="#3d5158">bin conf lib</text>
+      <text x="256" y="214" font-size="13" fill="#3d5158">logs extensions</text>
+      <text x="256" y="250" font-size="12" fill="#1f6f78">확인</text>
+      <text x="256" y="272" font-size="12" fill="#24343c">conf 폴더가 보인다</text>
+    </g>
+    <path d="M416 230 H440" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="444" y="110" width="200" height="250" rx="10" fill="#fff7f2" stroke="#e36b1a" stroke-width="2"/>
+      <circle cx="476" cy="146" r="16" fill="#e36b1a"/>
+      <text x="470" y="152" fill="#fff" font-size="16" font-weight="700">3</text>
+      <text x="504" y="152" font-size="16" font-weight="700" fill="#24343c">설정 파일</text>
+      <text x="460" y="188" font-size="13" fill="#24343c">nifi.properties</text>
+      <text x="460" y="210" font-size="12" fill="#3d5158">포트 8443</text>
+      <text x="460" y="230" font-size="12" fill="#3d5158">호스트 127.0.0.1</text>
+      <text x="460" y="258" font-size="13" fill="#24343c">bootstrap.conf</text>
+      <text x="460" y="280" font-size="12" fill="#3d5158">힙 1g / 2g</text>
+      <text x="460" y="320" font-size="12" fill="#1f6f78">여기만 고치고 저장</text>
+    </g>
+    <path d="M644 230 H668" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="672" y="110" width="160" height="250" rx="10" fill="#fff" stroke="#24343c" stroke-width="2"/>
+      <circle cx="704" cy="146" r="16" fill="#e36b1a"/>
+      <text x="698" y="152" fill="#fff" font-size="16" font-weight="700">4</text>
+      <text x="732" y="152" font-size="16" font-weight="700" fill="#24343c">실행</text>
+      <text x="688" y="196" font-size="12" fill="#24343c">nifi.sh start</text>
+      <text x="688" y="220" font-size="12" fill="#24343c">nifi.cmd start</text>
+      <text x="688" y="256" font-size="12" fill="#1f6f78">확인</text>
+      <text x="688" y="278" font-size="12" fill="#24343c">logs/nifi-app.log</text>
+      <text x="688" y="300" font-size="12" fill="#24343c">Started 문구</text>
+    </g>
+    <path d="M832 230 H856" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="860" y="110" width="148" height="250" rx="10" fill="#fff" stroke="#1f7a4d" stroke-width="2"/>
+      <circle cx="892" cy="146" r="16" fill="#1f7a4d"/>
+      <text x="886" y="152" fill="#fff" font-size="16" font-weight="700">5</text>
+      <text x="916" y="152" font-size="16" font-weight="700" fill="#24343c">로그인</text>
+      <text x="876" y="196" font-size="12" fill="#24343c">https://</text>
+      <text x="876" y="216" font-size="12" fill="#24343c">127.0.0.1:8443</text>
+      <text x="876" y="248" font-size="12" fill="#3d5158">/nifi</text>
+      <text x="876" y="280" font-size="12" fill="#1f6f78">계정은 로그에</text>
+      <text x="876" y="300" font-size="12" fill="#1f6f78">한 번 출력</text>
+    </g>
+  </g>
+  <text x="36" y="410" fill="#24343c" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700">막히는 지점</text>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" fill="#3d5158">
+    <rect x="36" y="428" width="310" height="96" rx="8" fill="#fff" stroke="#b43333"/>
+    <text x="52" y="456" fill="#b43333" font-weight="700">포트 충돌</text>
+    <text x="52" y="480">8443을 다른 프로그램이 쓰면</text>
+    <text x="52" y="500">nifi.web.https.port 만 바꿉니다.</text>
+    <rect x="364" y="428" width="310" height="96" rx="8" fill="#fff" stroke="#b45309"/>
+    <text x="380" y="456" fill="#9a4b12" font-weight="700">Java를 못 찾음</text>
+    <text x="380" y="480">java -version 이 21이 아니면</text>
+    <text x="380" y="500">JAVA_HOME 을 JDK 21로 고정.</text>
+    <rect x="692" y="428" width="312" height="96" rx="8" fill="#fff" stroke="#1f6f78"/>
+    <text x="708" y="456" fill="#1f6f78" font-weight="700">비밀번호를 모름</text>
+    <text x="708" y="480">nifi-app.log 의 Generated Password</text>
+    <text x="708" y="500">또는 set-single-user-credentials</text>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#24343c"/>
+    </marker>
+  </defs>
+</svg>

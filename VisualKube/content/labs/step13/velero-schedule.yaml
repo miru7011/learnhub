@@ -1,0 +1,14 @@
+# 실습 파일: labs/step13/velero-schedule.yaml
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: kubemart-daily
+  namespace: velero
+spec:
+  schedule: "0 3 * * *"            # 매일 03:00 (cron 형식)
+  template:
+    includedNamespaces:
+      - kubemart-order
+      - kubemart-catalog
+    snapshotVolumes: true           # PV 스냅샷 포함 (CSI 스냅샷 등 환경 설정 필요)
+    ttl: 720h0m0s                   # 30일 보관

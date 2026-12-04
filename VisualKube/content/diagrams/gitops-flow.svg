@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">GitOps 동기화 루프</title>
+<desc id="desc">사람은 풀 리퀘스트로만 Git의 원하는 상태를 바꾼다. Argo CD는 주기적으로 Git과 클러스터의 현재 상태를 비교해 차이가 있으면 동기화한다. 누군가 kubectl로 클러스터를 직접 바꿔 드리프트가 생기면 selfHeal이 Git 상태로 되돌리고, Git에서 삭제된 리소스는 prune으로 정리된다. 롤백은 git revert로 한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">GitOps 동기화 루프</text>
+<text x="48" y="90" font-size="16" fill="#475569">변경은 Git으로만, 클러스터는 Git을 따라간다</text>
+<rect x="40" y="140" width="250" height="120" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="165" y="185.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">개발자 · 운영자</text>
+<text x="165" y="208.5" font-size="14" fill="#475569" text-anchor="middle">풀 리퀘스트 작성</text>
+<text x="165" y="229.5" font-size="14" fill="#475569" text-anchor="middle">코드 리뷰 · 승인</text>
+<line x1="290" y1="200" x2="448" y2="200" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="343.8" y="164" width="52.4" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="370" y="181" font-size="13" fill="#047857" text-anchor="middle">merge</text>
+<rect x="450" y="130" width="380" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="180" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Git  (원하는 상태)</text>
+<text x="640" y="203" font-size="14" fill="#475569" text-anchor="middle">main 브랜치의 매니페스트</text>
+<text x="640" y="224" font-size="14" fill="#475569" text-anchor="middle">모든 변경 = 커밋 이력</text>
+<text x="640" y="245" font-size="14" fill="#475569" text-anchor="middle">롤백 = git revert</text>
+<rect x="450" y="440" width="380" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="640" y="500.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">클러스터  (현재 상태)</text>
+<text x="640" y="523.5" font-size="14" fill="#475569" text-anchor="middle">실제로 실행 중인 리소스</text>
+<text x="640" y="544.5" font-size="14" fill="#475569" text-anchor="middle">Deployment · Service · ...</text>
+<rect x="930" y="285" width="300" height="150" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1080" y="335" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Argo CD</text>
+<text x="1080" y="358" font-size="14" fill="#DCE7FB" text-anchor="middle">① 비교(diff)</text>
+<text x="1080" y="379" font-size="14" fill="#DCE7FB" text-anchor="middle">② 동기화(sync)</text>
+<text x="1080" y="400" font-size="14" fill="#DCE7FB" text-anchor="middle">③ 상태·헬스 보고</text>
+<path d="M 830 205 Q 1080 205 1080 281" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="915.5" y="184" width="129.1" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="980" y="201" font-size="13" fill="#475569" text-anchor="middle">pull · 주기적 비교</text>
+<path d="M 1080 435 Q 1080 515 834 515" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="930.0" y="504" width="100.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="980" y="521" font-size="13" fill="#047857" text-anchor="middle">apply (sync)</text>
+<rect x="40" y="440" width="300" height="150" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="190" y="500.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">드리프트 발생</text>
+<text x="190" y="523.5" font-size="14" fill="#475569" text-anchor="middle">kubectl scale · edit 로</text>
+<text x="190" y="544.5" font-size="14" fill="#475569" text-anchor="middle">클러스터를 직접 변경</text>
+<line x1="340" y1="515" x2="448" y2="515" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<path d="M 640 440 L 640 285" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="436.9" y="344" width="406.3" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="640" y="361" font-size="13" fill="#475569" text-anchor="middle">selfHeal: Git 값으로 되돌림 · prune: Git에서 지운 리소스 삭제</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">정상 변경 경로</text>
+<line x1="220.39999999999998" y1="685" x2="254.39999999999998" y2="685" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="264.4" y="690" font-size="14" fill="#475569">드리프트(우회 변경)</text>
+<line x1="432.28" y1="685" x2="466.28" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="476.28" y="690" font-size="14" fill="#475569">감시·비교</text>
+</svg>

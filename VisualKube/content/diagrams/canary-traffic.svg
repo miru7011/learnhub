@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">카나리 배포 트래픽 비율 변화</title>
+<desc id="desc">카나리 배포는 새 버전에 트래픽 5%를 보내고 오류율, p99 지연 시간, 포화도를 분석한 뒤 25%, 50%로 늘린다. 50% 단계에서는 사람의 승인을 거치고, 100%가 되면 승격이 완료된다. 어느 단계에서든 중단 조건을 넘으면 즉시 0%로 되돌린다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">카나리 배포: 트래픽을 조금씩 옮기며 검증</text>
+<text x="48" y="90" font-size="16" fill="#475569">각 단계에서 지표를 분석하고, 기준을 넘으면 자동으로 중단한다</text>
+<text x="48" y="150" font-size="15" font-weight="700" fill="#475569">트래픽 비율</text>
+<text x="48" y="212" font-size="16" font-weight="700" fill="#0F172A">1단계</text>
+<rect x="168" y="185" width="722" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="130" y="185" width="38" height="44" fill="#326CE5"/>
+<text x="529" y="213" font-size="15" fill="#475569" text-anchor="middle">안정 버전 95%</text>
+<text x="180" y="213" font-size="15" font-weight="700" fill="#326CE5">카나리 5%</text>
+<rect x="920" y="175" width="320" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1080" y="202.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">분석 (5~10분 관찰)</text>
+<text x="1080" y="224.5" font-size="13" fill="#475569" text-anchor="middle">오류율 · p99 지연 · 포화도</text>
+<line x1="890" y1="207" x2="918" y2="207" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1080" y1="239" x2="1080" y2="278" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<text x="48" y="317" font-size="16" font-weight="700" fill="#0F172A">2단계</text>
+<rect x="320" y="290" width="570" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="130" y="290" width="190" height="44" fill="#326CE5"/>
+<text x="605" y="318" font-size="15" fill="#475569" text-anchor="middle">안정 버전 75%</text>
+<text x="225" y="318" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">카나리 25%</text>
+<rect x="920" y="280" width="320" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1080" y="307.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">분석 (5~10분 관찰)</text>
+<text x="1080" y="329.5" font-size="13" fill="#475569" text-anchor="middle">오류율 · p99 지연 · 포화도</text>
+<line x1="890" y1="312" x2="918" y2="312" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1080" y1="344" x2="1080" y2="383" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<text x="48" y="422" font-size="16" font-weight="700" fill="#0F172A">3단계</text>
+<rect x="510" y="395" width="380" height="44" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="130" y="395" width="380" height="44" fill="#326CE5"/>
+<text x="700" y="423" font-size="15" fill="#475569" text-anchor="middle">안정 버전 50%</text>
+<text x="320" y="423" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">카나리 50%</text>
+<rect x="920" y="385" width="320" height="64" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1080" y="412.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">분석 + 사람 승인</text>
+<text x="1080" y="434.5" font-size="13" fill="#475569" text-anchor="middle">오류율 · p99 지연 · 포화도</text>
+<line x1="890" y1="417" x2="918" y2="417" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1080" y1="449" x2="1080" y2="488" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<text x="48" y="527" font-size="16" font-weight="700" fill="#0F172A">4단계</text>
+<rect x="130" y="500" width="760" height="44" fill="#326CE5"/>
+<text x="510" y="528" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">카나리 100%</text>
+<rect x="920" y="490" width="320" height="64" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1080" y="517.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">승격 완료</text>
+<text x="1080" y="539.5" font-size="13" fill="#475569" text-anchor="middle">구 버전 축소 · 다음 배포 준비</text>
+<line x1="890" y1="522" x2="918" y2="522" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="130" y="600" width="760" height="70" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="510" y="640.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">중단 조건 예: 카나리 오류율이 안정 버전보다 1%p 이상 높음 · p99 지연 20% 이상 악화</text>
+<line x1="920" y1="635" x2="892" y2="635" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<text x="1080" y="640" font-size="14" fill="#B91C1C" text-anchor="middle">하나라도 실패하면 즉시 0%로</text>
+<rect x="48" y="684" width="30" height="20" rx="5" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="92" y="700" font-size="14" fill="#475569">카나리(새 버전)</text>
+<rect x="231.88" y="684" width="30" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="275.88" y="700" font-size="14" fill="#475569">안정 버전</text>
+</svg>

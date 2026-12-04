@@ -1,0 +1,21 @@
+# 실습 파일: labs/step07/app-config.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # 단순 키-값: 환경 변수로 주입할 값
+  APP_MODE: "production"
+  LOG_LEVEL: "info"
+  FEATURE_NEW_CHECKOUT: "false"
+  # 파일 형태의 값: 볼륨으로 마운트하면 파일이 된다
+  default.conf: |
+    server {
+      listen 80;
+      location / {
+        root /usr/share/nginx/html;
+      }
+      location /healthz {
+        return 200 'ok';
+      }
+    }

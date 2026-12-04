@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" role="img" aria-labelledby="title desc">
+  <title id="title">NiFi 웹 화면 지도</title>
+  <desc id="desc">위 도구막대, 왼쪽 Operate 팔레트, 가운데 캔버스, Processor 설정창의 다섯 탭</desc>
+  <rect width="1040" height="600" fill="#d5e0e4"/>
+  <text x="24" y="32" fill="#24343c" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700">화면을 네 구역으로 나눠 보면 메뉴가 외워집니다</text>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="16" y="48" width="1008" height="48" rx="6" fill="#24343c"/>
+    <text x="32" y="78" fill="#fff" font-size="14">위 도구막대</text>
+    <rect x="150" y="60" width="88" height="26" rx="4" fill="#e36b1a"/>
+    <text x="162" y="78" fill="#fff" font-size="12">Processor</text>
+    <rect x="248" y="60" width="70" height="26" rx="4" fill="#3d5158"/>
+    <text x="258" y="78" fill="#fff" font-size="12">Input</text>
+    <rect x="328" y="60" width="70" height="26" rx="4" fill="#3d5158"/>
+    <text x="338" y="78" fill="#fff" font-size="12">Output</text>
+    <rect x="408" y="60" width="110" height="26" rx="4" fill="#3d5158"/>
+    <text x="418" y="78" fill="#fff" font-size="12">Process Group</text>
+    <rect x="528" y="60" width="70" height="26" rx="4" fill="#3d5158"/>
+    <text x="540" y="78" fill="#fff" font-size="12">Funnel</text>
+    <text x="630" y="78" fill="#c5d2d6" font-size="12">아이콘을 캔버스로 끌어 놓습니다</text>
+
+    <rect x="16" y="112" width="180" height="300" rx="6" fill="#fff" stroke="#24343c"/>
+    <text x="28" y="140" font-size="14" font-weight="700" fill="#24343c">왼쪽 팔레트</text>
+    <rect x="28" y="156" width="156" height="36" rx="4" fill="#fff4ec" stroke="#e36b1a"/>
+    <text x="40" y="179" font-size="13" fill="#24343c">Operate — 시작/정지</text>
+    <rect x="28" y="202" width="156" height="36" rx="4" fill="#e8f4f4" stroke="#1f6f78"/>
+    <text x="40" y="225" font-size="13" fill="#24343c">Navigate — 그룹 이동</text>
+    <text x="28" y="268" font-size="12" fill="#3d5158">Processor를 누르면</text>
+    <text x="28" y="288" font-size="12" fill="#3d5158">재생 버튼이 여기에</text>
+    <text x="28" y="308" font-size="12" fill="#3d5158">나타납니다.</text>
+    <text x="28" y="348" font-size="12" fill="#1f7a4d">시작 전에 Relationship을</text>
+    <text x="28" y="368" font-size="12" fill="#1f7a4d">연결했는지 먼저 봅니다.</text>
+
+    <rect x="212" y="112" width="470" height="300" rx="6" fill="#f7fbfb" stroke="#24343c"/>
+    <text x="228" y="140" font-size="14" font-weight="700" fill="#24343c">캔버스</text>
+    <rect x="250" y="180" width="150" height="72" rx="6" fill="#fff" stroke="#24343c"/>
+    <rect x="250" y="180" width="8" height="72" fill="#e36b1a"/>
+    <text x="268" y="210" font-size="13" fill="#24343c">GetFile</text>
+    <text x="268" y="230" font-size="11" fill="#1f7a4d">success ●</text>
+    <path d="M400 216 H450" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <text x="408" y="208" font-size="11" fill="#3d5158">Queue 0</text>
+    <rect x="454" y="180" width="180" height="72" rx="6" fill="#fff" stroke="#24343c"/>
+    <rect x="454" y="180" width="8" height="72" fill="#1f6f78"/>
+    <text x="472" y="210" font-size="13" fill="#24343c">PutDatabaseRecord</text>
+    <text x="472" y="230" font-size="11" fill="#b43333">failure ● 미연결</text>
+    <text x="228" y="300" font-size="13" fill="#b43333">failure 점이 비어 있으면 시작이 거절되거나 큐에 멈춥니다.</text>
+    <text x="228" y="324" font-size="13" fill="#3d5158">빈 곳을 우클릭하면 Processor를 추가할 수 있습니다.</text>
+    <text x="228" y="360" font-size="12" fill="#3d5158">가운데 큰 영역이 작업 공간입니다. 줌은 아래 슬라이더.</text>
+
+    <rect x="698" y="112" width="326" height="460" rx="6" fill="#fff" stroke="#e36b1a" stroke-width="2"/>
+    <text x="714" y="140" font-size="14" font-weight="700" fill="#9a4b12">Processor 설정창</text>
+    <text x="714" y="162" font-size="12" fill="#3d5158">상자를 더블클릭하면 열립니다</text>
+    <g font-size="13">
+      <rect x="714" y="180" width="90" height="28" rx="4" fill="#24343c"/>
+      <text x="726" y="199" fill="#fff">Settings</text>
+      <rect x="812" y="180" width="96" height="28" rx="4" fill="#e7eef0"/>
+      <text x="820" y="199" fill="#24343c">Scheduling</text>
+      <rect x="714" y="216" width="100" height="28" rx="4" fill="#fff4ec" stroke="#e36b1a"/>
+      <text x="724" y="235" fill="#9a4b12">Properties</text>
+      <rect x="822" y="216" width="120" height="28" rx="4" fill="#e7eef0"/>
+      <text x="832" y="235" fill="#24343c">Relationships</text>
+      <rect x="714" y="252" width="100" height="28" rx="4" fill="#e7eef0"/>
+      <text x="728" y="271" fill="#24343c">Comments</text>
+    </g>
+    <text x="714" y="310" font-size="13" font-weight="700" fill="#24343c">이 탭에서 정하는 것</text>
+    <text x="714" y="334" font-size="12" fill="#3d5158">Settings — 이름, 벌점, 동시 실행 수</text>
+    <text x="714" y="356" font-size="12" fill="#3d5158">Scheduling — 타이머 또는 CRON</text>
+    <text x="714" y="378" font-size="12" fill="#3d5158">Properties — 경로, URL, 서비스</text>
+    <text x="714" y="400" font-size="12" fill="#3d5158">Relationships — success를 어디로</text>
+    <text x="714" y="422" font-size="12" fill="#3d5158">Comments — 다음 사람을 위한 메모</text>
+    <rect x="714" y="448" width="290" height="100" rx="6" fill="#fff4ec"/>
+    <text x="728" y="476" font-size="13" font-weight="700" fill="#9a4b12">APPLY를 눌러야 저장됩니다</text>
+    <text x="728" y="500" font-size="12" fill="#3d5158">창을 그냥 닫으면 값이 사라집니다.</text>
+    <text x="728" y="522" font-size="12" fill="#3d5158">노란 경고는 필수 속성이 빈 상태입니다.</text>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#24343c"/>
+    </marker>
+  </defs>
+</svg>

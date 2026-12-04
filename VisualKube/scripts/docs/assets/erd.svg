@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="'Malgun Gothic',sans-serif" font-size="14">
+  <defs>
+    <marker id="many" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="14" markerHeight="14" orient="auto"><path d="M2 10 L18 2 M2 10 L18 10 M2 10 L18 18" stroke="#475569" stroke-width="1.6" fill="none"/></marker>
+    <marker id="one" viewBox="0 0 20 20" refX="2" refY="10" markerWidth="14" markerHeight="14" orient="auto"><path d="M6 2 L6 18 M11 2 L11 18" stroke="#475569" stroke-width="1.6"/></marker>
+    <marker id="zone" viewBox="0 0 20 20" refX="2" refY="10" markerWidth="14" markerHeight="14" orient="auto"><circle cx="12" cy="10" r="4" fill="#fff" stroke="#475569" stroke-width="1.6"/><path d="M5 2 L5 18" stroke="#475569" stroke-width="1.6"/></marker>
+  </defs>
+  <rect width="1280" height="800" fill="#fff"/>
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#0f172a">VisualKube ERD (001_init.sql)</text>
+  <text x="40" y="76" font-size="15" fill="#475569">PK 굵게 · FK 파란색 · 모든 FK 는 ON DELETE CASCADE (accepted_answer_id 만 SET NULL) · 공유 DB 이므로 vk_ 접두사</text>
+
+  <!-- vk_users -->
+  <g transform="translate(470,110)">
+    <rect width="300" height="250" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="300" height="38" rx="10" fill="#326CE5"/><rect y="28" width="300" height="10" fill="#326CE5"/>
+    <text x="150" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_users</text>
+    <text x="14" y="64" font-weight="700">id BIGINT IDENTITY PK</text>
+    <text x="14" y="90">google_sub VARCHAR(255) UNIQUE</text>
+    <text x="14" y="116">email VARCHAR(320)</text>
+    <text x="14" y="142">name VARCHAR(200)</text>
+    <text x="14" y="168">picture TEXT NULL</text>
+    <text x="14" y="194">role VARCHAR(10) user|admin</text>
+    <text x="14" y="220">created_at · last_login_at</text>
+  </g>
+
+  <!-- vk_progress -->
+  <g transform="translate(40,130)">
+    <rect width="300" height="150" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="300" height="38" rx="10" fill="#326CE5"/><rect y="28" width="300" height="10" fill="#326CE5"/>
+    <text x="150" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_progress</text>
+    <text x="14" y="64" font-weight="700" fill="#1d4ed8">user_id BIGINT PK, FK</text>
+    <text x="14" y="90" font-weight="700">lesson_slug VARCHAR(100) PK</text>
+    <text x="14" y="116">completed_at TIMESTAMPTZ</text>
+  </g>
+
+  <!-- vk_quiz_results -->
+  <g transform="translate(40,330)">
+    <rect width="300" height="200" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="300" height="38" rx="10" fill="#326CE5"/><rect y="28" width="300" height="10" fill="#326CE5"/>
+    <text x="150" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_quiz_results</text>
+    <text x="14" y="64" font-weight="700">id BIGINT IDENTITY PK</text>
+    <text x="14" y="90" fill="#1d4ed8">user_id BIGINT FK</text>
+    <text x="14" y="116">lesson_slug VARCHAR(100)</text>
+    <text x="14" y="142">score INT ≥0, total INT &gt;0</text>
+    <text x="14" y="168">CHECK score ≤ total · created_at</text>
+  </g>
+
+  <!-- vk_questions -->
+  <g transform="translate(470,430)">
+    <rect width="320" height="300" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="320" height="38" rx="10" fill="#326CE5"/><rect y="28" width="320" height="10" fill="#326CE5"/>
+    <text x="160" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_questions</text>
+    <text x="14" y="64" font-weight="700">id BIGINT IDENTITY PK</text>
+    <text x="14" y="90" fill="#1d4ed8">user_id BIGINT FK</text>
+    <text x="14" y="116">lesson_slug VARCHAR(100) NULL</text>
+    <text x="14" y="142">title VARCHAR(200)</text>
+    <text x="14" y="168">body TEXT</text>
+    <text x="14" y="194" fill="#1d4ed8">accepted_answer_id BIGINT NULL FK</text>
+    <text x="14" y="220">view_count INT DEFAULT 0</text>
+    <text x="14" y="246">created_at · updated_at</text>
+    <text x="14" y="272">deleted_at NULL (소프트 삭제)</text>
+  </g>
+
+  <!-- vk_answers -->
+  <g transform="translate(920,470)">
+    <rect width="320" height="220" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="320" height="38" rx="10" fill="#326CE5"/><rect y="28" width="320" height="10" fill="#326CE5"/>
+    <text x="160" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_answers</text>
+    <text x="14" y="64" font-weight="700">id BIGINT IDENTITY PK</text>
+    <text x="14" y="90" fill="#1d4ed8">question_id BIGINT FK</text>
+    <text x="14" y="116" fill="#1d4ed8">user_id BIGINT FK</text>
+    <text x="14" y="142">body TEXT</text>
+    <text x="14" y="168">created_at · updated_at</text>
+    <text x="14" y="194">deleted_at NULL</text>
+  </g>
+
+  <!-- vk_documents -->
+  <g transform="translate(920,100)">
+    <rect width="320" height="330" rx="10" fill="#fff" stroke="#326CE5" stroke-width="2"/>
+    <rect width="320" height="38" rx="10" fill="#326CE5"/><rect y="28" width="320" height="10" fill="#326CE5"/>
+    <text x="160" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">vk_documents</text>
+    <text x="14" y="64" font-weight="700">id BIGINT IDENTITY PK</text>
+    <text x="14" y="90" fill="#1d4ed8">user_id BIGINT FK</text>
+    <text x="14" y="116">title VARCHAR(200)</text>
+    <text x="14" y="142">summary VARCHAR(500) · body TEXT</text>
+    <text x="14" y="168">category VARCHAR(50)</text>
+    <text x="14" y="194">tags TEXT[] (GIN 인덱스)</text>
+    <text x="14" y="220">file_name · file_path VARCHAR(255)</text>
+    <text x="14" y="246">file_size BIGINT · file_mime</text>
+    <text x="14" y="272">created_at · updated_at</text>
+    <text x="14" y="298">deleted_at NULL</text>
+  </g>
+
+  <!-- vk_schema_migrations -->
+  <g transform="translate(40,600)">
+    <rect width="300" height="110" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="150" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">vk_schema_migrations</text>
+    <text x="14" y="62" font-weight="700">version VARCHAR(100) PK</text>
+    <text x="14" y="88">applied_at TIMESTAMPTZ</text>
+  </g>
+
+  <!-- relations: users 1 — N others -->
+  <g stroke="#475569" stroke-width="1.8" fill="none">
+    <path d="M470 205 L340 205" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M470 280 L400 280 L400 430 L340 430" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M620 360 L620 430" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M770 200 L920 200" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M770 320 L860 320 L860 610 L920 610" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M790 540 L920 540" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M920 650 L830 650 L830 625 L790 625" marker-start="url(#one)" marker-end="url(#zone)" stroke-dasharray="6 4"/>
+  </g>
+  <text x="380" y="196" font-size="12" fill="#475569">1 : N</text>
+  <text x="808" y="190" font-size="12" fill="#475569">1 : N</text>
+  <text x="808" y="532" font-size="12" fill="#475569">1 : N</text>
+  <text x="800" y="765" font-size="13" fill="#475569">점선: vk_questions.accepted_answer_id → vk_answers.id (0..1, ON DELETE SET NULL)</text>
+</svg>

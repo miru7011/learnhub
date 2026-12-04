@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Deployment, ReplicaSet, Pod, Service 관계도</title>
+<desc id="desc">Deployment가 ReplicaSet을 만들고, ReplicaSet이 app: web 레이블을 가진 Pod 3개를 유지한다. Service는 같은 레이블 셀렉터로 Pod를 찾아 클라이언트 트래픽을 분산한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">핵심 오브젝트: 소유 관계와 레이블 셀렉터</text>
+<text x="48" y="90" font-size="16" fill="#475569">오브젝트는 이름이 아니라 레이블로 서로를 찾는다</text>
+<rect x="40" y="150" width="300" height="110" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="190" y="190.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Deployment  web</text>
+<text x="190" y="213.5" font-size="14" fill="#DCE7FB" text-anchor="middle">replicas: 3 · 롤링 업데이트</text>
+<text x="190" y="234.5" font-size="14" fill="#DCE7FB" text-anchor="middle">image: nginx:1.27</text>
+<line x1="190" y1="260" x2="190" y2="318" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="152.4" y="276" width="75.3" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="190" y="293" font-size="13" fill="#475569" text-anchor="middle">생성·관리</text>
+<rect x="40" y="320" width="300" height="110" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="190" y="360.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">ReplicaSet  web-5c7b…</text>
+<text x="190" y="383.5" font-size="14" fill="#475569" text-anchor="middle">개수 유지 (원하는 3 = 현재 3)</text>
+<text x="190" y="404.5" font-size="14" fill="#475569" text-anchor="middle">selector: app=web</text>
+<path d="M 340 375 L 400 375 L 400 210 L 448 210" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 340 375 L 448 375" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 340 375 L 400 375 L 400 540 L 448 540" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="374.0" y="439" width="42.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="395" y="456" font-size="13" fill="#475569" text-anchor="middle">생성</text>
+<rect x="450" y="150" width="330" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="615" y="195.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Pod  web-…-2kq9x</text>
+<text x="615" y="218.5" font-size="14" fill="#475569" text-anchor="middle">labels: app=web, tier=frontend</text>
+<text x="615" y="239.5" font-size="14" fill="#475569" text-anchor="middle">IP 10.244.1.7  ·  worker</text>
+<rect x="450" y="315" width="330" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="615" y="360.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Pod  web-…-8vnmz</text>
+<text x="615" y="383.5" font-size="14" fill="#475569" text-anchor="middle">labels: app=web, tier=frontend</text>
+<text x="615" y="404.5" font-size="14" fill="#475569" text-anchor="middle">IP 10.244.2.7  ·  worker2</text>
+<rect x="450" y="480" width="330" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="615" y="525.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Pod  web-…-tx4pl</text>
+<text x="615" y="548.5" font-size="14" fill="#475569" text-anchor="middle">labels: app=web, tier=frontend</text>
+<text x="615" y="569.5" font-size="14" fill="#475569" text-anchor="middle">IP 10.244.3.7  ·  worker</text>
+<rect x="940" y="300" width="290" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1085" y="350" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Service  web</text>
+<text x="1085" y="373" font-size="14" fill="#475569" text-anchor="middle">type: ClusterIP</text>
+<text x="1085" y="394" font-size="14" fill="#475569" text-anchor="middle">selector: app=web</text>
+<text x="1085" y="415" font-size="14" fill="#475569" text-anchor="middle">web.default.svc.cluster.local</text>
+<line x1="938" y1="340" x2="782" y2="210" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="938" y1="375" x2="782" y2="375" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="938" y1="410" x2="782" y2="540" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="980" y="150" width="210" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1085" y="186" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">클라이언트</text>
+<text x="1085" y="209" font-size="14" fill="#475569" text-anchor="middle">다른 Pod · 외부 요청</text>
+<line x1="1085" y1="230" x2="1085" y2="298" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="940" y="500" width="290" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1085" y="550.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">EndpointSlice</text>
+<text x="1085" y="573.5" font-size="14" fill="#475569" text-anchor="middle">Ready인 Pod IP만 등록</text>
+<text x="1085" y="594.5" font-size="14" fill="#475569" text-anchor="middle">kube-proxy가 규칙으로 변환</text>
+<line x1="1085" y1="450" x2="1085" y2="498" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">요청·트래픽 흐름</text>
+<line x1="238.04000000000002" y1="685" x2="272.04" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="282.04" y="690" font-size="14" fill="#475569">제어·관리 관계</text>
+<rect x="414.08000000000004" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="458.08000000000004" y="690" font-size="14" fill="#475569">쿠버네티스 구성 요소</text>
+</svg>

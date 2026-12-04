@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">네트워크 장애 점검 순서</title>
+<desc id="desc">네트워크 장애는 바깥에서 안으로 점검한다. Gateway·Ingress의 상태 조건, Service의 셀렉터와 포트, EndpointSlice에 Ready Pod IP가 있는지, Pod 자체의 준비 상태와 포트 바인딩, CoreDNS를 통한 이름 조회, NetworkPolicy 허용 규칙 순서다. 응답 코드 502는 백엔드 연결 종료나 프로토콜 불일치, 503은 준비된 백엔드 없음, 504는 백엔드 지연, 시간 초과나 연결 거부는 정책 차단이나 포트 문제를 의심한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">네트워크 장애 점검 순서</text>
+<text x="48" y="90" font-size="16" fill="#475569">Gateway → Service → EndpointSlice → Pod → DNS → NetworkPolicy</text>
+<rect x="40" y="150" width="185" height="150" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="132.5" y="178" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gateway · Ingress</text>
+<text x="132.5" y="199" font-size="12" fill="#DCE7FB" text-anchor="middle">Programmed · Accepted</text>
+<text x="132.5" y="218" font-size="12" fill="#DCE7FB" text-anchor="middle">Route 조건 · 컨트롤러 로그</text>
+<circle cx="60" cy="135" r="13" fill="#326CE5"/>
+<text x="60" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<line x1="225" y1="225" x2="243" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="245" y="150" width="185" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="337.5" y="178" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Service</text>
+<text x="337.5" y="199" font-size="12" fill="#475569" text-anchor="middle">셀렉터 · port/targetPort</text>
+<text x="337.5" y="218" font-size="12" fill="#475569" text-anchor="middle">get svc -o yaml</text>
+<circle cx="265" cy="135" r="13" fill="#326CE5"/>
+<text x="265" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="430" y1="225" x2="448" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="450" y="150" width="185" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="542.5" y="178" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">EndpointSlice</text>
+<text x="542.5" y="199" font-size="12" fill="#475569" text-anchor="middle">Ready Pod IP 존재?</text>
+<text x="542.5" y="218" font-size="12" fill="#475569" text-anchor="middle">get endpointslices</text>
+<circle cx="470" cy="135" r="13" fill="#326CE5"/>
+<text x="470" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<line x1="635" y1="225" x2="653" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="655" y="150" width="185" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="747.5" y="178" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod</text>
+<text x="747.5" y="199" font-size="12" fill="#475569" text-anchor="middle">Ready · 포트 바인딩</text>
+<text x="747.5" y="218" font-size="12" fill="#475569" text-anchor="middle">wget podIP:port</text>
+<circle cx="675" cy="135" r="13" fill="#326CE5"/>
+<text x="675" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<line x1="840" y1="225" x2="858" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="860" y="150" width="185" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="952.5" y="178" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">DNS</text>
+<text x="952.5" y="199" font-size="12" fill="#475569" text-anchor="middle">CoreDNS · resolv.conf</text>
+<text x="952.5" y="218" font-size="12" fill="#475569" text-anchor="middle">nslookup svc.ns.svc</text>
+<circle cx="880" cy="135" r="13" fill="#326CE5"/>
+<text x="880" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<line x1="1045" y1="225" x2="1063" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="1065" y="150" width="185" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1157.5" y="178" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">NetworkPolicy</text>
+<text x="1157.5" y="199" font-size="12" fill="#475569" text-anchor="middle">허용 규칙 · DNS egress</text>
+<text x="1157.5" y="218" font-size="12" fill="#475569" text-anchor="middle">get networkpolicy</text>
+<circle cx="1085" cy="135" r="13" fill="#326CE5"/>
+<text x="1085" y="140" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="640" y="345" font-size="15" fill="#475569" text-anchor="middle">바깥에서 안으로: 정상인 단계를 지워 가며 끊어진 곳을 찾는다</text>
+<rect x="40" y="380" width="1200" height="270" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="410" font-size="16" font-weight="700" fill="#475569">응답 코드로 범위 좁히기</text>
+<rect x="70" y="430" width="270" height="190" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="205" y="502.5" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">502</text>
+<text x="205" y="525.5" font-size="14" fill="#475569" text-anchor="middle">백엔드가 연결을 끊음</text>
+<text x="205" y="546.5" font-size="14" fill="#475569" text-anchor="middle">프로토콜 불일치</text>
+<text x="205" y="567.5" font-size="14" fill="#475569" text-anchor="middle">(HTTP ↔ HTTPS)</text>
+<rect x="365" y="430" width="270" height="190" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="500" y="502.5" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">503</text>
+<text x="500" y="525.5" font-size="14" fill="#475569" text-anchor="middle">준비된 백엔드 없음</text>
+<text x="500" y="546.5" font-size="14" fill="#475569" text-anchor="middle">Route가 Service 못 찾음</text>
+<text x="500" y="567.5" font-size="14" fill="#475569" text-anchor="middle">(ResolvedRefs=False)</text>
+<rect x="660" y="430" width="270" height="190" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="795" y="502.5" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">504</text>
+<text x="795" y="525.5" font-size="14" fill="#475569" text-anchor="middle">백엔드 응답 지연</text>
+<text x="795" y="546.5" font-size="14" fill="#475569" text-anchor="middle">타임아웃 설정 과소</text>
+<text x="795" y="567.5" font-size="14" fill="#475569" text-anchor="middle">느린 쿼리 · 의존성</text>
+<rect x="955" y="430" width="255" height="190" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1082.5" y="501.5" font-size="20" font-weight="700" fill="#0F172A" text-anchor="middle">시간 초과 · 거부</text>
+<text x="1082.5" y="524.5" font-size="14" fill="#475569" text-anchor="middle">NetworkPolicy 차단</text>
+<text x="1082.5" y="545.5" font-size="14" fill="#475569" text-anchor="middle">targetPort 불일치</text>
+<text x="1082.5" y="566.5" font-size="14" fill="#475569" text-anchor="middle">127.0.0.1 바인딩</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">점검 순서</text>
+</svg>

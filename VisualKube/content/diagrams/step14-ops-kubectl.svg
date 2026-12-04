@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">kubectl 명령이 처리되는 경로</title>
+<desc id="desc">kubectl은 kubeconfig에서 현재 컨텍스트의 클러스터 주소, 사용자 자격 증명, 기본 네임스페이스를 읽는다. API Server는 인증, 인가(RBAC), 어드미션(변경·검증 웹훅, Pod Security), 스키마 검증을 거친다. get 같은 읽기 요청은 etcd에서 읽어 응답하고, apply 같은 쓰기 요청은 etcd에 저장한 뒤 컨트롤러와 kubelet이 감시해 반영한다. --dry-run=server는 저장 직전에 멈춘다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">kubectl 요청 흐름: kubeconfig → API Server → etcd</text>
+<text x="48" y="90" font-size="16" fill="#475569">명령이 실패했다면 어느 관문에서 멈췄는지부터 본다</text>
+<rect x="40" y="140" width="250" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="165" y="180.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubectl</text>
+<text x="165" y="203.5" font-size="14" fill="#475569" text-anchor="middle">get · apply · delete</text>
+<text x="165" y="224.5" font-size="14" fill="#475569" text-anchor="middle">-n · --context</text>
+<rect x="40" y="290" width="250" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="165" y="318" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubeconfig</text>
+<text x="165" y="341" font-size="14" fill="#475569" text-anchor="middle">current-context</text>
+<text x="165" y="362" font-size="14" fill="#475569" text-anchor="middle">→ cluster: 주소 · CA</text>
+<text x="165" y="383" font-size="14" fill="#475569" text-anchor="middle">→ user: 인증서 · 토큰</text>
+<text x="165" y="404" font-size="14" fill="#475569" text-anchor="middle">→ namespace: 기본값</text>
+<line x1="165" y1="250" x2="165" y2="288" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="290" y1="195" x2="348" y2="195" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="292.8" y="159" width="52.4" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="319" y="176" font-size="13" fill="#047857" text-anchor="middle">HTTPS</text>
+<rect x="350" y="120" width="640" height="360" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="368" y="150" font-size="16" font-weight="700" fill="#326CE5">kube-apiserver</text>
+<rect x="375" y="170" width="135" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="442.5" y="220.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">인증</text>
+<text x="442.5" y="242.5" font-size="13" fill="#475569" text-anchor="middle">누구인가</text>
+<text x="442" y="305" font-size="12" fill="#B91C1C" text-anchor="middle">실패: Unauthorized</text>
+<line x1="510" y1="225" x2="523" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="525" y="170" width="135" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="592.5" y="220.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">인가 (RBAC)</text>
+<text x="592.5" y="242.5" font-size="13" fill="#475569" text-anchor="middle">허용되는가</text>
+<text x="592" y="305" font-size="12" fill="#B91C1C" text-anchor="middle">실패: Forbidden</text>
+<line x1="660" y1="225" x2="673" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="675" y="170" width="135" height="110" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="742.5" y="220.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">어드미션</text>
+<text x="742.5" y="242.5" font-size="13" fill="#DCE7FB" text-anchor="middle">변경·검증·정책</text>
+<text x="742" y="305" font-size="12" fill="#B91C1C" text-anchor="middle">실패: denied by …</text>
+<line x1="810" y1="225" x2="823" y2="225" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="825" y="170" width="135" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="892.5" y="220.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">스키마 검증</text>
+<text x="892.5" y="242.5" font-size="13" fill="#475569" text-anchor="middle">필드·형식</text>
+<text x="892" y="305" font-size="12" fill="#B91C1C" text-anchor="middle">실패: Invalid</text>
+
+<rect x="375" y="340" width="285" height="110" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="517.5" y="380.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">읽기 (get · list · watch)</text>
+<text x="517.5" y="402.5" font-size="13" fill="#475569" text-anchor="middle">etcd에서 읽어 응답</text>
+<text x="517.5" y="422.5" font-size="13" fill="#475569" text-anchor="middle">RBAC 통과 후 바로</text>
+<rect x="680" y="340" width="285" height="110" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="822.5" y="380.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">쓰기 (apply · delete)</text>
+<text x="822.5" y="402.5" font-size="13" fill="#475569" text-anchor="middle">etcd에 저장</text>
+<text x="822.5" y="422.5" font-size="13" fill="#475569" text-anchor="middle">--dry-run=server는 저장 직전 중단</text>
+<line x1="990" y1="395" x2="1048" y2="395" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1050" y="330" width="190" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1145" y="380.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">etcd</text>
+<text x="1145" y="403.5" font-size="14" fill="#475569" text-anchor="middle">클러스터 상태</text>
+<text x="1145" y="424.5" font-size="14" fill="#475569" text-anchor="middle">단일 진실 공급원</text>
+<rect x="1050" y="140" width="190" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1145" y="195" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">컨트롤러 · kubelet</text>
+<text x="1145" y="218" font-size="14" fill="#475569" text-anchor="middle">watch로 변화 감지</text>
+<text x="1145" y="239" font-size="14" fill="#475569" text-anchor="middle">→ 실제 반영</text>
+<line x1="1145" y1="330" x2="1145" y2="282" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="40" y="520" width="1200" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="570" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">오류 메시지로 위치 찾기</text>
+<text x="640" y="593" font-size="14" fill="#475569" text-anchor="middle">Unable to connect / x509 → kubeconfig·네트워크·인증서  ·  Unauthorized → 자격 증명 만료</text>
+<text x="640" y="614" font-size="14" fill="#475569" text-anchor="middle">Forbidden → RBAC (kubectl auth can-i)  ·  admission webhook denied → 정책 엔진  ·  is invalid → YAML 필드</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">요청 흐름</text>
+<line x1="188.2" y1="685" x2="222.2" y2="685" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">watch</text>
+<rect x="307.4" y="674" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="351.4" y="690" font-size="14" fill="#475569">변경이 일어나는 경로</text>
+</svg>

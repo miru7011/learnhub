@@ -1,0 +1,11 @@
+{
+  "slug": "visualkube",
+  "title": "VisualKube",
+  "tagline": "그림으로 배우는 쿠버네티스",
+  "summary": "서버 한 대에서 클러스터 운영까지, 아키텍처 그림을 먼저 보고 YAML과 kubectl로 확인합니다.",
+  "kind": "proxy",
+  "order": 2,
+  "accent": "#326ce5",
+  "upstream": "http://127.0.0.1:18703",
+  "heroDiagram": "/visualkube/diagrams/step04-cluster-architecture.svg"
+}

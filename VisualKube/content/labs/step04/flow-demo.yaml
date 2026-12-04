@@ -1,0 +1,22 @@
+# 실습 파일: labs/step04/flow-demo.yaml
+apiVersion: apps/v1              # Deployment는 apps 그룹 v1
+kind: Deployment
+metadata:
+  name: flow-demo
+  labels:
+    app: flow-demo
+spec:
+  replicas: 2                    # 원하는 상태: Pod 2개
+  selector:
+    matchLabels:
+      app: flow-demo             # 이 레이블을 가진 Pod를 관리
+  template:                      # 생성할 Pod의 틀
+    metadata:
+      labels:
+        app: flow-demo
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80

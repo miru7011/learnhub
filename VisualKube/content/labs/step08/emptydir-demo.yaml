@@ -1,0 +1,24 @@
+# 실습 파일: labs/step08/emptydir-demo.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: emptydir-demo
+spec:
+  containers:
+    - name: writer                      # 2초마다 시간을 기록
+      image: busybox:1.36
+      command: ["/bin/sh", "-c", "while true; do date >> /data/log.txt; sleep 2; done"]
+      volumeMounts:
+        - name: shared
+          mountPath: /data
+    - name: reader                      # 같은 볼륨을 읽기 전용으로 읽음
+      image: busybox:1.36
+      command: ["/bin/sh", "-c", "tail -f /data/log.txt"]
+      volumeMounts:
+        - name: shared
+          mountPath: /data
+          readOnly: true
+  volumes:
+    - name: shared
+      emptyDir:
+        sizeLimit: 64Mi                 # 초과 시 Pod가 축출(evict)될 수 있음

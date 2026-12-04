@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">모니터링 아키텍처</title>
+<desc id="desc">Prometheus는 ServiceMonitor와 PodMonitor로 선언된 대상(node-exporter, kube-state-metrics, kubelet/cAdvisor, 애플리케이션)을 주기적으로 스크레이프해 시계열로 저장한다. 기록 규칙과 알림 규칙(PrometheusRule)을 평가해 발생한 알림을 Alertmanager로 보내고, Alertmanager는 그룹핑·억제·무음·라우팅 후 온콜·채팅·티켓으로 전달한다. Grafana는 Prometheus, Loki, Tempo를 조회해 대시보드를 그린다. Prometheus Operator가 이 설정을 CRD로부터 생성한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">모니터링 아키텍처: 스크레이프 → 저장 → 규칙 → 알림 · 대시보드</text>
+<text x="48" y="90" font-size="16" fill="#475569">kube-prometheus-stack 기준, Prometheus Operator가 CRD로 설정을 관리한다</text>
+<rect x="40" y="120" width="300" height="520" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#047857">수집 대상</text>
+<rect x="65" y="165" width="250" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="190" y="208" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">node-exporter</text>
+<text x="190" y="231" font-size="14" fill="#475569" text-anchor="middle">노드 OS 지표</text>
+<rect x="65" y="280" width="250" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="190" y="323" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kube-state-metrics</text>
+<text x="190" y="346" font-size="14" fill="#475569" text-anchor="middle">오브젝트 상태</text>
+<rect x="65" y="395" width="250" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="190" y="438" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kubelet · cAdvisor</text>
+<text x="190" y="461" font-size="14" fill="#475569" text-anchor="middle">컨테이너 자원</text>
+<rect x="65" y="510" width="250" height="95" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="190" y="553" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">애플리케이션</text>
+<text x="190" y="576" font-size="14" fill="#475569" text-anchor="middle">/metrics (RED)</text>
+<rect x="400" y="120" width="300" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="156" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus Operator</text>
+<text x="550" y="178" font-size="13" fill="#475569" text-anchor="middle">ServiceMonitor · PrometheusRule</text>
+<line x1="550" y1="200" x2="550" y2="238" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="400" y="240" width="300" height="250" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="550" y="268" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus</text>
+<text x="550" y="291" font-size="14" fill="#475569" text-anchor="middle">① 서비스 디스커버리</text>
+<text x="550" y="312" font-size="14" fill="#475569" text-anchor="middle">② 스크레이프(pull, 30초)</text>
+<text x="550" y="333" font-size="14" fill="#475569" text-anchor="middle">③ 시계열 저장(TSDB)</text>
+<text x="550" y="354" font-size="14" fill="#475569" text-anchor="middle">④ 기록 규칙 · 알림 규칙 평가</text>
+<text x="550" y="375" font-size="14" fill="#475569" text-anchor="middle"></text>
+<text x="550" y="396" font-size="14" fill="#475569" text-anchor="middle">장기 보관은 원격 저장소로</text>
+<line x1="315" y1="212" x2="398" y2="320" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="315" y1="327" x2="398" y2="350" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="315" y1="442" x2="398" y2="380" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="315" y1="557" x2="398" y2="410" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="400" y="530" width="300" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="550" y="570" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">장기 저장소</text>
+<text x="550" y="593" font-size="14" fill="#475569" text-anchor="middle">Thanos · Mimir 등</text>
+<text x="550" y="614" font-size="14" fill="#475569" text-anchor="middle">수개월 추세 · 용량 계획</text>
+<line x1="550" y1="490" x2="550" y2="528" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="780" y="240" width="220" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="890" y="290.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Alertmanager</text>
+<text x="890" y="313.5" font-size="14" fill="#475569" text-anchor="middle">그룹핑 · 억제</text>
+<text x="890" y="334.5" font-size="14" fill="#475569" text-anchor="middle">무음 · 라우팅</text>
+<line x1="700" y1="300" x2="778" y2="300" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="718.0" y="264" width="42.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="739" y="281" font-size="13" fill="#475569" text-anchor="middle">알림</text>
+<rect x="1040" y="120" width="200" height="80" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1140" y="155.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">온콜 호출</text>
+<text x="1140" y="178.5" font-size="14" fill="#475569" text-anchor="middle">critical</text>
+<rect x="1040" y="215" width="200" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1140" y="250.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">팀 채팅</text>
+<text x="1140" y="273.5" font-size="14" fill="#475569" text-anchor="middle">warning</text>
+<rect x="1040" y="310" width="200" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1140" y="345.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">티켓</text>
+<text x="1140" y="368.5" font-size="14" fill="#475569" text-anchor="middle">info</text>
+<line x1="1000" y1="280" x2="1038" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1000" y1="300" x2="1038" y2="255" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1000" y1="320" x2="1038" y2="350" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="780" y="430" width="460" height="210" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1010" y="458" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Grafana</text>
+<text x="1010" y="481" font-size="14" fill="#DCE7FB" text-anchor="middle">데이터 소스: Prometheus · Loki · Tempo</text>
+<text x="1010" y="502" font-size="14" fill="#DCE7FB" text-anchor="middle">SLO → 골든 시그널 → 자원 → 의존성</text>
+<text x="1010" y="523" font-size="14" fill="#DCE7FB" text-anchor="middle">배포 주석 · 변수(namespace, service)</text>
+<text x="1010" y="544" font-size="14" fill="#DCE7FB" text-anchor="middle">대시보드 JSON은 Git으로 관리</text>
+<line x1="700" y1="440" x2="778" y2="500" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="709.2" y="454" width="59.7" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="739" y="471" font-size="13" fill="#475569" text-anchor="middle">PromQL</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">지표 수집</text>
+<line x1="188.2" y1="685" x2="222.2" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">조회 · 알림</text>
+<line x1="340.44" y1="685" x2="374.44" y2="685" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="384.44" y="690" font-size="14" fill="#475569">CRD → 설정 생성</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">롤링 업데이트 진행 단계</title>
+<desc id="desc">replicas 3, maxSurge 1, maxUnavailable 0 설정에서 v1 Pod 3개가 v2로 교체되는 과정. v2 Pod 하나를 추가하고 Ready가 되면 v1 Pod 하나를 종료하는 과정을 반복해, 업데이트 중에도 사용 가능한 Pod가 항상 3개 유지된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">롤링 업데이트: 하나 늘리고, 준비되면 하나 줄이기</text>
+<text x="48" y="90" font-size="16" fill="#475569">새 ReplicaSet은 늘리고 옛 ReplicaSet은 줄인다. 옛 ReplicaSet은 롤백을 위해 0개로 남는다</text>
+<rect x="40" y="130" width="224" height="470" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="160" font-size="15" font-weight="700" fill="#475569">시작</text>
+<rect x="62" y="185" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="152" y="213.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="152" y="234.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="62" y="270" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="152" y="298.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="152" y="319.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="62" y="355" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="152" y="383.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="152" y="404.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="62" y="440" width="180" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="152" y="545" font-size="14" fill="#475569" text-anchor="middle">사용 가능 3</text>
+<line x1="264" y1="365" x2="282" y2="365" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="284" y="130" width="224" height="470" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="302" y="160" font-size="15" font-weight="700" fill="#475569">v2 1개 추가</text>
+<rect x="306" y="185" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="396" y="213.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="396" y="234.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="306" y="270" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="396" y="298.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="396" y="319.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="306" y="355" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="396" y="383.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="396" y="404.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="306" y="440" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="396" y="468.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="396" y="489.5" font-size="12" fill="#475569" text-anchor="middle">기동 중 · readiness 대기</text>
+<text x="396" y="545" font-size="14" fill="#475569" text-anchor="middle">surge +1</text>
+<line x1="508" y1="365" x2="526" y2="365" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="528" y="130" width="224" height="470" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="546" y="160" font-size="15" font-weight="700" fill="#475569">v2 Ready → v1 1개 종료</text>
+<rect x="550" y="185" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="213.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="640" y="234.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="550" y="270" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="298.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="640" y="319.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="550" y="355" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="383.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="640" y="404.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="550" y="440" width="180" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="640" y="545" font-size="14" fill="#475569" text-anchor="middle">사용 가능 3</text>
+<line x1="752" y1="365" x2="770" y2="365" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="772" y="130" width="224" height="470" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="790" y="160" font-size="15" font-weight="700" fill="#475569">반복</text>
+<rect x="794" y="185" width="180" height="66" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="884" y="213.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v1 (nginx:1.26)</text>
+<text x="884" y="234.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="794" y="270" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="884" y="298.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="884" y="319.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="794" y="355" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="884" y="383.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="884" y="404.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="794" y="440" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="884" y="468.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="884" y="489.5" font-size="12" fill="#475569" text-anchor="middle">기동 중 · readiness 대기</text>
+<text x="884" y="545" font-size="14" fill="#475569" text-anchor="middle">surge +1</text>
+<line x1="996" y1="365" x2="1014" y2="365" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="1016" y="130" width="224" height="470" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="1034" y="160" font-size="15" font-weight="700" fill="#047857">완료</text>
+<rect x="1038" y="185" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1128" y="213.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="1128" y="234.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="1038" y="270" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1128" y="298.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="1128" y="319.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="1038" y="355" width="180" height="66" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1128" y="383.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">v2 (nginx:1.27)</text>
+<text x="1128" y="404.5" font-size="12" fill="#475569" text-anchor="middle">Ready</text>
+<rect x="1038" y="440" width="180" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="1128" y="545" font-size="14" fill="#475569" text-anchor="middle">사용 가능 3</text>
+<rect x="40" y="620" width="1200" height="50" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="650.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">replicas 3 · maxSurge 1 (최대 4개 동시 존재) · maxUnavailable 0 (사용 가능 Pod가 3 아래로 내려가지 않음)</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">CI/CD와 GitOps 파이프라인</title>
+<desc id="desc">CI 단계는 풀 리퀘스트 리뷰와 테스트, main 병합 시 이미지 빌드, 취약점 스캔, SBOM 생성과 서명, 커밋 SHA 태그로 레지스트리 푸시까지다. CD 단계는 dev 자동 반영, 통합 테스트 후 stage 승격, 서비스 오너 승인 게이트를 거친 prod 승격, Argo CD 동기화, 카나리 배포 순서다. 카나리 분석이 실패하면 자동 중단하고 git revert로 되돌린다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">배포 파이프라인: 코드 푸시부터 운영 반영까지</text>
+<text x="48" y="90" font-size="16" fill="#475569">CI는 이미지와 태그까지, CD는 GitOps와 점진적 배포가 맡는다</text>
+<text x="48" y="145" font-size="16" font-weight="700" fill="#326CE5">CI: 검증된 불변 이미지 만들기</text>
+<rect x="40" y="160" width="215" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="147.5" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">풀 리퀘스트</text>
+<text x="147.5" y="233.5" font-size="14" fill="#475569" text-anchor="middle">리뷰 · 단위 테스트</text>
+<text x="147.5" y="254.5" font-size="14" fill="#475569" text-anchor="middle">린트 · SAST</text>
+<circle cx="62" cy="182" r="13" fill="#326CE5"/>
+<text x="62" y="187" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<line x1="255" y1="225" x2="283" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="285" y="160" width="215" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="392.5" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">CI 빌드</text>
+<text x="392.5" y="233.5" font-size="14" fill="#475569" text-anchor="middle">main 병합 시</text>
+<text x="392.5" y="254.5" font-size="14" fill="#475569" text-anchor="middle">이미지 빌드</text>
+<circle cx="307" cy="182" r="13" fill="#326CE5"/>
+<text x="307" y="187" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="500" y1="225" x2="528" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="530" y="160" width="215" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="637.5" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">보안 검사</text>
+<text x="637.5" y="233.5" font-size="14" fill="#475569" text-anchor="middle">취약점 스캔</text>
+<text x="637.5" y="254.5" font-size="14" fill="#475569" text-anchor="middle">Critical이면 실패</text>
+<circle cx="552" cy="182" r="13" fill="#326CE5"/>
+<text x="552" y="187" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<line x1="745" y1="225" x2="773" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="775" y="160" width="215" height="130" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="882.5" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">SBOM · 서명</text>
+<text x="882.5" y="233.5" font-size="14" fill="#475569" text-anchor="middle">cosign 등으로 서명</text>
+<text x="882.5" y="254.5" font-size="14" fill="#475569" text-anchor="middle">공급망 증명</text>
+<circle cx="797" cy="182" r="13" fill="#326CE5"/>
+<text x="797" y="187" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<line x1="990" y1="225" x2="1018" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1020" y="160" width="215" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1127.5" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">레지스트리</text>
+<text x="1127.5" y="233.5" font-size="14" fill="#475569" text-anchor="middle">태그 = 커밋 SHA</text>
+<text x="1127.5" y="254.5" font-size="14" fill="#475569" text-anchor="middle">불변 이미지</text>
+<circle cx="1042" cy="182" r="13" fill="#326CE5"/>
+<text x="1042" y="187" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<path d="M 1137 290 L 1137 330 L 147 330 L 147 398" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="170" y="385" font-size="16" font-weight="700" fill="#047857">CD: GitOps로 단계적 반영</text>
+<rect x="40" y="400" width="215" height="130" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="147.5" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">dev 자동 반영</text>
+<text x="147.5" y="473.5" font-size="14" fill="#475569" text-anchor="middle">CI 봇이 태그 커밋</text>
+<text x="147.5" y="494.5" font-size="14" fill="#475569" text-anchor="middle">Argo CD 자동 동기화</text>
+<circle cx="62" cy="422" r="13" fill="#326CE5"/>
+<text x="62" y="427" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<line x1="255" y1="465" x2="283" y2="465" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="285" y="400" width="215" height="130" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="392.5" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">stage 승격</text>
+<text x="392.5" y="473.5" font-size="14" fill="#475569" text-anchor="middle">통합·E2E 통과</text>
+<text x="392.5" y="494.5" font-size="14" fill="#475569" text-anchor="middle">팀 승인 PR</text>
+<circle cx="307" cy="422" r="13" fill="#326CE5"/>
+<text x="307" y="427" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<line x1="500" y1="465" x2="528" y2="465" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="530" y="400" width="215" height="130" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="637.5" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">prod 승인 게이트</text>
+<text x="637.5" y="473.5" font-size="14" fill="#475569" text-anchor="middle">서비스 오너 승인</text>
+<text x="637.5" y="494.5" font-size="14" fill="#475569" text-anchor="middle">변경 동결 확인</text>
+<circle cx="552" cy="422" r="13" fill="#326CE5"/>
+<text x="552" y="427" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<line x1="745" y1="465" x2="773" y2="465" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="775" y="400" width="215" height="130" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="882.5" y="450.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Argo CD 동기화</text>
+<text x="882.5" y="473.5" font-size="14" fill="#475569" text-anchor="middle">overlays/prod</text>
+<text x="882.5" y="494.5" font-size="14" fill="#475569" text-anchor="middle">diff → sync</text>
+<circle cx="797" cy="422" r="13" fill="#326CE5"/>
+<text x="797" y="427" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<line x1="990" y1="465" x2="1018" y2="465" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1020" y="400" width="215" height="130" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1127.5" y="450.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">카나리 배포</text>
+<text x="1127.5" y="473.5" font-size="14" fill="#DCE7FB" text-anchor="middle">5 → 25 → 50 → 100%</text>
+<text x="1127.5" y="494.5" font-size="14" fill="#DCE7FB" text-anchor="middle">지표 분석 · 자동 중단</text>
+<circle cx="1042" cy="422" r="13" fill="#FFFFFF"/>
+<text x="1042" y="427" font-size="14" font-weight="700" fill="#326CE5" text-anchor="middle">10</text>
+<path d="M 1137 530 L 1137 635 L 634 635" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+<rect x="788.0" y="619" width="184.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="880" y="636" font-size="13" fill="#B91C1C" text-anchor="middle">분석 실패 → 자동 중단 · 롤백</text>
+<rect x="40" y="600" width="590" height="70" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="335" y="630.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">롤백 경로</text>
+<text x="335" y="652.5" font-size="13" fill="#475569" text-anchor="middle">카나리 abort 또는 설정 저장소에서 git revert</text>
+<line x1="48" y1="695" x2="82" y2="695" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="700" font-size="14" fill="#475569">정상 흐름</text>
+<line x1="188.2" y1="695" x2="222.2" y2="695" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+<text x="232.2" y="700" font-size="14" fill="#475569">실패 시 되돌리기</text>
+<rect x="374.59999999999997" y="684" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="418.59999999999997" y="700" font-size="14" fill="#475569">사람의 승인</text>
+</svg>

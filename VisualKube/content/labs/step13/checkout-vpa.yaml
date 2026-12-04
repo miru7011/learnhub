@@ -1,0 +1,12 @@
+# 실습 파일: labs/step13/checkout-vpa.yaml
+apiVersion: autoscaling.k8s.io/v1      # VPA는 별도 설치하는 CRD
+kind: VerticalPodAutoscaler
+metadata:
+  name: checkout
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: checkout
+  updatePolicy:
+    updateMode: "Off"                  # Pod를 바꾸지 않고 권장값만 계산

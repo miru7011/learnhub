@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">네임스페이스 단위 보안 계층</title>
+<desc id="desc">사용자 요청은 API Server에서 인증, RBAC 인가, Pod Security Admission을 포함한 어드미션 단계를 거친다. 클러스터 안의 team-a와 team-b 네임스페이스에는 각각 ResourceQuota, LimitRange, RBAC, NetworkPolicy가 적용된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">멀티 테넌시 보안: 겹겹이 쌓는 울타리</text>
+<text x="48" y="90" font-size="16" fill="#475569">API Server 관문(인증·인가·어드미션)과 네임스페이스별 정책</text>
+<rect x="40" y="150" width="190" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="135" y="191" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">개발자 · CI</text>
+<text x="135" y="214" font-size="14" fill="#475569" text-anchor="middle">kubectl · SA 토큰</text>
+<line x1="230" y1="195" x2="288" y2="195" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="290" y="120" width="950" height="140" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="308" y="150" font-size="16" font-weight="700" fill="#326CE5">kube-apiserver 관문</text>
+<rect x="320" y="165" width="260" height="75" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="450" y="198.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">① 인증</text>
+<text x="450" y="220.5" font-size="13" fill="#475569" text-anchor="middle">누구인가? (인증서·토큰·OIDC)</text>
+<line x1="580" y1="202" x2="618" y2="202" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="620" y="165" width="260" height="75" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="750" y="198.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">② 인가 (RBAC)</text>
+<text x="750" y="220.5" font-size="13" fill="#475569" text-anchor="middle">이 동작을 해도 되는가?</text>
+<line x1="880" y1="202" x2="918" y2="202" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="920" y="165" width="290" height="75" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1065" y="198.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 어드미션</text>
+<text x="1065" y="220.5" font-size="13" fill="#DCE7FB" text-anchor="middle">Pod Security Admission · 정책</text>
+<line x1="1065" y1="240" x2="1065" y2="288" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="1065" y1="260" x2="320" y2="288" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="40" y="290" width="560" height="340" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="58" y="320" font-size="16" font-weight="700" fill="#326CE5">Namespace team-a  (enforce: restricted)</text>
+<rect x="65" y="340" width="245" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="187.5" y="380" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">ResourceQuota</text>
+<text x="187.5" y="403" font-size="14" fill="#475569" text-anchor="middle">네임스페이스 합계 한도</text>
+<text x="187.5" y="424" font-size="14" fill="#475569" text-anchor="middle">cpu · memory · pods</text>
+<rect x="330" y="340" width="245" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="452.5" y="380" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">LimitRange</text>
+<text x="452.5" y="403" font-size="14" fill="#475569" text-anchor="middle">컨테이너 기본값</text>
+<text x="452.5" y="424" font-size="14" fill="#475569" text-anchor="middle">최소 · 최대</text>
+<rect x="65" y="470" width="245" height="135" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="187.5" y="512" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RBAC</text>
+<text x="187.5" y="535" font-size="14" fill="#475569" text-anchor="middle">ServiceAccount</text>
+<text x="187.5" y="556" font-size="14" fill="#475569" text-anchor="middle">← RoleBinding →</text>
+<text x="187.5" y="577" font-size="14" fill="#475569" text-anchor="middle">Role (verbs × resources)</text>
+<rect x="330" y="470" width="245" height="135" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="452.5" y="512" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">NetworkPolicy</text>
+<text x="452.5" y="535" font-size="14" fill="#475569" text-anchor="middle">기본 거부(default deny)</text>
+<text x="452.5" y="556" font-size="14" fill="#475569" text-anchor="middle">+ 필요한 통신만 허용</text>
+<text x="452.5" y="577" font-size="14" fill="#475569" text-anchor="middle">CNI 지원 필요</text>
+<rect x="680" y="290" width="560" height="340" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="698" y="320" font-size="16" font-weight="700" fill="#326CE5">Namespace team-b  (enforce: baseline)</text>
+<rect x="705" y="340" width="245" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="827.5" y="380" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">ResourceQuota</text>
+<text x="827.5" y="403" font-size="14" fill="#475569" text-anchor="middle">네임스페이스 합계 한도</text>
+<text x="827.5" y="424" font-size="14" fill="#475569" text-anchor="middle">cpu · memory · pods</text>
+<rect x="970" y="340" width="245" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1092.5" y="380" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">LimitRange</text>
+<text x="1092.5" y="403" font-size="14" fill="#475569" text-anchor="middle">컨테이너 기본값</text>
+<text x="1092.5" y="424" font-size="14" fill="#475569" text-anchor="middle">최소 · 최대</text>
+<rect x="705" y="470" width="245" height="135" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="827.5" y="512" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RBAC</text>
+<text x="827.5" y="535" font-size="14" fill="#475569" text-anchor="middle">ServiceAccount</text>
+<text x="827.5" y="556" font-size="14" fill="#475569" text-anchor="middle">← RoleBinding →</text>
+<text x="827.5" y="577" font-size="14" fill="#475569" text-anchor="middle">Role (verbs × resources)</text>
+<rect x="970" y="470" width="245" height="135" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1092.5" y="512" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">NetworkPolicy</text>
+<text x="1092.5" y="535" font-size="14" fill="#475569" text-anchor="middle">기본 거부(default deny)</text>
+<text x="1092.5" y="556" font-size="14" fill="#475569" text-anchor="middle">+ 필요한 통신만 허용</text>
+<text x="1092.5" y="577" font-size="14" fill="#475569" text-anchor="middle">CNI 지원 필요</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">요청이 통과하는 순서</text>
+<rect x="262.4" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="306.4" y="690" font-size="14" fill="#475569">정책 적용 경계</text>
+</svg>

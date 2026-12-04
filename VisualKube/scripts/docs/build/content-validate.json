@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "root": "Y:\\NextJs\\VisualKube\\content",
+  "checks": {
+    "image-ref": 44,
+    "yaml": 146,
+    "lab-sync": 41,
+    "lab-ref": 46,
+    "lesson": 16,
+    "guide": 6,
+    "svg": 44,
+    "learn-link": 20
+  },
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "lessons": 16,
+    "lessonYamlBlocks": 47,
+    "nonK8sYaml": 11,
+    "k8sYamlDocs": 135,
+    "lessonBodyChars": {
+      "00-setup.md": 7285,
+      "01-single-server-and-vm.md": 5183,
+      "02-containers.md": 7338,
+      "03-cluster-architecture.md": 8849,
+      "04-core-objects.md": 8696,
+      "05-autoscaling-and-rollout.md": 12900,
+      "06-config-and-secrets.md": 8349,
+      "07-storage.md": 9523,
+      "08-security.md": 11421,
+      "09-packaging-and-gitops.md": 10879,
+      "10-observability.md": 11146,
+      "11-production-operations.md": 20780,
+      "12-production-day2.md": 18497,
+      "13-ops-kubectl.md": 15983,
+      "14-incident-response.md": 14214,
+      "15-monitoring-in-depth.md": 14062
+    },
+    "guides": 6,
+    "glossaryTerms": 60,
+    "labFiles": 41,
+    "diagrams": 44
+  }
+}

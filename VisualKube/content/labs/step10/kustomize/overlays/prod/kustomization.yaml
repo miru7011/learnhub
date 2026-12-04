@@ -1,0 +1,13 @@
+# 실습 파일: labs/step10/kustomize/overlays/prod/kustomization.yaml
+# Kustomize 설정 파일 (쿠버네티스 리소스 아님 — prod 환경 overlay)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: catalog-prod          # 모든 리소스의 네임스페이스 지정
+namePrefix: prod-                # 이름 앞에 prod- 추가
+resources:
+  - ../../base
+images:
+  - name: nginx                  # base의 nginx 이미지 태그를 교체
+    newTag: "1.27"
+patches:
+  - path: replicas-patch.yaml    # 전략적 병합 패치

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">컨텍스트와 네임스페이스의 관계</title>
+<desc id="desc">kubeconfig에는 클러스터 목록, 사용자 목록, 그리고 이 둘과 기본 네임스페이스를 묶은 컨텍스트 목록이 있다. 예를 들어 prod-readonly 컨텍스트는 prod 클러스터에 읽기 전용 사용자로 kubemart-order 네임스페이스를 기본으로 접속하고, prod-admin은 같은 클러스터에 관리자 사용자로 접속한다. current-context가 kubectl의 대상이다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">컨텍스트 = 클러스터 + 사용자 + 기본 네임스페이스</text>
+<text x="48" y="90" font-size="16" fill="#475569">같은 클러스터라도 권한이 다른 컨텍스트를 나눠 두면 실수를 줄일 수 있다</text>
+<rect x="40" y="120" width="330" height="520" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#326CE5">clusters</text>
+<rect x="70" y="170" width="270" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="205" y="210.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">prod</text>
+<text x="205" y="233.5" font-size="14" fill="#475569" text-anchor="middle">https://prod-api…:443</text>
+<rect x="70" y="290" width="270" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="205" y="330.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kind-visualkube</text>
+<text x="205" y="353.5" font-size="14" fill="#475569" text-anchor="middle">https://127.0.0.1:…</text>
+<rect x="910" y="120" width="330" height="520" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="928" y="150" font-size="16" font-weight="700" fill="#B45309">users</text>
+<rect x="940" y="170" width="270" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1075" y="210.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">oncall-readonly</text>
+<text x="1075" y="233.5" font-size="14" fill="#475569" text-anchor="middle">view 권한</text>
+<rect x="940" y="290" width="270" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1075" y="330.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">oncall-admin</text>
+<text x="1075" y="353.5" font-size="14" fill="#475569" text-anchor="middle">쓰기 권한 · 사용 기록</text>
+<rect x="940" y="410" width="270" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1075" y="450.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kind-visualkube</text>
+<text x="1075" y="473.5" font-size="14" fill="#475569" text-anchor="middle">로컬 관리자</text>
+<rect x="420" y="120" width="440" height="520" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="438" y="150" font-size="16" font-weight="700" fill="#047857">contexts</text>
+<rect x="450" y="170" width="380" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="640" y="216" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">* prod-readonly</text>
+<text x="640" y="238" font-size="13" fill="#475569" text-anchor="middle">cluster: prod · user: oncall-readonly</text>
+<text x="640" y="258" font-size="13" fill="#475569" text-anchor="middle">namespace: kubemart-order</text>
+<rect x="450" y="320" width="380" height="120" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="640" y="366" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">prod-admin</text>
+<text x="640" y="388" font-size="13" fill="#475569" text-anchor="middle">cluster: prod · user: oncall-admin</text>
+<text x="640" y="408" font-size="13" fill="#475569" text-anchor="middle">namespace: (없음 → default)</text>
+<rect x="450" y="470" width="380" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="516" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kind-visualkube</text>
+<text x="640" y="538" font-size="13" fill="#475569" text-anchor="middle">cluster: kind · user: kind</text>
+<text x="640" y="558" font-size="13" fill="#475569" text-anchor="middle">namespace: ops-lab</text>
+<line x1="448" y1="220" x2="342" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="448" y1="370" x2="342" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="448" y1="520" x2="342" y2="335" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="832" y1="220" x2="938" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="832" y1="370" x2="938" y2="335" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="832" y1="520" x2="938" y2="455" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="640" y="668" font-size="14" fill="#475569" text-anchor="middle">* = current-context  ·  kubectl config use-context · set-context --current --namespace</text>
+</svg>

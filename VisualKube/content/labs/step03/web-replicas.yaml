@@ -1,0 +1,29 @@
+# 실습 파일: labs/step03/web-replicas.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-replicas
+  labels:
+    app: web-replicas
+spec:
+  replicas: 2                     # 원하는 상태: Pod 2개
+  selector:
+    matchLabels:
+      app: web-replicas
+  template:
+    metadata:
+      labels:
+        app: web-replicas
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi

@@ -1,0 +1,13 @@
+# 실습 파일: labs/step05/web-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  type: ClusterIP              # 기본값. 클러스터 내부 전용
+  selector:
+    app: web                   # 이 레이블을 가진 Ready Pod로 트래픽 전달
+  ports:
+    - name: http
+      port: 80                 # Service가 받는 포트
+      targetPort: http         # Pod의 포트 이름(또는 번호 80)

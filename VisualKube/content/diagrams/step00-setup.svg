@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">로컬 실습 환경 구조</title>
+<desc id="desc">개발자 PC의 kubectl이 kubeconfig의 현재 컨텍스트를 읽고, Docker 컨테이너로 만든 kind 클러스터의 API Server에 HTTPS 요청을 보낸다. 클러스터는 control-plane 노드 1개와 worker 노드 2개로 구성된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">로컬 실습 환경: kubectl → kubeconfig → kind 클러스터</text>
+<text x="48" y="90" font-size="16" fill="#475569">kind는 쿠버네티스 노드를 Docker 컨테이너로 만든다</text>
+<rect x="40" y="130" width="420" height="520" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="160" font-size="16" font-weight="700" fill="#475569">개발자 PC (Windows · macOS · Linux)</text>
+<rect x="70" y="190" width="360" height="110" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="250" y="230.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubectl</text>
+<text x="250" y="253.5" font-size="14" fill="#475569" text-anchor="middle">명령을 REST 요청으로 변환</text>
+<text x="250" y="274.5" font-size="14" fill="#475569" text-anchor="middle">kubectl get nodes</text>
+<rect x="70" y="360" width="360" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="250" y="400" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">kubeconfig</text>
+<text x="250" y="423" font-size="14" fill="#475569" text-anchor="middle">~/.kube/config</text>
+<text x="250" y="444" font-size="14" fill="#475569" text-anchor="middle">clusters · users · contexts</text>
+<text x="250" y="465" font-size="14" fill="#475569" text-anchor="middle">current-context: kind-visualkube</text>
+<line x1="250" y1="300" x2="250" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="199.1" y="314" width="101.8" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="250" y="331" font-size="13" fill="#475569" text-anchor="middle">접속 정보 읽기</text>
+<rect x="70" y="540" width="360" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="250" y="576" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">컨테이너 엔진</text>
+<text x="250" y="599" font-size="14" fill="#475569" text-anchor="middle">Docker Desktop · Docker Engine · Podman</text>
+<rect x="520" y="130" width="720" height="520" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="538" y="160" font-size="16" font-weight="700" fill="#326CE5">kind 클러스터 &quot;visualkube&quot; (Docker 컨테이너 3개)</text>
+<rect x="550" y="190" width="660" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="880" y="218" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">visualkube-control-plane</text>
+<rect x="570" y="240" width="140" height="34" rx="17" fill="#326CE5"/>
+<text x="640" y="262" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">API Server</text>
+<rect x="725" y="240" width="110" height="34" rx="17" fill="#475569"/>
+<text x="780" y="262" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">etcd</text>
+<rect x="850" y="240" width="140" height="34" rx="17" fill="#475569"/>
+<text x="920" y="262" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Scheduler</text>
+<rect x="1005" y="240" width="185" height="34" rx="17" fill="#475569"/>
+<text x="1097.5" y="262" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Controller Manager</text>
+<text x="1190" y="335" font-size="14" fill="#475569" text-anchor="end">kubelet · containerd · CoreDNS</text>
+<rect x="550" y="410" width="315" height="210" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="707.5" y="438" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">visualkube-worker</text>
+<text x="707.5" y="461" font-size="14" fill="#475569" text-anchor="middle">kubelet</text>
+<text x="707.5" y="482" font-size="14" fill="#475569" text-anchor="middle">containerd (CRI)</text>
+<text x="707.5" y="503" font-size="14" fill="#475569" text-anchor="middle">kube-proxy</text>
+<rect x="612" y="560" width="190" height="26" rx="13" fill="#10B981"/>
+<text x="707" y="578" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Pod  ·  nginx:1.27</text>
+<rect x="895" y="410" width="315" height="210" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1052.5" y="438" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">visualkube-worker2</text>
+<text x="1052.5" y="461" font-size="14" fill="#475569" text-anchor="middle">kubelet</text>
+<text x="1052.5" y="482" font-size="14" fill="#475569" text-anchor="middle">containerd (CRI)</text>
+<text x="1052.5" y="503" font-size="14" fill="#475569" text-anchor="middle">kube-proxy</text>
+<rect x="957" y="560" width="190" height="26" rx="13" fill="#10B981"/>
+<text x="1052" y="578" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Pod  ·  nginx:1.27</text>
+<path d="M 430 245 L 500 245 L 500 257 L 562 257" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="430.0" y="208" width="100.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="480" y="225" font-size="13" fill="#047857" text-anchor="middle">HTTPS (REST)</text>
+<line x1="640" y1="274" x2="700" y2="405" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="640" y1="274" x2="1040" y2="405" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">요청·트래픽 흐름</text>
+<line x1="238.04000000000002" y1="685" x2="272.04" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="282.04" y="690" font-size="14" fill="#475569">제어·관리 관계</text>
+<rect x="414.08000000000004" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="458.08000000000004" y="690" font-size="14" fill="#475569">쿠버네티스 구성 요소</text>
+</svg>

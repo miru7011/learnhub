@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="'Malgun Gothic',sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1280" height="760" fill="#fff"/>
+  <text x="40" y="46" font-size="28" font-weight="700" fill="#0f172a">Google 로그인 → JWT 세션 쿠키 흐름</text>
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="60" y="80" width="200" height="50" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="160" y="111">브라우저</text>
+    <rect x="330" y="80" width="200" height="50" rx="10" fill="#fff7ed" stroke="#f59e0b"/><text x="430" y="111">Google GIS</text>
+    <rect x="600" y="80" width="200" height="50" rx="10" fill="#eef4ff" stroke="#326CE5"/><text x="700" y="111">Next.js :8703</text>
+    <rect x="870" y="80" width="200" height="50" rx="10" fill="#f0fdf4" stroke="#10B981"/><text x="970" y="111">Express :8704</text>
+    <rect x="1110" y="80" width="150" height="50" rx="10" fill="#f8fafc" stroke="#475569"/><text x="1185" y="111">PostgreSQL</text>
+  </g>
+  <g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="160" y1="130" x2="160" y2="740"/><line x1="430" y1="130" x2="430" y2="740"/><line x1="700" y1="130" x2="700" y2="740"/><line x1="970" y1="130" x2="970" y2="740"/><line x1="1185" y1="130" x2="1185" y2="740"/>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="160" y1="175" x2="425" y2="175"/>
+    <line x1="430" y1="230" x2="165" y2="230"/>
+    <line x1="160" y1="290" x2="695" y2="290"/>
+    <line x1="700" y1="330" x2="965" y2="330"/>
+    <line x1="970" y1="380" x2="435" y2="380" stroke-dasharray="6 4"/>
+    <line x1="970" y1="450" x2="1180" y2="450"/>
+    <line x1="1185" y1="490" x2="975" y2="490"/>
+    <line x1="970" y1="560" x2="705" y2="560"/>
+    <line x1="700" y1="600" x2="165" y2="600"/>
+    <line x1="160" y1="670" x2="965" y2="670"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="175" y="166">① 로그인 버튼(GIS) 클릭 · 동의</text>
+    <text x="175" y="221">② ID 토큰(credential, JWT) 반환</text>
+    <text x="175" y="281">③ POST /api/auth/google { credential }  (같은 출처)</text>
+    <text x="715" y="321">④ rewrite 프록시</text>
+    <text x="445" y="371">⑤ verifyIdToken(audience = GOOGLE_CLIENT_ID), email_verified 확인</text>
+    <text x="985" y="441">⑥ vk_users upsert</text>
+    <text x="985" y="481" font-size="13">(google_sub 기준, ADMIN_EMAILS → admin)</text>
+    <text x="715" y="551">⑦ 200 { user } + Set-Cookie vk_session</text>
+    <text x="175" y="591">⑧ 쿠키 저장: httpOnly · SameSite=Lax · 7일 · HS256 · iss=visualkube</text>
+    <text x="175" y="661">⑨ 이후 요청: 쿠키 → sessionMiddleware 가 uid 로 사용자 조회 → req.user</text>
+  </g>
+  <text x="40" y="730" font-size="14" fill="#64748b">실패 시: 토큰 위조/만료 401 UNAUTHORIZED · 이메일 미인증 403 FORBIDDEN · credential 누락 400 VALIDATION_FAILED · 분당 20회 초과 429 RATE_LIMITED</text>
+</svg>

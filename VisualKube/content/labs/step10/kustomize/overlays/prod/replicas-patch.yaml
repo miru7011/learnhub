@@ -1,0 +1,7 @@
+# 실습 파일: labs/step10/kustomize/overlays/prod/replicas-patch.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog                  # base의 이름으로 대상 지정 (접두사 적용 전)
+spec:
+  replicas: 3

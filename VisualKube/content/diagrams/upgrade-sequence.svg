@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">클러스터 업그레이드 순서</title>
+<desc id="desc">업그레이드는 사전 점검, nonprod 먼저, 컨트롤 플레인(마이너 버전 하나씩), 애드온, 노드 풀, 검증 순서로 진행한다. 노드 풀은 노드마다 cordon, drain(PDB 준수), 교체 또는 업그레이드, uncordon을 반복한다. 버전 스큐 정책에 따라 kubelet은 apiserver보다 새 버전이면 안 되고 최대 3 마이너 버전 이전까지 허용되며, kubectl은 ±1 마이너 버전이다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">클러스터 업그레이드: 순서와 버전 스큐</text>
+<text x="48" y="90" font-size="16" fill="#475569">컨트롤 플레인 먼저, 노드는 하나씩, 가용성은 PDB로 지킨다</text>
+<rect x="40" y="130" width="185" height="120" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="132.5" y="176" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">사전 점검</text>
+<text x="132.5" y="198" font-size="13" fill="#475569" text-anchor="middle">제거 API · 애드온 호환</text>
+<text x="132.5" y="218" font-size="13" fill="#475569" text-anchor="middle">etcd/Velero 백업</text>
+<circle cx="60" cy="150" r="13" fill="#326CE5"/>
+<text x="60" y="155" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<line x1="225" y1="190" x2="243" y2="190" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="245" y="130" width="185" height="120" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="337.5" y="176" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">nonprod 먼저</text>
+<text x="337.5" y="198" font-size="13" fill="#475569" text-anchor="middle">같은 절차 수행</text>
+<text x="337.5" y="218" font-size="13" fill="#475569" text-anchor="middle">1~2주 관찰</text>
+<circle cx="265" cy="150" r="13" fill="#326CE5"/>
+<text x="265" y="155" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="430" y1="190" x2="448" y2="190" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="450" y="130" width="185" height="120" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="542.5" y="176" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">컨트롤 플레인</text>
+<text x="542.5" y="198" font-size="13" fill="#DCE7FB" text-anchor="middle">마이너 하나씩</text>
+<text x="542.5" y="218" font-size="13" fill="#DCE7FB" text-anchor="middle">1.N → 1.N+1</text>
+<circle cx="470" cy="150" r="13" fill="#FFFFFF"/>
+<text x="470" y="155" font-size="14" font-weight="700" fill="#326CE5" text-anchor="middle">3</text>
+<line x1="635" y1="190" x2="653" y2="190" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="655" y="130" width="185" height="120" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="747.5" y="176" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">애드온</text>
+<text x="747.5" y="198" font-size="13" fill="#475569" text-anchor="middle">CoreDNS · CNI</text>
+<text x="747.5" y="218" font-size="13" fill="#475569" text-anchor="middle">CSI · Gateway</text>
+<circle cx="675" cy="150" r="13" fill="#326CE5"/>
+<text x="675" y="155" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<line x1="840" y1="190" x2="858" y2="190" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="860" y="130" width="185" height="120" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="952.5" y="176" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">노드 풀</text>
+<text x="952.5" y="198" font-size="13" fill="#475569" text-anchor="middle">노드 하나씩 교체</text>
+<text x="952.5" y="218" font-size="13" fill="#475569" text-anchor="middle">(아래 반복)</text>
+<circle cx="880" cy="150" r="13" fill="#326CE5"/>
+<text x="880" y="155" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<line x1="1045" y1="190" x2="1063" y2="190" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="1065" y="130" width="185" height="120" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1157.5" y="176" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">검증</text>
+<text x="1157.5" y="198" font-size="13" fill="#475569" text-anchor="middle">노드 버전 · SLO</text>
+<text x="1157.5" y="218" font-size="13" fill="#475569" text-anchor="middle">스모크 테스트</text>
+<circle cx="1085" cy="150" r="13" fill="#326CE5"/>
+<text x="1085" y="155" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="40" y="290" width="760" height="190" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="58" y="320" font-size="16" font-weight="700" fill="#047857">노드 하나당 반복 (PDB 준수)</text>
+<rect x="65" y="340" width="162" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="146" y="391" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">cordon</text>
+<text x="146" y="413" font-size="13" fill="#475569" text-anchor="middle">신규 배치 중지</text>
+<line x1="227" y1="395" x2="245" y2="395" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="247" y="340" width="162" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="328" y="391" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">drain</text>
+<text x="328" y="413" font-size="13" fill="#475569" text-anchor="middle">PDB 지키며 축출</text>
+<line x1="409" y1="395" x2="427" y2="395" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="429" y="340" width="162" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="510" y="391" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">교체·업그레이드</text>
+<text x="510" y="413" font-size="13" fill="#475569" text-anchor="middle">kubelet 또는 새 노드</text>
+<line x1="591" y1="395" x2="609" y2="395" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="611" y="340" width="162" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="692" y="391" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">uncordon</text>
+<text x="692" y="413" font-size="13" fill="#475569" text-anchor="middle">배치 재개</text>
+<path d="M 870 250 L 870 270 L 420 270 L 420 288" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="830" y="290" width="410" height="190" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="848" y="320" font-size="16" font-weight="700" fill="#475569">버전 스큐 (apiserver = 1.N)</text>
+<text x="850" y="369" font-size="13" fill="#0F172A">kube-apiserver</text>
+<rect x="1010" y="352" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1030" y="344" font-size="10" fill="#475569" text-anchor="middle">1.N+1</text>
+<rect x="1054" y="352" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<text x="1074" y="344" font-size="10" fill="#475569" text-anchor="middle">1.N</text>
+<rect x="1098" y="352" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1118" y="344" font-size="10" fill="#475569" text-anchor="middle">1.N-1</text>
+<rect x="1142" y="352" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1162" y="344" font-size="10" fill="#475569" text-anchor="middle">1.N-2</text>
+<rect x="1186" y="352" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1206" y="344" font-size="10" fill="#475569" text-anchor="middle">1.N-3</text>
+<text x="850" y="400" font-size="13" fill="#0F172A">controller · scheduler</text>
+<rect x="1010" y="383" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="1054" y="383" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1098" y="383" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1142" y="383" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="1186" y="383" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="850" y="431" font-size="13" fill="#0F172A">kubelet</text>
+<rect x="1010" y="414" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="1054" y="414" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1098" y="414" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1142" y="414" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1186" y="414" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<text x="850" y="462" font-size="13" fill="#0F172A">kubectl</text>
+<rect x="1010" y="445" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1054" y="445" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1098" y="445" width="40" height="22" rx="5" fill="#326CE5" stroke="#326CE5"/>
+<rect x="1142" y="445" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="1186" y="445" width="40" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="40" y="510" width="1200" height="140" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="554.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">자주 막히는 지점</text>
+<text x="640" y="577.5" font-size="14" fill="#475569" text-anchor="middle">minAvailable = replicas 같은 과도한 PDB는 drain을 영원히 막는다</text>
+<text x="640" y="598.5" font-size="14" fill="#475569" text-anchor="middle">제거된 API를 쓰는 매니페스트·Helm 릴리스는 업그레이드 직후 적용이 실패한다</text>
+<text x="640" y="619.5" font-size="14" fill="#475569" text-anchor="middle">kubelet이 apiserver보다 새 버전이면 안 된다 → 항상 컨트롤 플레인 먼저</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="92" y="690" font-size="14" fill="#475569">업그레이드 순서</text>
+<rect x="230.2" y="674" width="30" height="20" rx="5" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="274.2" y="690" font-size="14" fill="#475569">허용되는 버전</text>
+</svg>

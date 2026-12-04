@@ -1,0 +1,28 @@
+# 실습 파일: labs/step09/networkpolicy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: team-a
+spec:
+  podSelector: {}               # 네임스페이스의 모든 Pod 선택
+  policyTypes: ["Ingress"]      # ingress 규칙이 없으므로 들어오는 트래픽 전부 거부
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-to-web
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      app: web                  # 보호 대상: web Pod
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: frontend    # 같은 네임스페이스의 role=frontend Pod만 허용
+      ports:
+        - protocol: TCP
+          port: 8080

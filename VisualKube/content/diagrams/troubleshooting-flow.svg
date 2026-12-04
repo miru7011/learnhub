@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Pod 장애 유형별 진단 흐름</title>
+<desc id="desc">kubectl get pods로 상태를 본 뒤 네 갈래로 진단한다. Pending은 describe의 FailedScheduling 이벤트로 자원 부족, taint, PVC 문제를 확인한다. ImagePullBackOff는 이미지 이름, 인증, 레지스트리 접근을 확인한다. CrashLoopBackOff는 logs --previous와 종료 코드로 앱 오류나 OOMKilled를 확인한다. Running이지만 Ready가 아니면 프로브 실패를 확인한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">장애 유형별 진단 흐름</text>
+<text x="48" y="90" font-size="16" fill="#475569">증상(STATUS)에 따라 먼저 볼 곳이 다르다</text>
+<rect x="490" y="120" width="300" height="80" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="156" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">kubectl get pods</text>
+<text x="640" y="179" font-size="14" fill="#DCE7FB" text-anchor="middle">STATUS · READY · RESTARTS</text>
+<path d="M 640 200 L 640 225 L 177 225 L 177 253" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="255" width="275" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="177.5" y="291.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Pending</text>
+<text x="177.5" y="313.5" font-size="13" fill="#475569" text-anchor="middle">describe → FailedScheduling</text>
+<line x1="177" y1="335" x2="177" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="370" width="275" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="177.5" y="398" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">주요 원인</text>
+<text x="177.5" y="420" font-size="13" fill="#475569" text-anchor="middle">자원 부족 → requests 조정·노드 추가</text>
+<text x="177.5" y="440" font-size="13" fill="#475569" text-anchor="middle">taint·affinity 불일치</text>
+<text x="177.5" y="460" font-size="13" fill="#475569" text-anchor="middle">PVC 미바인딩</text>
+<path d="M 640 200 L 640 225 L 482 225 L 482 253" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="345" y="255" width="275" height="80" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="482.5" y="291.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">ImagePullBackOff</text>
+<text x="482.5" y="313.5" font-size="13" fill="#475569" text-anchor="middle">describe → Failed to pull</text>
+<line x1="482" y1="335" x2="482" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="345" y="370" width="275" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="482.5" y="398" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">주요 원인</text>
+<text x="482.5" y="420" font-size="13" fill="#475569" text-anchor="middle">이름·태그 오타</text>
+<text x="482.5" y="440" font-size="13" fill="#475569" text-anchor="middle">imagePullSecrets 누락</text>
+<text x="482.5" y="460" font-size="13" fill="#475569" text-anchor="middle">레지스트리 접근 불가</text>
+<path d="M 640 200 L 640 225 L 787 225 L 787 253" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="650" y="255" width="275" height="80" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="787.5" y="291.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">CrashLoopBackOff</text>
+<text x="787.5" y="313.5" font-size="13" fill="#475569" text-anchor="middle">logs --previous · Exit Code</text>
+<line x1="787" y1="335" x2="787" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="650" y="370" width="275" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="787.5" y="398" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">주요 원인</text>
+<text x="787.5" y="420" font-size="13" fill="#475569" text-anchor="middle">앱 오류·설정 누락</text>
+<text x="787.5" y="440" font-size="13" fill="#475569" text-anchor="middle">잘못된 command</text>
+<text x="787.5" y="460" font-size="13" fill="#475569" text-anchor="middle">Exit 137 = OOMKilled → limits</text>
+<path d="M 640 200 L 640 225 L 1092 225 L 1092 253" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="955" y="255" width="275" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1092.5" y="291.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Running · 0/1 Ready</text>
+<text x="1092.5" y="313.5" font-size="13" fill="#475569" text-anchor="middle">describe → probe failed</text>
+<line x1="1092" y1="335" x2="1092" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="955" y="370" width="275" height="170" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1092.5" y="398" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">주요 원인</text>
+<text x="1092.5" y="420" font-size="13" fill="#475569" text-anchor="middle">프로브 경로·포트 오류</text>
+<text x="1092.5" y="440" font-size="13" fill="#475569" text-anchor="middle">앱 미준비·의존 서비스</text>
+<text x="1092.5" y="460" font-size="13" fill="#475569" text-anchor="middle">엔드포인트에서 제외됨</text>
+<rect x="40" y="570" width="1200" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="605.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">공통 진단 순서</text>
+<text x="640" y="628.5" font-size="14" fill="#475569" text-anchor="middle">get → describe (Events · Last State) → logs --previous → top → debug  ·  재시작보다 증거 확보가 먼저</text>
+</svg>

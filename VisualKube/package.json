@@ -1,0 +1,20 @@
+{
+  "name": "visualkube",
+  "private": true,
+  "description": "VisualKube — 그림으로 배우는 쿠버네티스 (web: Next.js :8703, server: Express :8704)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "dev": "concurrently -k -n server,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix web run dev\"",
+    "build": "npm --prefix server run typecheck && npm --prefix web run build",
+    "start": "concurrently -k -n server,web -c blue,green \"npm --prefix server run start\" \"npm --prefix web run start\"",
+    "migrate": "npm --prefix server run migrate",
+    "lint": "npm --prefix server run lint && npm --prefix web run lint",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix web run typecheck",
+    "test": "npm --prefix server test && npm --prefix web test",
+    "test:integration": "npm --prefix server run test:integration",
+    "test:e2e": "npm --prefix web run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

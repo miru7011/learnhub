@@ -1,0 +1,21 @@
+# 실습 파일: labs/step02/hello-pod.yaml
+apiVersion: v1                  # Pod는 core 그룹 v1
+kind: Pod
+metadata:
+  name: vk-hello
+  labels:
+    app: vk-hello               # 이후 단계에서 Service가 고를 레이블
+spec:
+  containers:
+    - name: web
+      image: vk-hello:1.0.0     # kind load로 넣은 로컬 이미지
+      imagePullPolicy: IfNotPresent   # 노드에 있으면 레지스트리에서 받지 않음
+      ports:
+        - containerPort: 80
+      resources:                # cgroup으로 적용되는 자원 요청/상한
+        requests:
+          cpu: 50m
+          memory: 32Mi
+        limits:
+          cpu: 250m
+          memory: 64Mi

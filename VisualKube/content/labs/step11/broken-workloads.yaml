@@ -1,0 +1,87 @@
+# 실습 파일: labs/step11/broken-workloads.yaml
+# 1) CrashLoopBackOff: 시작하자마자 오류로 종료하는 앱
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crashy
+  template:
+    metadata:
+      labels:
+        app: crashy
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["/bin/sh", "-c", "echo 'loading config...'; echo 'FATAL: DATABASE_URL is not set' >&2; exit 1"]
+---
+# 2) ImagePullBackOff: 존재하지 않는 태그
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pully
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pully
+  template:
+    metadata:
+      labels:
+        app: pully
+    spec:
+      containers:
+        - name: app
+          image: nginx:0.0.0-typo
+---
+# 3) Pending: 어떤 노드도 줄 수 없는 CPU 요청
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greedy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greedy
+  template:
+    metadata:
+      labels:
+        app: greedy
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27
+          resources:
+            requests:
+              cpu: "64"          # 64코어 요청
+---
+# 4) OOMKilled: limits(32Mi)를 넘을 때까지 메모리를 계속 쓰는 앱
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hungry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hungry
+  template:
+    metadata:
+      labels:
+        app: hungry
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          # 줄바꿈이 없는 /dev/zero를 tail이 '마지막 줄'로 버퍼링하느라 메모리가 끝없이 늘어난다
+          command: ["/bin/sh", "-c", "echo 'allocating...'; tail /dev/zero"]
+          resources:
+            requests:
+              memory: 16Mi
+            limits:
+              memory: 32Mi

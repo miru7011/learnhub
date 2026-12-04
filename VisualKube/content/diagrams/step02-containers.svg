@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Dockerfile에서 컨테이너까지</title>
+<desc id="desc">Dockerfile을 docker build로 빌드하면 읽기 전용 레이어가 쌓인 이미지가 된다. 이미지를 레지스트리에 push하고 노드가 pull해 실행하면, 맨 위에 쓰기 가능한 컨테이너 레이어가 추가된다. 컨테이너는 namespace로 격리되고 cgroup으로 자원이 제한된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Dockerfile → 이미지 레이어 → 레지스트리 → 컨테이너</text>
+<text x="48" y="90" font-size="16" fill="#475569">이미지는 읽기 전용 레이어의 묶음, 컨테이너는 그 위에 쓰기 레이어를 얹은 격리된 프로세스</text>
+<rect x="40" y="170" width="250" height="250" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="165" y="198" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Dockerfile</text>
+<text x="165" y="221" font-size="14" fill="#475569" text-anchor="middle">FROM nginx:1.27-alpine</text>
+<text x="165" y="242" font-size="14" fill="#475569" text-anchor="middle">COPY index.html ...</text>
+<text x="165" y="263" font-size="14" fill="#475569" text-anchor="middle">EXPOSE 80</text>
+<text x="165" y="284" font-size="14" fill="#475569" text-anchor="middle">CMD [&quot;nginx&quot;, ...]</text>
+<line x1="290" y1="295" x2="345" y2="295" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="291.8" y="254" width="52.4" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="318" y="271" font-size="13" fill="#475569" text-anchor="middle">build</text>
+<rect x="350" y="130" width="290" height="330" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="368" y="160" font-size="16" font-weight="700" fill="#326CE5">이미지 vk-hello:1.0.0</text>
+<rect x="375" y="180" width="240" height="38" rx="8" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="495" y="205" font-size="14" fill="#0F172A" text-anchor="middle">COPY index.html</text>
+<rect x="375" y="224" width="240" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="495" y="249" font-size="14" fill="#0F172A" text-anchor="middle">nginx 설정 레이어</text>
+<rect x="375" y="268" width="240" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="495" y="293" font-size="14" fill="#0F172A" text-anchor="middle">패키지 레이어</text>
+<rect x="375" y="312" width="240" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="495" y="337" font-size="14" fill="#0F172A" text-anchor="middle">베이스 OS 레이어 (alpine)</text>
+<text x="495" y="380" font-size="14" fill="#475569" text-anchor="middle">모두 읽기 전용</text>
+<text x="495" y="405" font-size="14" fill="#475569" text-anchor="middle">같은 레이어는 공유·캐시</text>
+<line x1="640" y1="295" x2="700" y2="295" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="647.4" y="254" width="45.1" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="670" y="271" font-size="13" fill="#475569" text-anchor="middle">push</text>
+<rect x="705" y="230" width="200" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="805" y="280.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">레지스트리</text>
+<text x="805" y="303.5" font-size="14" fill="#475569" text-anchor="middle">Docker Hub · GHCR</text>
+<text x="805" y="324.5" font-size="14" fill="#475569" text-anchor="middle">사내 Harbor 등</text>
+<line x1="905" y1="295" x2="950" y2="295" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="905.4" y="254" width="45.1" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="928" y="271" font-size="13" fill="#475569" text-anchor="middle">pull</text>
+<rect x="955" y="130" width="285" height="400" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="973" y="160" font-size="16" font-weight="700" fill="#047857">컨테이너 (실행 중)</text>
+<rect x="975" y="175" width="245" height="38" rx="8" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1097.5" y="200" font-size="14" fill="#0F172A" text-anchor="middle">쓰기 가능 컨테이너 레이어</text>
+<rect x="975" y="219" width="245" height="38" rx="8" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1097.5" y="244" font-size="14" fill="#0F172A" text-anchor="middle">COPY index.html</text>
+<rect x="975" y="263" width="245" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1097.5" y="288" font-size="14" fill="#0F172A" text-anchor="middle">nginx 설정 레이어</text>
+<rect x="975" y="307" width="245" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1097.5" y="332" font-size="14" fill="#0F172A" text-anchor="middle">패키지 레이어</text>
+<rect x="975" y="351" width="245" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1097.5" y="376" font-size="14" fill="#0F172A" text-anchor="middle">베이스 OS 레이어 (alpine)</text>
+<text x="1097" y="420" font-size="13" fill="#475569" text-anchor="middle">삭제하면 쓰기 레이어도 사라짐</text>
+<rect x="975" y="445" width="115" height="26" rx="13" fill="#326CE5"/>
+<text x="1032.5" y="463" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">namespace</text>
+<rect x="1105" y="445" width="115" height="26" rx="13" fill="#475569"/>
+<text x="1162.5" y="463" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">cgroup</text>
+<text x="1032" y="500" font-size="13" fill="#475569" text-anchor="middle">보이는 범위</text>
+<text x="1162" y="500" font-size="13" fill="#475569" text-anchor="middle">쓸 수 있는 양</text>
+<rect x="40" y="560" width="1200" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="600.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">태그와 다이제스트</text>
+<text x="640" y="623.5" font-size="14" fill="#475569" text-anchor="middle">nginx:1.27 (태그: 다른 이미지로 옮겨질 수 있음)  ·  nginx@sha256:… (다이제스트: 내용 해시라 절대 바뀌지 않음)  ·  latest 사용 금지</text>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">이번 빌드에서 추가된 레이어</text>
+<rect x="308.6" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="352.6" y="690" font-size="14" fill="#475569">컨테이너 쓰기 레이어</text>
+<rect x="523" y="674" width="30" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="567" y="690" font-size="14" fill="#475569">베이스 이미지에서 물려받은 레이어</text>
+</svg>

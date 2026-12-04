@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" font-family="'Malgun Gothic',sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10B981"/></marker>
+  </defs>
+  <rect width="1280" height="520" fill="#fff"/>
+  <text x="40" y="46" font-size="28" font-weight="700" fill="#0f172a">콘텐츠 파이프라인</text>
+  <text x="40" y="76" fill="#475569">마크다운·SVG 원천 → 검증 하네스 → 빌드 시 로딩·렌더링 → 정적 페이지</text>
+  <g text-anchor="middle">
+    <rect x="40" y="120" width="250" height="300" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="165" y="155" font-size="19" font-weight="700">content/ (원천)</text>
+    <text x="165" y="195">lessons/NN-slug.md ×16</text>
+    <text x="165" y="225">guides/*.md ×6</text>
+    <text x="165" y="255">diagrams/*.svg ×44</text>
+    <text x="165" y="285">labs/stepNN/*.yaml ×41</text>
+    <text x="165" y="330" font-size="13" fill="#475569">frontmatter: step, slug, title,</text>
+    <text x="165" y="350" font-size="13" fill="#475569">objectives(3), diagram, quiz(≥4) …</text>
+
+    <rect x="350" y="120" width="250" height="300" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="475" y="155" font-size="19" font-weight="700">검증 하네스</text>
+    <text x="475" y="195">validate-content.mjs</text>
+    <text x="475" y="225">이미지 참조 · YAML 파싱</text>
+    <text x="475" y="255">labs 동기화 · SVG 검사</text>
+    <text x="475" y="285">frontmatter 계약</text>
+    <text x="475" y="330" font-size="13" fill="#475569">cd content &amp;&amp; npm run validate</text>
+    <text x="475" y="350" font-size="13" fill="#475569">→ PASS (오류 0건)</text>
+
+    <rect x="660" y="120" width="270" height="300" rx="14" fill="#eef4ff" stroke="#326CE5" stroke-width="2"/>
+    <text x="795" y="155" font-size="19" font-weight="700">web 빌드</text>
+    <text x="795" y="195">predev/prebuild:</text>
+    <text x="795" y="220">copy-diagrams.mjs → public/diagrams</text>
+    <text x="795" y="255">loader.ts: gray-matter + zod</text>
+    <text x="795" y="280">(계약 위반 시 파일명·필드 오류로 중단)</text>
+    <text x="795" y="315">LessonMarkdown: remark-gfm,</text>
+    <text x="795" y="340">콜아웃·figure 플러그인, shiki 하이라이트</text>
+    <text x="795" y="375" font-size="13" fill="#475569">generateStaticParams (SSG)</text>
+
+    <rect x="990" y="120" width="250" height="300" rx="14" fill="#f0fdf4" stroke="#10B981" stroke-width="2"/>
+    <text x="1115" y="155" font-size="19" font-weight="700">화면</text>
+    <text x="1115" y="195">/learn/[slug] 강의</text>
+    <text x="1115" y="225">/guides/[slug] 가이드</text>
+    <text x="1115" y="255">홈 로드맵 (tracks.ts)</text>
+    <text x="1115" y="285">목차(TOC) · 퀴즈 · 검색</text>
+    <text x="1115" y="330" font-size="13" fill="#475569">단계 수 = 파일 수 (동적)</text>
+  </g>
+  <g stroke="#10B981" stroke-width="3" marker-end="url(#a)">
+    <line x1="292" y1="270" x2="346" y2="270"/><line x1="602" y1="270" x2="656" y2="270"/><line x1="932" y1="270" x2="986" y2="270"/>
+  </g>
+  <text x="40" y="470" fill="#475569">이 Word 문서 세트도 같은 원천(content/)에서 scripts/docs/build_docs.py 로 생성된다 (교안·운영가이드·부록).</text>
+</svg>

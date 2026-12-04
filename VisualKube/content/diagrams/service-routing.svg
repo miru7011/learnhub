@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Service 유형별 트래픽 경로</title>
+<desc id="desc">ClusterIP는 클러스터 내부 Pod가 가상 IP와 DNS 이름으로 접근한다. NodePort는 외부에서 노드IP와 30000~32767 범위 포트로 들어와 Service를 거쳐 Pod로 간다. LoadBalancer는 클라우드 로드 밸런서가 NodePort를 거쳐 Service와 Pod로 전달한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Service 유형별 트래픽 경로</text>
+<text x="48" y="90" font-size="16" fill="#475569">ClusterIP 위에 NodePort가, NodePort 위에 LoadBalancer가 쌓인다</text>
+<rect x="40" y="120" width="1200" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">ClusterIP (기본): 클러스터 내부 전용</text>
+<rect x="70" y="170" width="330" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="235" y="206" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">클라이언트 Pod</text>
+<text x="235" y="228" font-size="13" fill="#475569" text-anchor="middle">wget http://web</text>
+<line x1="400" y1="210" x2="473" y2="210" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="475" y="170" width="330" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="206" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Service web</text>
+<text x="640" y="228" font-size="13" fill="#475569" text-anchor="middle">10.96.142.17:80</text>
+<line x1="805" y1="210" x2="878" y2="210" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="880" y="170" width="330" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1045" y="206" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod × 3</text>
+<text x="1045" y="228" font-size="13" fill="#475569" text-anchor="middle">targetPort 80</text>
+<rect x="40" y="295" width="1200" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="325" font-size="16" font-weight="700" fill="#475569">NodePort: 노드IP:포트로 외부 노출</text>
+<rect x="70" y="345" width="245" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="192.5" y="381" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">외부 클라이언트</text>
+<text x="192.5" y="403" font-size="13" fill="#475569" text-anchor="middle">브라우저 · curl</text>
+<line x1="315" y1="385" x2="366.3333333333333" y2="385" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="368.3333333333333" y="345" width="245" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="490.8333333333333" y="381" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">노드IP:30080</text>
+<text x="490.8333333333333" y="403" font-size="13" fill="#475569" text-anchor="middle">모든 노드에 같은 포트</text>
+<line x1="613.3333333333333" y1="385" x2="664.6666666666666" y2="385" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="666.6666666666666" y="345" width="245" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="789.1666666666666" y="381" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Service</text>
+<text x="789.1666666666666" y="403" font-size="13" fill="#475569" text-anchor="middle">ClusterIP 포함</text>
+<line x1="911.6666666666666" y1="385" x2="963" y2="385" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="965" y="345" width="245" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1087.5" y="381" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod × 3</text>
+<text x="1087.5" y="403" font-size="13" fill="#475569" text-anchor="middle">targetPort 80</text>
+<rect x="40" y="470" width="1200" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="500" font-size="16" font-weight="700" fill="#475569">LoadBalancer: 클라우드 LB 자동 생성</text>
+<rect x="70" y="520" width="200" height="80" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="170" y="556" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">사용자</text>
+<text x="170" y="578" font-size="13" fill="#475569" text-anchor="middle">인터넷</text>
+<line x1="270" y1="560" x2="303" y2="560" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="305" y="520" width="200" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="405" y="556" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">클라우드 LB</text>
+<text x="405" y="578" font-size="13" fill="#475569" text-anchor="middle">EXTERNAL-IP</text>
+<line x1="505" y1="560" x2="538" y2="560" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="540" y="520" width="200" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="556" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">노드IP:NodePort</text>
+<text x="640" y="578" font-size="13" fill="#475569" text-anchor="middle">자동 할당</text>
+<line x1="740" y1="560" x2="773" y2="560" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="775" y="520" width="200" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="875" y="556" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Service</text>
+<text x="875" y="578" font-size="13" fill="#475569" text-anchor="middle">ClusterIP 포함</text>
+<line x1="975" y1="560" x2="1008" y2="560" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1010" y="520" width="200" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1110" y="556" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Pod × 3</text>
+<text x="1110" y="578" font-size="13" fill="#475569" text-anchor="middle">Ready인 Pod만</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">트래픽 흐름</text>
+<rect x="202.2" y="674" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="246.2" y="690" font-size="14" fill="#475569">Service (가상 IP · DNS)</text>
+<rect x="444.6" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="488.6" y="690" font-size="14" fill="#475569">셀렉터로 고른 Pod</text>
+</svg>

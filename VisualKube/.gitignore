@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+server/.env
+web/.env.local
+
+# runtime data
+server/uploads/
+
+# build / test output
+web/.next/
+web/out/
+web/public/diagrams/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# logs / os
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

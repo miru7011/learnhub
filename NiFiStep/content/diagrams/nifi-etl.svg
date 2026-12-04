@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="title desc">
+  <title id="title">실전 ETL 파이프라인</title>
+  <desc id="desc">원본에서 추출, 변환, 적재로 가고 success와 failure가 갈라지는 흐름</desc>
+  <rect width="1040" height="640" fill="#e7eef0"/>
+  <text x="28" y="40" fill="#24343c" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700">세 실습이 같은 뼈대입니다</text>
+  <text x="28" y="66" fill="#3d5158" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14">원본만 바뀝니다. 추출 → 변환 → 적재, 그리고 실패는 아래로 빼 둡니다.</text>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13">
+    <rect x="28" y="92" width="200" height="150" rx="8" fill="#fff" stroke="#24343c" stroke-width="2"/>
+    <text x="44" y="118" font-weight="700" font-size="15" fill="#24343c">원본</text>
+    <text x="44" y="146" fill="#3d5158">A. 다른 DB 표</text>
+    <text x="44" y="170" fill="#3d5158">B. CSV 폴더</text>
+    <text x="44" y="194" fill="#3d5158">C. HTTP JSON</text>
+    <path d="M228 166 H268" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="272" y="92" width="220" height="150" rx="8" fill="#fff" stroke="#e36b1a" stroke-width="2"/>
+    <text x="288" y="118" font-weight="700" font-size="15" fill="#9a4b12">추출</text>
+    <text x="288" y="146" fill="#24343c">QueryDatabaseTableRecord</text>
+    <text x="288" y="170" fill="#24343c">GetFile</text>
+    <text x="288" y="194" fill="#24343c">InvokeHTTP</text>
+    <path d="M492 166 H532" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="536" y="92" width="230" height="150" rx="8" fill="#fff" stroke="#1f6f78" stroke-width="2"/>
+    <text x="552" y="118" font-weight="700" font-size="15" fill="#1f6f78">변환</text>
+    <text x="552" y="146" fill="#24343c">ConvertRecord</text>
+    <text x="552" y="170" fill="#24343c">EvaluateJsonPath</text>
+    <text x="552" y="194" fill="#24343c">JoltTransformJSON</text>
+    <path d="M766 166 H806" stroke="#24343c" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="810" y="92" width="200" height="150" rx="8" fill="#fff" stroke="#24343c" stroke-width="2"/>
+    <text x="826" y="118" font-weight="700" font-size="15" fill="#24343c">적재</text>
+    <text x="826" y="150" fill="#24343c">PutDatabaseRecord</text>
+    <text x="826" y="178" fill="#3d5158">대상 표에 INSERT</text>
+    <text x="826" y="210" fill="#1f7a4d" font-weight="700">success → 종료</text>
+    <path d="M910 242 V290" stroke="#b43333" stroke-width="2" marker-end="url(#bad)"/>
+    <rect x="760" y="294" width="250" height="88" rx="8" fill="#fff" stroke="#b43333" stroke-width="2"/>
+    <text x="776" y="324" font-weight="700" fill="#b43333">failure / retry</text>
+    <text x="776" y="348" fill="#3d5158">로그 Processor 또는</text>
+    <text x="776" y="368" fill="#3d5158">다시 넣을 큐로 연결</text>
+  </g>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <text x="28" y="430" font-size="16" font-weight="700" fill="#24343c">운영할 때 같이 켜 두는 것</text>
+    <rect x="28" y="448" width="310" height="150" rx="8" fill="#fff" stroke="#24343c"/>
+    <text x="44" y="480" font-size="15" font-weight="700" fill="#24343c">Data Provenance</text>
+    <text x="44" y="508" font-size="13" fill="#3d5158">행 하나가 어느 Processor를</text>
+    <text x="44" y="530" font-size="13" fill="#3d5158">지났는지 역으로 추적</text>
+    <text x="44" y="562" font-size="13" fill="#1f6f78">캔버스 우클릭 → Provenance</text>
+    <rect x="356" y="448" width="310" height="150" rx="8" fill="#fff" stroke="#24343c"/>
+    <text x="372" y="480" font-size="15" font-weight="700" fill="#24343c">재시도</text>
+    <text x="372" y="508" font-size="13" fill="#3d5158">Relationships의 retry</text>
+    <text x="372" y="530" font-size="13" fill="#3d5158">또는 자기 자신에게 연결</text>
+    <text x="372" y="562" font-size="13" fill="#9a4b12">무한 루프면 큐가 빨개집니다</text>
+    <rect x="684" y="448" width="328" height="150" rx="8" fill="#fff" stroke="#e36b1a" stroke-width="2"/>
+    <text x="700" y="480" font-size="15" font-weight="700" fill="#9a4b12">백업</text>
+    <text x="700" y="508" font-size="13" fill="#3d5158">흐름 우클릭 → Download flow</text>
+    <text x="700" y="530" font-size="13" fill="#3d5158">definition 또는 JSON 템플릿</text>
+    <text x="700" y="562" font-size="13" fill="#3d5158">Git에 그 파일을 넣습니다</text>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#24343c"/>
+    </marker>
+    <marker id="bad" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#b43333"/>
+    </marker>
+  </defs>
+</svg>

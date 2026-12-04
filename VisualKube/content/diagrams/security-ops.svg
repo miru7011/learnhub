@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">보안 운영 파이프라인</title>
+<desc id="desc">빌드 단계에서 이미지를 스캔하고 SBOM을 만들고 서명한다. 레지스트리는 서명된 이미지를 보관하고 매일 재스캔한다. 어드미션 단계에서 정책 엔진과 Pod Security Admission이 서명 검증, requests 필수, latest 금지, 특권 금지를 강제한다. 런타임에서는 감사 로그와 이상 탐지로 Secret 조회, RBAC 변경, exec를 감시한다. 패치 단계에서 베이스 이미지 재빌드와 노드·클러스터 패치를 수행하며 다시 빌드로 이어진다. 시크릿 로테이션과 접근 권한 재검토는 주기적으로 수행한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">보안 운영: 빌드 · 어드미션 · 런타임 · 패치의 고리</text>
+<text x="48" y="90" font-size="16" fill="#475569">사람의 리뷰에 의존하던 규칙을 각 관문의 자동 검사로 옮긴다</text>
+<rect x="80" y="140" width="300" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="230" y="190" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">① 빌드</text>
+<text x="230" y="213" font-size="14" fill="#475569" text-anchor="middle">이미지 취약점 스캔</text>
+<text x="230" y="234" font-size="14" fill="#475569" text-anchor="middle">SBOM 생성 · 서명(cosign 등)</text>
+<text x="230" y="255" font-size="14" fill="#475569" text-anchor="middle">Critical이면 실패</text>
+<rect x="490" y="140" width="300" height="150" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="190" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">② 레지스트리</text>
+<text x="640" y="213" font-size="14" fill="#475569" text-anchor="middle">서명된 이미지만 승격</text>
+<text x="640" y="234" font-size="14" fill="#475569" text-anchor="middle">매일 재스캔</text>
+<text x="640" y="255" font-size="14" fill="#475569" text-anchor="middle">허용 레지스트리 제한</text>
+<rect x="900" y="140" width="300" height="150" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1050" y="190" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 어드미션</text>
+<text x="1050" y="213" font-size="14" fill="#DCE7FB" text-anchor="middle">정책 엔진(Kyverno · Gatekeeper)</text>
+<text x="1050" y="234" font-size="14" fill="#DCE7FB" text-anchor="middle">Pod Security Admission</text>
+<text x="1050" y="255" font-size="14" fill="#DCE7FB" text-anchor="middle">서명 검증 · requests 필수</text>
+<rect x="900" y="430" width="300" height="150" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1050" y="480" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">④ 런타임</text>
+<text x="1050" y="503" font-size="14" fill="#475569" text-anchor="middle">API 감사 로그</text>
+<text x="1050" y="524" font-size="14" fill="#475569" text-anchor="middle">Secret 조회 · RBAC 변경 · exec 탐지</text>
+<text x="1050" y="545" font-size="14" fill="#475569" text-anchor="middle">런타임 이상 탐지</text>
+<rect x="490" y="430" width="300" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="640" y="480" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">⑤ 패치</text>
+<text x="640" y="503" font-size="14" fill="#475569" text-anchor="middle">베이스 이미지 정기 재빌드</text>
+<text x="640" y="524" font-size="14" fill="#475569" text-anchor="middle">쿠버네티스 패치 릴리스</text>
+<text x="640" y="545" font-size="14" fill="#475569" text-anchor="middle">노드 OS 이미지 갱신</text>
+<rect x="80" y="430" width="300" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="480" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">주기 작업</text>
+<text x="230" y="503" font-size="14" fill="#475569" text-anchor="middle">시크릿 로테이션</text>
+<text x="230" y="524" font-size="14" fill="#475569" text-anchor="middle">접근 권한 재검토(분기)</text>
+<text x="230" y="545" font-size="14" fill="#475569" text-anchor="middle">Critical CVE 패치 기한 준수</text>
+<line x1="380" y1="215" x2="488" y2="215" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="790" y1="215" x2="898" y2="215" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="1050" y1="290" x2="1050" y2="428" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="900" y1="505" x2="792" y2="505" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<path d="M 640 430 L 640 360 L 230 360 L 230 294" fill="none" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<rect x="341.2" y="344" width="187.6" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="435" y="361" font-size="13" fill="#326CE5" text-anchor="middle">새 베이스 이미지로 다시 빌드</text>
+<rect x="1014.0" y="344" width="71.9" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1050" y="361" font-size="13" fill="#326CE5" text-anchor="middle">배포 허용</text>
+<text x="640" y="630" font-size="16" fill="#475569" text-anchor="middle">정책 도입 순서: Audit로 위반 현황 파악 → 정리 → Enforce 전환</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="92" y="690" font-size="14" fill="#475569">보안 운영 고리</text>
+<rect x="220.39999999999998" y="674" width="30" height="20" rx="5" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="264.4" y="690" font-size="14" fill="#475569">차단 관문</text>
+</svg>

@@ -1,0 +1,33 @@
+# 실습 파일: labs/step09/rbac-viewer.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-viewer
+  namespace: team-a
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-viewer
+  namespace: team-a
+rules:
+  - apiGroups: [""]                    # "" = core 그룹 (pods, services, configmaps...)
+    resources: ["pods", "pods/log", "services"]
+    verbs: ["get", "list", "watch"]    # 읽기만 허용
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-viewer-binding
+  namespace: team-a
+subjects:
+  - kind: ServiceAccount
+    name: dev-viewer
+    namespace: team-a
+roleRef:                               # 생성 후 변경 불가
+  kind: Role
+  name: pod-viewer
+  apiGroup: rbac.authorization.k8s.io

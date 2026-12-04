@@ -1,0 +1,23 @@
+{
+  "name": "learnhub-web",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/copy-diagrams.mjs",
+    "dev": "next dev --port 8703",
+    "prebuild": "node scripts/copy-diagrams.mjs",
+    "build": "next build",
+    "start": "next start --port 8703",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

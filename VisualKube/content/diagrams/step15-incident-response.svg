@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">장애 분류 의사결정 트리</title>
+<desc id="desc">사용자 영향을 확인해 심각도를 정한 뒤, 최근 변경이 있으면 롤백을 먼저 검토한다. 최근 변경이 없으면 범위를 본다. 한 서비스만이면 Pod 상태와 엔드포인트를, 한 노드나 한 AZ면 노드 조건과 kubelet을, 여러 서비스나 클러스터 전체면 DNS, Gateway, 컨트롤 플레인, 인증서를 확인한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">장애 분류 트리</text>
+<text x="48" y="90" font-size="16" fill="#475569">영향 → 최근 변경 → 범위 순서로 질문하면 첫 조치가 정해진다</text>
+<rect x="490" y="120" width="300" height="80" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="156" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">사용자 영향 확인</text>
+<text x="640" y="179" font-size="14" fill="#DCE7FB" text-anchor="middle">SLO · 오류율 → Sev 판정</text>
+<line x1="640" y1="200" x2="640" y2="228" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="490" y="230" width="300" height="80" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="266" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">최근 변경이 있었나?</text>
+<text x="640" y="289" font-size="14" fill="#475569" text-anchor="middle">배포 · 설정 · 인증서 · 노드</text>
+<path d="M 790 270 L 960 270 L 960 228" fill="none" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="860.5" y="234" width="29.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="875" y="251" font-size="13" fill="#B91C1C" text-anchor="middle">예</text>
+<rect x="860" y="120" width="380" height="106" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1050" y="158" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">롤백 · 기능 플래그 끄기</text>
+<text x="1050" y="181" font-size="14" fill="#475569" text-anchor="middle">rollout undo / git revert</text>
+<text x="1050" y="202" font-size="14" fill="#475569" text-anchor="middle">효과 없으면 아래 트리로</text>
+<line x1="640" y1="310" x2="640" y2="348" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="612.5" y="314" width="55.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="640" y="331" font-size="13" fill="#475569" text-anchor="middle">아니오</text>
+<rect x="490" y="350" width="300" height="70" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="391.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">영향 범위는?</text>
+<path d="M 520 420 L 520 440 L 180 440 L 180 468" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 420 L 640 468" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 760 420 L 760 440 L 1080 440 L 1080 468" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="470" width="370" height="180" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="225" y="498" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">한 서비스</text>
+<text x="225" y="521" font-size="14" fill="#475569" text-anchor="middle">Pod 상태 · Events · logs --previous</text>
+<text x="225" y="542" font-size="14" fill="#475569" text-anchor="middle">EndpointSlice · readiness</text>
+<text x="225" y="563" font-size="14" fill="#475569" text-anchor="middle">의존성(DB · 외부 API)</text>
+<text x="225" y="584" font-size="14" fill="#475569" text-anchor="middle">HPA 최대치 · 쿼터</text>
+<rect x="455" y="470" width="370" height="180" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="498" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">한 노드 · 한 AZ</text>
+<text x="640" y="521" font-size="14" fill="#475569" text-anchor="middle">노드 Conditions(Pressure)</text>
+<text x="640" y="542" font-size="14" fill="#475569" text-anchor="middle">kubelet · 런타임 로그</text>
+<text x="640" y="563" font-size="14" fill="#475569" text-anchor="middle">cordon 후 Pod 재배치</text>
+<text x="640" y="584" font-size="14" fill="#475569" text-anchor="middle">클라우드 AZ 상태</text>
+<rect x="870" y="470" width="370" height="180" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1055" y="498" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">여러 서비스 · 전체</text>
+<text x="1055" y="521" font-size="14" fill="#475569" text-anchor="middle">CoreDNS · Gateway 구현체</text>
+<text x="1055" y="542" font-size="14" fill="#475569" text-anchor="middle">API Server · etcd 지연</text>
+<text x="1055" y="563" font-size="14" fill="#475569" text-anchor="middle">인증서 만료 · 웹훅 장애</text>
+<text x="1055" y="584" font-size="14" fill="#475569" text-anchor="middle">CNI · 클라우드 장애</text>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">즉시 완화</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">핵심 질문</text>
+</svg>

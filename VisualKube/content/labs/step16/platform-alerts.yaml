@@ -1,0 +1,56 @@
+# 실습 파일: labs/step16/platform-alerts.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: workload.rules
+      rules:
+        - alert: PodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total[15m]) > 3
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.namespace }}/{{ $labels.pod }} 재시작 반복"
+            description: "15분 동안 3회 넘게 재시작했습니다. logs --previous 로 원인을 확인하세요."
+            runbook_url: "https://runbooks.example.internal/k8s/crashloop"
+        - alert: PodPendingTooLong
+          expr: sum by (namespace, pod) (kube_pod_status_phase{phase="Pending"}) > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.namespace }}/{{ $labels.pod }} 15분 이상 Pending"
+            runbook_url: "https://runbooks.example.internal/k8s/pending"
+        - alert: ContainerMemoryNearLimit
+          expr: |
+            max by (namespace, pod, container) (container_memory_working_set_bytes{container!=""})
+              / on (namespace, pod, container)
+            max by (namespace, pod, container) (kube_pod_container_resource_limits{resource="memory"}) > 0.9
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.pod }}/{{ $labels.container }} 메모리가 limits의 90% 초과"
+    - name: node.rules
+      rules:
+        - alert: NodeNotReady
+          expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.node }} 노드가 5분 넘게 NotReady"
+            runbook_url: "https://runbooks.example.internal/k8s/node-notready"
+        - alert: NodeFilesystemWillFillIn4h
+          expr: predict_linear(node_filesystem_avail_bytes{fstype!="tmpfs"}[6h], 4 * 3600) < 0
+          for: 30m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.instance }} {{ $labels.mountpoint }} 4시간 내 디스크 고갈 예측"

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">CrashLoopBackOff 진단 흐름</title>
+<desc id="desc">CrashLoopBackOff이면 먼저 logs --previous와 Last State의 종료 코드를 본다. 종료 코드 137과 Reason OOMKilled면 메모리 limits와 누수를, 1이나 2면 직전 로그의 설정·의존성 오류를, 143이면서 Liveness probe failed 이벤트가 있으면 liveness 설정을, 126이나 127이면 command와 이미지를 확인한다. 필요하면 debug --copy-to로 앱을 멈춘 채 내부를 조사한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">CrashLoopBackOff 진단 흐름</text>
+<text x="48" y="90" font-size="16" fill="#475569">종료 코드와 직전 로그가 갈림길이다</text>
+<rect x="440" y="120" width="400" height="90" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="640" y="161.5" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">CrashLoopBackOff</text>
+<text x="640" y="184.5" font-size="14" fill="#475569" text-anchor="middle">logs --previous · describe (Last State)</text>
+<path d="M 640 210 L 640 240 L 190 240 L 190 268" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 490 240 L 490 268" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 790 240 L 790 268" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 1090 240 L 1090 268" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="60" y="270" width="260" height="80" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="190" y="306" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Exit 137</text>
+<text x="190" y="329" font-size="14" fill="#475569" text-anchor="middle">Reason: OOMKilled</text>
+<rect x="360" y="270" width="260" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="490" y="306" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Exit 1 · 2</text>
+<text x="490" y="329" font-size="14" fill="#475569" text-anchor="middle">앱 오류로 종료</text>
+<rect x="660" y="270" width="260" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="790" y="306" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Exit 143</text>
+<text x="790" y="329" font-size="14" fill="#475569" text-anchor="middle">Liveness probe failed</text>
+<rect x="960" y="270" width="260" height="80" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1090" y="306" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Exit 126 · 127</text>
+<text x="1090" y="329" font-size="14" fill="#475569" text-anchor="middle">실행 불가 · 명령 없음</text>
+<line x1="190" y1="350" x2="190" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="380" width="260" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="190" y="408" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">확인 · 조치</text>
+<text x="190" y="430" font-size="13" fill="#475569" text-anchor="middle">메모리 지표 확인(limits 대비)</text>
+<text x="190" y="450" font-size="13" fill="#475569" text-anchor="middle">limits 상향 · 힙 설정</text>
+<text x="190" y="470" font-size="13" fill="#475569" text-anchor="middle">누수 의심 시 프로파일링</text>
+<line x1="490" y1="350" x2="490" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="360" y="380" width="260" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="490" y="408" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">확인 · 조치</text>
+<text x="490" y="430" font-size="13" fill="#475569" text-anchor="middle">직전 로그의 오류 문장</text>
+<text x="490" y="450" font-size="13" fill="#475569" text-anchor="middle">환경 변수 · Secret 누락</text>
+<text x="490" y="470" font-size="13" fill="#475569" text-anchor="middle">DB · 외부 의존성 연결</text>
+<line x1="790" y1="350" x2="790" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="660" y="380" width="260" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="790" y="408" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">확인 · 조치</text>
+<text x="790" y="430" font-size="13" fill="#475569" text-anchor="middle">initialDelay · timeout 과소</text>
+<text x="790" y="450" font-size="13" fill="#475569" text-anchor="middle">외부 의존성을 liveness에 넣음</text>
+<text x="790" y="470" font-size="13" fill="#475569" text-anchor="middle">startupProbe 추가</text>
+<line x1="1090" y1="350" x2="1090" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="960" y="380" width="260" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1090" y="408" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">확인 · 조치</text>
+<text x="1090" y="430" font-size="13" fill="#475569" text-anchor="middle">command · args 오타</text>
+<text x="1090" y="450" font-size="13" fill="#475569" text-anchor="middle">아키텍처 불일치(arm64)</text>
+<text x="1090" y="470" font-size="13" fill="#475569" text-anchor="middle">이미지 내용 확인</text>
+<rect x="40" y="560" width="1200" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="600.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">원인이 로그에 없을 때</text>
+<text x="640" y="623.5" font-size="14" fill="#475569" text-anchor="middle">kubectl debug &lt;pod&gt; -it --copy-to=&lt;pod&gt;-debug --container=app -- sh  →  앱을 띄우지 않고 파일 · 설정 · 네트워크 확인</text>
+</svg>

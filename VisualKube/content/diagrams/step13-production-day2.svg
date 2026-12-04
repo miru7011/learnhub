@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Day-2 운영의 다섯 영역</title>
+<desc id="desc">운영 중인 클러스터를 중심으로 장애 대응(탐지·완화·포스트모템), 백업과 DR(etcd·Velero·DB 복제, RPO/RTO), 업그레이드(분기마다 한 마이너 버전, PDB·drain), 용량과 비용(HPA·VPA·노드 오토스케일러, 라이트사이징·스팟), 보안 운영(스캔·서명·정책 엔진·감사 로그) 다섯 영역이 순환한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Day-2 운영: 배포 다음 날부터 매일 하는 일</text>
+<text x="48" y="90" font-size="16" fill="#475569">다섯 영역이 서로 맞물린다. 예) 업그레이드 전 백업, 장애 후 용량 재계획</text>
+<rect x="450" y="290" width="380" height="150" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="351" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">운영 중인 클러스터</text>
+<text x="640" y="375" font-size="15" fill="#DCE7FB" text-anchor="middle">KubeMart prod</text>
+<text x="640" y="397" font-size="15" fill="#DCE7FB" text-anchor="middle">SLO · 에러 버짓이 판단 기준</text>
+<rect x="40" y="130" width="360" height="150" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="220" y="180" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">장애 대응</text>
+<text x="220" y="203" font-size="14" fill="#475569" text-anchor="middle">탐지 → 분류(Sev1~4) → 완화</text>
+<text x="220" y="224" font-size="14" fill="#475569" text-anchor="middle">→ 복구 → 포스트모템</text>
+<text x="220" y="245" font-size="14" fill="#475569" text-anchor="middle">런북 · IC · 온콜</text>
+<rect x="880" y="130" width="360" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="1060" y="180" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">백업과 DR</text>
+<text x="1060" y="203" font-size="14" fill="#475569" text-anchor="middle">Git · etcd 스냅샷 · Velero</text>
+<text x="1060" y="224" font-size="14" fill="#475569" text-anchor="middle">DB 백업·교차 리전 복제</text>
+<text x="1060" y="245" font-size="14" fill="#475569" text-anchor="middle">RPO/RTO · 복원 리허설</text>
+<rect x="40" y="460" width="360" height="150" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="220" y="510" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">업그레이드</text>
+<text x="220" y="533" font-size="14" fill="#475569" text-anchor="middle">분기마다 한 마이너 버전</text>
+<text x="220" y="554" font-size="14" fill="#475569" text-anchor="middle">컨트롤 플레인 → 노드 풀</text>
+<text x="220" y="575" font-size="14" fill="#475569" text-anchor="middle">PDB · cordon · drain</text>
+<rect x="880" y="460" width="360" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1060" y="510" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">용량과 비용</text>
+<text x="1060" y="533" font-size="14" fill="#475569" text-anchor="middle">HPA · VPA · Karpenter 등</text>
+<text x="1060" y="554" font-size="14" fill="#475569" text-anchor="middle">라이트사이징 · 스팟</text>
+<text x="1060" y="575" font-size="14" fill="#475569" text-anchor="middle">유휴 자원 정리</text>
+<rect x="460" y="540" width="360" height="120" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="585.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">보안 운영</text>
+<text x="640" y="608.5" font-size="14" fill="#475569" text-anchor="middle">스캔 · 서명 · 정책 엔진</text>
+<text x="640" y="629.5" font-size="14" fill="#475569" text-anchor="middle">시크릿 로테이션 · 감사 로그 · 패치</text>
+<line x1="400" y1="250" x2="470" y2="300" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="880" y1="250" x2="810" y2="300" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="400" y1="500" x2="470" y2="430" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="880" y1="500" x2="810" y2="430" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="640" y1="540" x2="640" y2="442" stroke="#475569" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="640" y="160" font-size="16" fill="#475569" text-anchor="middle">매일 · 매주 · 매월 · 분기 루틴으로 반복</text>
+<text x="640" y="190" font-size="14" fill="#475569" text-anchor="middle">(부록: 운영 점검 체크리스트)</text>
+<rect x="48" y="684" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="92" y="700" font-size="14" fill="#475569">사건 대응</text>
+<rect x="188.2" y="684" width="30" height="20" rx="5" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="232.2" y="700" font-size="14" fill="#475569">계획된 유지보수</text>
+<rect x="370.4" y="684" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="414.4" y="700" font-size="14" fill="#475569">효율</text>
+<rect x="478.4" y="684" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="522.4" y="700" font-size="14" fill="#475569">보안</text>
+</svg>

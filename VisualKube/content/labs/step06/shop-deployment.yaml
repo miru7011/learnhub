@@ -1,0 +1,67 @@
+# 실습 파일: labs/step06/shop-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+  labels:
+    app: shop
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5          # 롤백용 ReplicaSet 보관 수
+  minReadySeconds: 5               # Ready 후 5초 유지되어야 사용 가능으로 인정
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                  # 최대 replicas+1 개까지 동시에 존재
+      maxUnavailable: 0            # 사용 가능 Pod가 replicas 아래로 내려가지 않음
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26        # 이후 1.27로 업그레이드한다
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 20m             # HPA 사용률 계산의 분모
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          startupProbe:            # 최대 30 × 2초 = 60초까지 시동 대기
+            httpGet:
+              path: /
+              port: http
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:          # 실패 시 엔드포인트에서 제외
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:           # 실패 시 컨테이너 재시작
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  selector:
+    app: shop
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

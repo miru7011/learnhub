@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">KubeMart 운영 아키텍처 전체도</title>
+<desc id="desc">사용자가 DNS, CDN, WAF로 구성된 엣지와 클라우드 로드 밸런서를 거쳐 prod 클러스터의 Gateway로 들어온다. 클러스터는 zone-a, zone-b, zone-c 세 가용 영역에 frontend, catalog, order, payment 서비스 Pod를 고르게 분산한다. 서비스는 클러스터 밖의 관리형 RDBMS(주와 대기 복제본), 캐시, 메시지 큐, 오브젝트 스토리지와 연결된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">KubeMart 운영 아키텍처</text>
+<text x="48" y="90" font-size="16" fill="#475569">엣지 → 로드 밸런서 → Gateway → 멀티 AZ 서비스 → 관리형 데이터 계층</text>
+<rect x="40" y="130" width="150" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="115" y="171" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">사용자</text>
+<text x="115" y="194" font-size="14" fill="#475569" text-anchor="middle">웹 · 모바일 앱</text>
+<line x1="190" y1="175" x2="228" y2="175" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="230" y="120" width="280" height="110" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="370" y="160.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">엣지</text>
+<text x="370" y="183.5" font-size="14" fill="#475569" text-anchor="middle">DNS (헬스 체크 장애 조치)</text>
+<text x="370" y="204.5" font-size="14" fill="#475569" text-anchor="middle">CDN · WAF</text>
+<line x1="510" y1="175" x2="548" y2="175" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="550" y="130" width="260" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="680" y="171" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">클라우드 로드 밸런서</text>
+<text x="680" y="194" font-size="14" fill="#475569" text-anchor="middle">TLS · L4/L7</text>
+<line x1="680" y1="220" x2="680" y2="266" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="40" y="245" width="1200" height="300" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="58" y="275" font-size="16" font-weight="700" fill="#326CE5">prod 쿠버네티스 클러스터 (3개 가용 영역)</text>
+<rect x="440" y="268" width="760" height="56" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="820" y="292" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gateway + HTTPRoute</text>
+<text x="820" y="314" font-size="13" fill="#DCE7FB" text-anchor="middle">호스트·경로 라우팅 · 카나리 가중치</text>
+<rect x="70" y="350" width="360" height="180" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="88" y="380" font-size="14" font-weight="700" fill="#475569">zone-a</text>
+<rect x="85" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="165" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">frontend</text>
+<rect x="255" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="335" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">catalog</text>
+<rect x="85" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="165" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">order</text>
+<rect x="255" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="335" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">payment</text>
+<text x="250" y="505" font-size="13" fill="#475569" text-anchor="middle">system · general · spot 노드 풀</text>
+<rect x="460" y="350" width="360" height="180" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="478" y="380" font-size="14" font-weight="700" fill="#475569">zone-b</text>
+<rect x="475" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="555" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">frontend</text>
+<rect x="645" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="725" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">catalog</text>
+<rect x="475" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="555" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">order</text>
+<rect x="645" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="725" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">payment</text>
+<text x="640" y="505" font-size="13" fill="#475569" text-anchor="middle">system · general · spot 노드 풀</text>
+<rect x="850" y="350" width="360" height="180" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="868" y="380" font-size="14" font-weight="700" fill="#475569">zone-c</text>
+<rect x="865" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="945" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">frontend</text>
+<rect x="1035" y="390" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="1115" y="411" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">catalog</text>
+<rect x="865" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="945" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">order</text>
+<rect x="1035" y="432" width="160" height="32" rx="16" fill="#10B981"/>
+<text x="1115" y="453" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">payment</text>
+<text x="1030" y="505" font-size="13" fill="#475569" text-anchor="middle">system · general · spot 노드 풀</text>
+<line x1="820" y1="324" x2="640" y2="348" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="600" y1="324" x2="250" y2="348" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<line x1="1040" y1="324" x2="1030" y2="348" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="40" y="565" width="1200" height="100" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="58" y="595" font-size="16" font-weight="700" fill="#B45309">데이터 계층 (클러스터 밖 관리형 서비스)</text>
+<rect x="80" y="607" width="250" height="34" rx="17" fill="#B45309"/>
+<text x="205" y="629" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">RDBMS 주 (zone-a)</text>
+<rect x="345" y="607" width="250" height="34" rx="17" fill="#475569"/>
+<text x="470" y="629" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">대기 복제본 (zone-b)</text>
+<rect x="610" y="607" width="180" height="34" rx="17" fill="#475569"/>
+<text x="700" y="629" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">캐시</text>
+<rect x="805" y="607" width="180" height="34" rx="17" fill="#475569"/>
+<text x="895" y="629" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">메시지 큐</text>
+<rect x="1000" y="607" width="210" height="34" rx="17" fill="#475569"/>
+<text x="1105" y="629" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">오브젝트 스토리지</text>
+<line x1="640" y1="545" x2="640" y2="600" stroke="#10B981" stroke-width="2.5" marker-end="url(#ahg)"/>
+<rect x="850" y="120" width="390" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1045" y="161" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">운영 원칙</text>
+<text x="1045" y="183" font-size="13" fill="#475569" text-anchor="middle">AZ 하나가 빠져도 피크를 견디는 replicas</text>
+<text x="1045" y="203" font-size="13" fill="#475569" text-anchor="middle">상태는 관리형 서비스에 · 변경은 GitOps로</text>
+<line x1="48" y1="695" x2="82" y2="695" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="700" font-size="14" fill="#475569">사용자 요청 흐름</text>
+<rect x="234.39999999999998" y="684" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="278.4" y="700" font-size="14" fill="#475569">서비스 Pod (AZ별 분산)</text>
+<rect x="465.88" y="684" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="509.88" y="700" font-size="14" fill="#475569">클러스터 밖 구성 요소</text>
+</svg>

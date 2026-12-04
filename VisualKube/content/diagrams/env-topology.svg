@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">환경과 클러스터 토폴로지</title>
+<desc id="desc">nonprod 클러스터에는 dev와 stage 네임스페이스가 팀별로 있고, prod 클러스터는 독립되어 운영 전용 네임스페이스만 가진다. 관리 클러스터의 Argo CD와 공용 모니터링 백엔드가 두 클러스터를 관리한다. 변경은 dev에서 stage를 거쳐 prod로 승격되며, 클러스터 업그레이드는 항상 nonprod에서 먼저 한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">환경 분리: prod는 독립 클러스터, 비운영은 네임스페이스</text>
+<text x="48" y="90" font-size="16" fill="#475569">같은 매니페스트(base)에 환경별 overlay만 다르게</text>
+<rect x="40" y="120" width="1200" height="140" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">관리 클러스터 (선택)</text>
+<rect x="80" y="165" width="330" height="75" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="245" y="198.5" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Argo CD</text>
+<text x="245" y="220.5" font-size="13" fill="#DCE7FB" text-anchor="middle">설정 저장소 → 각 클러스터 동기화</text>
+<rect x="475" y="165" width="330" height="75" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="198.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">설정 저장소 (Git)</text>
+<text x="640" y="220.5" font-size="13" fill="#475569" text-anchor="middle">overlays/dev · stage · prod</text>
+<rect x="870" y="165" width="330" height="75" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1035" y="198.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">공용 모니터링 백엔드</text>
+<text x="1035" y="220.5" font-size="13" fill="#475569" text-anchor="middle">장기 메트릭 · 로그 · 트레이스</text>
+<line x1="475" y1="202" x2="412" y2="202" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="40" y="310" width="650" height="330" rx="16" fill="#F5F8FE" stroke="#A9C1F2" stroke-width="1.5"/>
+<text x="58" y="340" font-size="16" font-weight="700" fill="#326CE5">nonprod 클러스터</text>
+<rect x="70" y="360" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="210" y="405" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">dev 네임스페이스</text>
+<text x="210" y="428" font-size="14" fill="#475569" text-anchor="middle">dev-order · dev-catalog …</text>
+<text x="210" y="449" font-size="14" fill="#475569" text-anchor="middle">자동 동기화 · 작은 크기</text>
+<rect x="380" y="360" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="520" y="405" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">stage 네임스페이스</text>
+<text x="520" y="428" font-size="14" fill="#475569" text-anchor="middle">stage-order · stage-catalog …</text>
+<text x="520" y="449" font-size="14" fill="#475569" text-anchor="middle">prod 축소판 · E2E 테스트</text>
+<line x1="350" y1="420" x2="378" y2="420" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<text x="365" y="520" font-size="14" fill="#475569" text-anchor="middle">클러스터 업그레이드·애드온 변경은 항상 여기서 먼저</text>
+<text x="365" y="550" font-size="14" fill="#475569" text-anchor="middle">쓰기 권한: 서비스팀(dev) · CI 봇</text>
+<rect x="740" y="310" width="500" height="330" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="758" y="340" font-size="16" font-weight="700" fill="#047857">prod 클러스터</text>
+<rect x="770" y="360" width="440" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="990" y="405" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kubemart-* 네임스페이스</text>
+<text x="990" y="428" font-size="14" fill="#475569" text-anchor="middle">kubemart-order · kubemart-catalog …</text>
+<text x="990" y="449" font-size="14" fill="#475569" text-anchor="middle">멀티 AZ · PDB · 승인 게이트</text>
+<text x="990" y="520" font-size="14" fill="#475569" text-anchor="middle">사람의 쓰기 권한 없음 · GitOps로만 변경</text>
+<text x="990" y="550" font-size="14" fill="#475569" text-anchor="middle">비상시 break-glass 계정(사용 기록·사후 검토)</text>
+<line x1="660" y1="420" x2="768" y2="420" stroke="#326CE5" stroke-width="3" marker-end="url(#ahb)"/>
+<rect x="693.0" y="384" width="42.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="714" y="401" font-size="13" fill="#326CE5" text-anchor="middle">승격</text>
+<line x1="245" y1="240" x2="245" y2="308" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="245" y1="240" x2="990" y2="308" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="537.4" y="264" width="45.1" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="560" y="281" font-size="13" fill="#475569" text-anchor="middle">sync</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="92" y="690" font-size="14" fill="#475569">승격(dev → stage → prod)</text>
+<line x1="298.24000000000007" y1="685" x2="332.24000000000007" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="342.24000000000007" y="690" font-size="14" fill="#475569">GitOps 동기화</text>
+</svg>

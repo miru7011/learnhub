@@ -1,0 +1,18 @@
+# 실습 파일: labs/step06/shop-ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+spec:
+  ingressClassName: example-ingress-class   # 설치된 Ingress 컨트롤러의 IngressClass 이름
+  rules:
+    - host: shop.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shop
+                port:
+                  number: 80

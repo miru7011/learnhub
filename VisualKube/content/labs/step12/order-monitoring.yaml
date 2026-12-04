@@ -1,0 +1,59 @@
+# 실습 파일: labs/step12/order-monitoring.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: order
+  namespace: kubemart-order
+  labels:
+    release: monitoring              # kube-prometheus-stack 릴리스 이름과 맞춘다
+spec:
+  selector:
+    matchLabels:
+      app: order                     # 이 레이블의 Service를 수집 대상으로
+  endpoints:
+    - port: http                     # Service의 포트 이름
+      path: /metrics
+      interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: order-slo
+  namespace: kubemart-order
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: order-slo
+      rules:
+        # 기록 규칙: 5분/1시간 창의 오류 비율 (http_requests_total은 앱이 노출하는 지표라고 가정)
+        - record: order:error_ratio:rate5m
+          expr: |
+            sum(rate(http_requests_total{service="order",code=~"5.."}[5m]))
+            / sum(rate(http_requests_total{service="order"}[5m]))
+        - record: order:error_ratio:rate1h
+          expr: |
+            sum(rate(http_requests_total{service="order",code=~"5.."}[1h]))
+            / sum(rate(http_requests_total{service="order"}[1h]))
+        # 페이지 알림: SLO 99.9% 기준 번 레이트 14.4배를 1시간·5분 창에서 모두 초과
+        - alert: OrderErrorBudgetFastBurn
+          expr: |
+            order:error_ratio:rate1h > (14.4 * 0.001)
+            and
+            order:error_ratio:rate5m > (14.4 * 0.001)
+          for: 2m
+          labels:
+            severity: page
+            team: order
+          annotations:
+            summary: "주문 API 에러 버짓이 빠르게 소진되고 있습니다"
+            runbook_url: "https://runbooks.example.internal/order/error-budget-burn"
+        # 티켓 알림: 재시작이 잦은 컨테이너
+        - alert: OrderPodRestartingFrequently
+          expr: increase(kube_pod_container_status_restarts_total{namespace="kubemart-order"}[30m]) > 3
+          for: 10m
+          labels:
+            severity: ticket
+            team: order
+          annotations:
+            summary: "{{ $labels.pod }} 컨테이너가 30분간 3회 넘게 재시작했습니다"

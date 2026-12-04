@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Alertmanager 알림 라우팅 트리</title>
+<desc id="desc">모든 알림은 루트 경로로 들어와 alertname과 namespace로 그룹핑된다. severity가 critical이면 온콜 호출로 보내고 continue로 채팅에도 남긴다. namespace가 kubemart로 시작하면 팀 채팅으로, severity가 info면 티켓 시스템으로, 일치하는 경로가 없으면 기본 플랫폼 채팅으로 간다. 억제 규칙은 NodeNotReady가 있을 때 같은 노드의 warning을 막고, 무음은 계획 작업 중 지정한 매처의 알림을 만료 시간까지 끈다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326CE5"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Alertmanager 라우팅 트리</text>
+<text x="48" y="90" font-size="16" fill="#475569">위에서부터 일치하는 경로로 내려가고, continue면 다음 경로도 검사한다</text>
+<rect x="440" y="120" width="400" height="90" rx="12" fill="#326CE5" stroke="#326CE5" stroke-width="1.5"/>
+<text x="640" y="161" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">route (루트)</text>
+<text x="640" y="184" font-size="14" fill="#DCE7FB" text-anchor="middle">group_by: alertname, namespace</text>
+<rect x="40" y="130" width="340" height="150" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="210" y="158" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">들어오기 전 거르기</text>
+<text x="210" y="180" font-size="13" fill="#475569" text-anchor="middle">억제: NodeNotReady → 같은 노드 warning 차단</text>
+<text x="210" y="200" font-size="13" fill="#475569" text-anchor="middle">무음: 계획 작업 매처 · 만료 시간</text>
+<line x1="380" y1="165" x2="438" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 640 210 L 640 240 L 190 240 L 190 318" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 490 240 L 490 318" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 790 240 L 790 318" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 640 240 L 1090 240 L 1090 318" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="60" y="320" width="260" height="110" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="190" y="370.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">severity=&quot;critical&quot;</text>
+<text x="190" y="393.5" font-size="14" fill="#475569" text-anchor="middle">continue: true</text>
+<rect x="360" y="320" width="260" height="110" rx="12" fill="#EBF1FC" stroke="#326CE5" stroke-width="1.5"/>
+<text x="490" y="370" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">namespace=~&quot;kubemart-.*&quot;</text>
+<text x="490" y="393" font-size="14" fill="#475569" text-anchor="middle">팀 경로</text>
+<rect x="660" y="320" width="260" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="790" y="370.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">severity=&quot;info&quot;</text>
+<text x="790" y="393.5" font-size="14" fill="#475569" text-anchor="middle">추세 · 기록</text>
+<rect x="960" y="320" width="260" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1090" y="370.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">(일치 없음)</text>
+<text x="1090" y="393.5" font-size="14" fill="#475569" text-anchor="middle">기본 수신자</text>
+<line x1="190" y1="430" x2="190" y2="478" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="60" y="480" width="260" height="90" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="190" y="520.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">oncall-pager</text>
+<text x="190" y="543.5" font-size="14" fill="#475569" text-anchor="middle">즉시 호출 · 에스컬레이션</text>
+<line x1="490" y1="430" x2="490" y2="478" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="360" y="480" width="260" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="490" y="520.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">kubemart-chat</text>
+<text x="490" y="543.5" font-size="14" fill="#475569" text-anchor="middle">업무 시간 대응</text>
+<line x1="790" y1="430" x2="790" y2="478" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="660" y="480" width="260" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="790" y="520.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">ticket-system</text>
+<text x="790" y="543.5" font-size="14" fill="#475569" text-anchor="middle">주간 리뷰</text>
+<line x1="1090" y1="430" x2="1090" y2="478" stroke="#326CE5" stroke-width="2.5" marker-end="url(#ahb)"/>
+<rect x="960" y="480" width="260" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1090" y="520.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">platform-chat</text>
+<text x="1090" y="543.5" font-size="14" fill="#475569" text-anchor="middle">플랫폼팀 확인</text>
+<path d="M 320 375 L 340 375 L 340 600 L 490 600 L 490 572" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+<rect x="344.3" y="584" width="141.3" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="415" y="601" font-size="13" fill="#B91C1C" text-anchor="middle">continue → 채팅에도</text>
+<text x="640" y="655" font-size="14" fill="#475569" text-anchor="middle">group_wait 30s · group_interval 5m · repeat_interval 4h</text>
+<line x1="48" y1="690" x2="82" y2="690" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="92" y="695" font-size="14" fill="#475569">페이지 경로</text>
+<line x1="202.2" y1="690" x2="236.2" y2="690" stroke="#326CE5" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="246.2" y="695" font-size="14" fill="#475569">일반 경로</text>
+</svg>
