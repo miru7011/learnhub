@@ -1,0 +1,13 @@
+{
+  "revision": { "version": 0 },
+  "component": {
+    "name": "orders-common",
+    "description": "NiFiStep 7강 주문 적재 흐름의 공통 값",
+    "parameters": [
+      { "parameter": { "name": "source.table", "sensitive": false, "value": "src.orders", "description": "증분 조회할 원본 표" } },
+      { "parameter": { "name": "target.schema", "sensitive": false, "value": "dw", "description": "대상 스키마" } },
+      { "parameter": { "name": "target.table", "sensitive": false, "value": "orders", "description": "대상 표" } },
+      { "parameter": { "name": "driver.location", "sensitive": false, "value": "/opt/nifi/nifi-current/drivers/postgresql-42.7.4.jar", "description": "JDBC 드라이버 jar" } }
+    ]
+  }
+}

@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "test:courses": "npm --prefix VisualKube/server exec -- tsx ../../server/src/courses.test.ts"
+    "test:courses": "npm --prefix VisualKube/server exec -- tsx server/src/courses.test.ts",
+    "test:nifi": "npm --prefix web test"
   }
 }

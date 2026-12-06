@@ -1,0 +1,2 @@
+# JDBC 드라이버 jar 는 커밋하지 않는다 (labs/README.md 의 명령으로 받는다)
+*.jar

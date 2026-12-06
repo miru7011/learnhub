@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Expression Language 식의 평가 순서</title>
+<desc id="desc">식 ${customer.grade:toLower():equals('gold')} 에서 주어 customer.grade의 값 GOLD가 toLower()로 gold, equals('gold')로 true가 된다. 아래에는 uuid, filename, path, fileSize, entryDate, mime.type, customer.grade 속성 표가 있고, 결과는 RouteOnAttribute의 조건이나 UpdateAttribute의 새 속성 값으로 쓰인다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Expression Language: 주어에서 시작해 함수를 차례로</text>
+<text x="48" y="90" font-size="16" fill="#475569">콜론(:)으로 이은 함수는 왼쪽부터 적용되고, 마지막 값이 식의 결과다</text>
+<rect x="40" y="125" width="1200" height="80" rx="14" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="640" y="177" font-size="28" font-weight="700" fill="#0F172A" text-anchor="middle">${ customer.grade : toLower() : equals('gold') }</text>
+<rect x="60" y="245" width="330" height="130" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="225" y="295.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">주어</text>
+<text x="225" y="318.5" font-size="14" fill="#475569" text-anchor="middle">customer.grade</text>
+<text x="225" y="339.5" font-size="14" fill="#475569" text-anchor="middle">결과 &quot;GOLD&quot;</text>
+<line x1="390" y1="310" x2="458" y2="310" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="460" y="245" width="330" height="130" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="625" y="295.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">함수 1</text>
+<text x="625" y="318.5" font-size="14" fill="#475569" text-anchor="middle">toLower()</text>
+<text x="625" y="339.5" font-size="14" fill="#475569" text-anchor="middle">결과 &quot;gold&quot;</text>
+<line x1="790" y1="310" x2="858" y2="310" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="860" y="245" width="330" height="130" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1025" y="295.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">함수 2</text>
+<text x="1025" y="318.5" font-size="14" fill="#475569" text-anchor="middle">equals('gold')</text>
+<text x="1025" y="339.5" font-size="14" fill="#475569" text-anchor="middle">결과 true</text>
+<rect x="40" y="410" width="700" height="245" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="440" font-size="16" font-weight="700" fill="#475569">FlowFile 속성 (모두 문자열)</text>
+<rect x="60" y="450" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="475" font-size="14" font-weight="700" fill="#0F172A">uuid</text>
+<text x="220" y="475" font-size="14" fill="#475569">5c2f1d1e-…</text>
+<rect x="400" y="450" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="414" y="475" font-size="14" font-weight="700" fill="#0F172A">filename</text>
+<text x="560" y="475" font-size="14" fill="#475569">order_4821.json</text>
+<rect x="60" y="498" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="523" font-size="14" font-weight="700" fill="#0F172A">path</text>
+<text x="220" y="523" font-size="14" fill="#475569">./</text>
+<rect x="400" y="498" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="414" y="523" font-size="14" font-weight="700" fill="#0F172A">fileSize</text>
+<text x="560" y="523" font-size="14" fill="#475569">182</text>
+<rect x="60" y="546" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="74" y="571" font-size="14" font-weight="700" fill="#0F172A">entryDate</text>
+<text x="220" y="571" font-size="14" fill="#475569">1764811265000</text>
+<rect x="400" y="546" width="320" height="38" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="414" y="571" font-size="14" font-weight="700" fill="#0F172A">mime.type</text>
+<text x="560" y="571" font-size="14" fill="#475569">application/json</text>
+<rect x="60" y="594" width="320" height="38" rx="8" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="74" y="619" font-size="14" font-weight="700" fill="#0F172A">customer.grade</text>
+<text x="220" y="619" font-size="14" fill="#475569">GOLD</text>
+<path d="M 380 600 L 760 600 L 760 380 L 225 380 L 225 377" fill="none" stroke="#E36B1A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahb)"/>
+<rect x="790" y="410" width="450" height="245" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="808" y="440" font-size="16" font-weight="700" fill="#047857">결과는 어디에 쓰나</text>
+<rect x="810" y="455" width="410" height="85" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1015" y="493" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RouteOnAttribute</text>
+<text x="1015" y="516" font-size="14" fill="#475569" text-anchor="middle">true/false → 갈래 나누기</text>
+<rect x="810" y="552" width="410" height="85" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1015" y="590" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">UpdateAttribute</text>
+<text x="1015" y="613" font-size="14" fill="#475569" text-anchor="middle">문자열 → 새 속성 값</text>
+<line x1="1045" y1="377" x2="1045" y2="453" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">값의 변화</text>
+<line x1="188.2" y1="685" x2="222.2" y2="685" stroke="#E36B1A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahb)"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">속성 값 읽기</text>
+<rect x="346.59999999999997" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="390.59999999999997" y="690" font-size="14" fill="#475569">식에 쓰인 속성</text>
+</svg>

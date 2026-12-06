@@ -8,6 +8,7 @@ import { FlowMark } from "./vk";
 
 const NAV = [
   { href: "/nifistep#roadmap", label: "학습", match: "learn" },
+  { href: "/nifistep/guides", label: "가이드", match: "guides" },
   { href: "/nifistep/qna", label: "Q&A", match: "qna" },
   { href: "/nifistep/documents", label: "자료실", match: "documents" },
 ] as const;
@@ -46,6 +47,7 @@ export function SiteChrome() {
 
   const current = (item: (typeof NAV)[number]) => {
     if (item.match === "learn") return pathname === "/nifistep" || pathname.startsWith("/nifistep/learn") ? "page" : undefined;
+    if (item.match === "guides") return pathname.startsWith("/nifistep/guides") ? "page" : undefined;
     if (item.match === "qna") return pathname.startsWith("/nifistep/qna") ? "page" : undefined;
     return pathname.startsWith("/nifistep/documents") ? "page" : undefined;
   };

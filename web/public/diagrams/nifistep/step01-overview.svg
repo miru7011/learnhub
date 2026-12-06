@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">FlowFile, Processor, Connection과 세 저장소</title>
+<desc id="desc">GenerateFlowFile이 만든 FlowFile(Attributes: uuid, filename, path / Content 포인터)이 success Relationship을 지나 Connection 큐에 쌓이고 LogAttribute가 꺼낸다. 큐에는 Back Pressure 한도 10,000개 / 1 GB가 있다. 아래에 FlowFile Repository(WAL), Content Repository(Content Claim), Provenance Repository(이벤트)가 있다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">NiFi가 데이터를 옮기는 방식</text>
+<text x="48" y="90" font-size="16" fill="#475569">FlowFile은 Processor → Relationship → Connection 큐를 지나고, 저장소가 그 흔적을 남긴다</text>
+<rect x="40" y="150" width="250" height="110" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="165" y="190.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">GenerateFlowFile</text>
+<text x="165" y="213.5" font-size="14" fill="#FDE3D0" text-anchor="middle">Processor</text>
+<text x="165" y="234.5" font-size="14" fill="#FDE3D0" text-anchor="middle">FlowFile을 만든다</text>
+<rect x="990" y="150" width="250" height="110" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="1115" y="190.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">LogAttribute</text>
+<text x="1115" y="213.5" font-size="14" fill="#FDE3D0" text-anchor="middle">Processor</text>
+<text x="1115" y="234.5" font-size="14" fill="#FDE3D0" text-anchor="middle">속성을 로그로 남긴다</text>
+<rect x="420" y="150" width="440" height="110" rx="14" fill="#FFFFFF" stroke="#E36B1A" stroke-width="2"/>
+<text x="640" y="178" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Connection 큐</text>
+<text x="640" y="200" font-size="13" fill="#475569" text-anchor="middle">Back Pressure 10,000개 / 1 GB · Prioritizer · Expiration</text>
+<rect x="445" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<rect x="511" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<rect x="577" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<rect x="643" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<rect x="709" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<rect x="775" y="214" width="56" height="32" rx="6" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<line x1="290" y1="205" x2="418" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="320.5" y="174" width="67.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="354" y="191" font-size="13" fill="#047857" text-anchor="middle">success</text>
+<line x1="860" y1="205" x2="988" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="896.5" y="174" width="55.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="924" y="191" font-size="13" fill="#047857" text-anchor="middle">꺼내기</text>
+<rect x="330" y="300" width="620" height="150" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="348" y="330" font-size="16" font-weight="700" fill="#E36B1A">FlowFile 한 건</text>
+<rect x="350" y="340" width="290" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="495" y="373.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Attributes (이름표)</text>
+<text x="495" y="395.5" font-size="13" fill="#475569" text-anchor="middle">uuid · filename · path</text>
+<text x="495" y="415.5" font-size="13" fill="#475569" text-anchor="middle">entryDate · fileSize</text>
+<rect x="650" y="340" width="280" height="95" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="790" y="373.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Content (바이트)</text>
+<text x="790" y="395.5" font-size="13" fill="#475569" text-anchor="middle">&quot;hello nifi&quot; 10 bytes</text>
+<text x="790" y="415.5" font-size="13" fill="#475569" text-anchor="middle">→ Content Claim 포인터</text>
+<line x1="511" y1="248" x2="560" y2="298" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="40" y="480" width="1200" height="180" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="510" font-size="16" font-weight="700" fill="#475569">디스크의 세 저장소</text>
+<rect x="70" y="520" width="360" height="120" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="250" y="565.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">FlowFile Repository</text>
+<text x="250" y="588.5" font-size="14" fill="#475569" text-anchor="middle">속성 · 큐 위치 · Claim 포인터</text>
+<text x="250" y="609.5" font-size="14" fill="#475569" text-anchor="middle">Write-Ahead Log (정전 후 복구)</text>
+<rect x="460" y="520" width="360" height="120" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="640" y="565.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Content Repository</text>
+<text x="640" y="588.5" font-size="14" fill="#475569" text-anchor="middle">실제 바이트, Content Claim 단위</text>
+<text x="640" y="609.5" font-size="14" fill="#475569" text-anchor="middle">한 번 쓰면 바꾸지 않음</text>
+<rect x="850" y="520" width="360" height="120" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="1030" y="565.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Provenance Repository</text>
+<text x="1030" y="588.5" font-size="14" fill="#475569" text-anchor="middle">CREATE · ROUTE · SEND · DROP</text>
+<text x="1030" y="609.5" font-size="14" fill="#475569" text-anchor="middle">언제 어디를 지났는지 기록</text>
+<line x1="495" y1="437" x2="250" y2="517" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="790" y1="437" x2="640" y2="517" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="940" y1="400" x2="1030" y2="517" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">데이터 흐름</text>
+<line x1="202.2" y1="685" x2="236.2" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="246.2" y="690" font-size="14" fill="#475569">참조·설정 관계</text>
+<rect x="378.24" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="422.24" y="690" font-size="14" fill="#475569">NiFi 구성 요소</text>
+</svg>

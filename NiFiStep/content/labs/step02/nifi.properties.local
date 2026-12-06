@@ -1,0 +1,13 @@
+# 실습 파일: labs/step02/nifi.properties.local
+# conf/nifi.properties 에서 아래 키만 찾아 값을 바꾼다 (서버 이름: nifi.example.local 가정)
+nifi.web.https.host=0.0.0.0
+nifi.web.https.port=8443
+nifi.web.proxy.host=nifi.example.local:8443,localhost:8443
+# 민감 속성 암호화 키: 12자 이상. 운영에서는 비밀 저장소에 따로 보관
+nifi.sensitive.props.key=change-me-to-a-long-random-key
+# 저장소를 별도 디스크로 (운영 예시: /data1, /data2, /data3)
+nifi.flowfile.repository.directory=/data1/nifi/flowfile_repository
+nifi.content.repository.directory.default=/data2/nifi/content_repository
+nifi.provenance.repository.directory.default=/data3/nifi/provenance_repository
+nifi.provenance.repository.max.storage.time=30 days
+nifi.provenance.repository.max.storage.size=10 GB

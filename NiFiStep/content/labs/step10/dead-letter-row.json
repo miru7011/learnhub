@@ -1,0 +1,5 @@
+{
+  "flow": "${error.flow}",
+  "reason": "${error.reason:escapeJson()}",
+  "payload": "/data/archive/dead-letter/${error.flow}/${filename}"
+}

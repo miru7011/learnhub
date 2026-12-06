@@ -1,9 +1,19 @@
 import Link from "next/link";
 import { nifiOverview } from "../../../NiFiStep/content/overview";
-import type { Lesson } from "@/lib/native";
+import type { GuideSummary, LessonSummary, TrackGroup } from "@/lib/native";
 import { NifiProgress, NifiRoadmap } from "./NifiProgress";
 
-export function NifiHome({ course, lessons }: { course: string; lessons: Lesson[] }) {
+export function NifiHome({
+  course,
+  lessons,
+  tracks,
+  guides,
+}: {
+  course: string;
+  lessons: LessonSummary[];
+  tracks: TrackGroup[];
+  guides: GuideSummary[];
+}) {
   const first = lessons[0];
   return (
     <div className="container-page">
@@ -12,7 +22,7 @@ export function NifiHome({ course, lessons }: { course: string; lessons: Lesson[
           <h1 id="hero-title">{nifiOverview.title}</h1>
           <p className="lead">
             파일, 데이터베이스, API에서 데이터를 꺼내 고친 뒤 다른 곳에 넣습니다. 각 단계를 구조 그림으로 먼저 보고, 그다음 클릭 위치와
-            설정 값을 확인합니다. 총 {lessons.length}단계, 단계마다 실습과 확인 문제가 있습니다.
+            설정 값을 확인합니다. 총 {lessons.length}단계({tracks.map((t) => t.title).join(" → ")}), 단계마다 실습 파일과 확인 문제가 있습니다.
           </p>
           <div className="hero__actions">
             {first ? (
@@ -105,16 +115,11 @@ export function NifiHome({ course, lessons }: { course: string; lessons: Lesson[
             <p>메인에서 본 이름과 순서를, 각 단계에서 클릭 위치와 예시 값으로 확인합니다.</p>
           </div>
         </div>
-        <NifiRoadmap
-          course={course}
-          lessons={lessons.map((lesson) => ({
-            step: lesson.step,
-            slug: lesson.slug,
-            title: lesson.title,
-            subtitle: lesson.subtitle,
-            duration: lesson.duration,
-          }))}
-        />
+        {lessons.length ? (
+          <NifiRoadmap course={course} tracks={tracks} />
+        ) : (
+          <p className="panel">강의 파일을 준비하고 있습니다. 잠시 후 다시 열어 주세요.</p>
+        )}
       </section>
 
       <section style={{ marginTop: 56 }} aria-labelledby="more-title">
@@ -124,6 +129,17 @@ export function NifiHome({ course, lessons }: { course: string; lessons: Lesson[
           </h2>
         </div>
         <div className="shortcut-grid">
+          <Link className="shortcut" href={`/${course}/guides`}>
+            <strong>가이드</strong>
+            <span>
+              {guides.length
+                ? `${guides
+                    .slice(0, 3)
+                    .map((g) => g.title)
+                    .join(", ")}${guides.length > 3 ? ` 외 ${guides.length - 3}개` : ""}. 강의 중에 막히면 여기서 찾아봅니다.`
+                : "용어집, FAQ, EL 함수표, Processor 정리표, 운영 점검표를 모아 둡니다."}
+            </span>
+          </Link>
           <Link className="shortcut" href={`/${course}/qna`}>
             <strong>Q&amp;A 게시판</strong>
             <span>설정 칸이나 오류 문구를 이 강좌에만 남깁니다. 로그인이 필요합니다.</span>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Connection 큐의 Back Pressure와 Prioritizer</title>
+<desc id="desc">뒤 Processor가 멈춰 큐가 10,000개 또는 1 GB 한도에 닿으면 앞 Processor가 스케줄되지 않는다. 데이터는 버려지지 않는다. Prioritizer는 FirstInFirstOut, OldestFlowFileFirst, NewestFlowFileFirst, PriorityAttribute 중에서 큐에서 꺼낼 순서를 정한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Connection 큐: Back Pressure와 Prioritizer</text>
+<text x="48" y="90" font-size="16" fill="#475569">큐가 가득 차면 앞을 멈추고, 꺼낼 때는 정한 순서를 따른다</text>
+<rect x="40" y="170" width="220" height="110" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="150" y="221" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">앞 Processor</text>
+<text x="150" y="244" font-size="14" fill="#FDE3D0" text-anchor="middle">GenerateFlowFile</text>
+<rect x="1020" y="170" width="220" height="110" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1130" y="221" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">뒤 Processor</text>
+<text x="1130" y="244" font-size="14" fill="#475569" text-anchor="middle">LogAttribute (멈춤)</text>
+<rect x="320" y="160" width="640" height="130" rx="14" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<rect x="340" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="406" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="472" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="538" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="604" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="670" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="736" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="802" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="868" y="205" width="56" height="40" rx="6" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="640" y="190" font-size="16" font-weight="700" fill="#B91C1C" text-anchor="middle">큐: 10,000개 도달 → 빨간 막대</text>
+<text x="640" y="272" font-size="14" fill="#475569" text-anchor="middle">데이터는 버려지지 않는다</text>
+<line x1="260" y1="225" x2="318" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="962" y1="225" x2="1018" y2="225" stroke="#10B981" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ahg)"/>
+<path d="M 640 292 L 640 330 L 150 330 L 150 284" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<rect x="313.7" y="314" width="162.6" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="395" y="331" font-size="13" fill="#B91C1C" text-anchor="middle">멈춰! (스케줄되지 않음)</text>
+<rect x="40" y="380" width="580" height="270" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="58" y="410" font-size="16" font-weight="700" fill="#E36B1A">Back Pressure 한도 (Connection 설정)</text>
+<rect x="65" y="425" width="255" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="192.5" y="471" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Object Threshold</text>
+<text x="192.5" y="494" font-size="14" fill="#475569" text-anchor="middle">기본 10000 개</text>
+<rect x="340" y="425" width="255" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="467.5" y="471" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Size Threshold</text>
+<text x="467.5" y="494" font-size="14" fill="#475569" text-anchor="middle">기본 1 GB</text>
+<text x="70" y="560" font-size="15" fill="#0F172A">둘 중 하나라도 넘으면 앞 Processor가 멈춘다</text>
+<text x="70" y="590" font-size="15" fill="#0F172A">뒤가 큐를 비우면 자동으로 다시 돈다</text>
+<text x="70" y="620" font-size="15" fill="#475569">FlowFile Expiration 0 sec = 만료 없음</text>
+<rect x="660" y="380" width="580" height="270" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="678" y="410" font-size="16" font-weight="700" fill="#475569">Prioritizer: 큐에서 꺼낼 순서</text>
+<rect x="685" y="425" width="250" height="34" rx="17" fill="#E36B1A"/>
+<text x="810" y="447" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">FirstInFirstOut</text>
+<text x="955" y="447" font-size="15" fill="#0F172A">먼저 들어온 것 먼저</text>
+<rect x="685" y="477" width="250" height="34" rx="17" fill="#FDF0E7"/>
+<text x="810" y="499" font-size="13" font-weight="600" fill="#E36B1A" text-anchor="middle">OldestFlowFileFirst</text>
+<text x="955" y="499" font-size="15" fill="#0F172A">흐름 진입이 오래된 것 먼저</text>
+<rect x="685" y="529" width="250" height="34" rx="17" fill="#FDF0E7"/>
+<text x="810" y="551" font-size="13" font-weight="600" fill="#E36B1A" text-anchor="middle">NewestFlowFileFirst</text>
+<text x="955" y="551" font-size="15" fill="#0F172A">가장 최신 것 먼저</text>
+<rect x="685" y="581" width="250" height="34" rx="17" fill="#FDF0E7"/>
+<text x="810" y="603" font-size="13" font-weight="600" fill="#E36B1A" text-anchor="middle">PriorityAttribute</text>
+<text x="955" y="603" font-size="15" fill="#0F172A">priority 속성 값 순</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">데이터 흐름</text>
+<line x1="202.2" y1="685" x2="236.2" y2="685" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="246.2" y="690" font-size="14" fill="#475569">Back Pressure 신호</text>
+<rect x="412.68000000000006" y="674" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="456.68000000000006" y="690" font-size="14" fill="#475569">한도에 닿은 큐</text>
+</svg>

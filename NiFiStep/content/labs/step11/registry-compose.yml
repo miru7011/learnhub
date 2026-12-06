@@ -1,0 +1,13 @@
+# 실습 파일: labs/step11/registry-compose.yml
+# 00강 compose에 NiFi Registry를 덧붙인다 (NiFiStep/content 에서 실행):
+#   docker compose -f labs/step00/docker-compose.yml -f labs/step11/registry-compose.yml up -d nifi-registry
+# 웹 화면: http://localhost:18081/nifi-registry  (실습용: 인증 없음)
+services:
+  nifi-registry:
+    image: apache/nifi-registry:2.4.0
+    container_name: nifistep-registry
+    ports:
+      - "18081:18080"          # 18080은 mockapi가 쓰므로 호스트는 18081
+    environment:
+      NIFI_REGISTRY_WEB_HTTP_PORT: "18080"
+    restart: unless-stopped

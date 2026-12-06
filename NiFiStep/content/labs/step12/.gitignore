@@ -1,0 +1,4 @@
+# 실습 중 만들어지는 비밀·백업 파일은 커밋하지 않는다
+nifi-token
+backup/
+certs/

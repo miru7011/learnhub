@@ -1,0 +1,27 @@
+[
+  {
+    "operation": "default",
+    "spec": {
+      "items[]": {
+        "*": {
+          "category": "uncategorized"
+        }
+      }
+    }
+  },
+  {
+    "operation": "shift",
+    "spec": {
+      "items": {
+        "*": {
+          "productId": "[&1].id",
+          "title": "[&1].name",
+          "pricing": {
+            "amount": "[&2].price"
+          },
+          "category": "[&1].category"
+        }
+      }
+    }
+  }
+]

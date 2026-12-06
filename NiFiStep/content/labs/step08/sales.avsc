@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "sale",
+  "namespace": "nifistep.lab",
+  "fields": [
+    { "name": "sale_id", "type": "long" },
+    { "name": "store", "type": "string" },
+    { "name": "sku", "type": "string" },
+    { "name": "qty", "type": "int" },
+    { "name": "price", "type": { "type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2 } },
+    { "name": "sold_at", "type": "string" }
+  ]
+}

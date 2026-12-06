@@ -1,0 +1,17 @@
+# 실습 파일: labs/step12/prometheus.yml
+# NiFi 2.x 메트릭 수집 설정. 토큰은 labs/step12/nifi-token 파일(커밋 금지)에서 읽는다
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: nifi
+    scheme: https
+    metrics_path: /nifi-api/flow/metrics/prometheus
+    tls_config:
+      insecure_skip_verify: true      # 실습용 자체 서명 인증서. 운영에서는 ca_file 지정
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/nifi-token
+    static_configs:
+      - targets: ["nifi:8443"]
+        labels:
+          env: lab

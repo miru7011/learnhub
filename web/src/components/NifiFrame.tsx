@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import type { TrackGroup } from "@/lib/content/tracks";
 import { useAuth } from "./Auth";
 import { Hepta, ProgressBar } from "./vk";
 
@@ -39,20 +40,17 @@ function readLocal(course: string): string[] {
   }
 }
 
-const tracks = [
-  { id: "base", title: "개념과 설치", range: "Step 1–2", steps: [1, 2] },
-  { id: "apply", title: "화면과 적용", range: "Step 3–5", steps: [3, 4, 5] },
-];
-
 function StepList({
   course,
   steps,
+  tracks,
   current,
   done,
   onNavigate,
 }: {
   course: string;
   steps: StepLink[];
+  tracks: TrackGroup[];
   current: string;
   done: string[];
   onNavigate?: () => void;
@@ -77,8 +75,7 @@ function StepList({
               {track.title} <span style={{ fontWeight: 500 }}>· {track.range}</span>
             </p>
             <ol className="step-list">
-              {steps
-                .filter((step) => track.steps.includes(step.step))
+              {track.lessons
                 .map((step) => {
                   const isDone = done.includes(step.slug);
                   const isCurrent = step.slug === current;
@@ -107,7 +104,41 @@ function StepList({
   );
 }
 
-export function NifiFrame({ course, steps, children }: { course: string; steps: StepLink[]; children: React.ReactNode }) {
+export interface ContentProblem {
+  file: string;
+  problems: string[];
+}
+
+/** Lists broken content files on the page so one bad file never takes the whole course down. */
+function ContentProblems({ errors }: { errors: ContentProblem[] }) {
+  if (!errors.length) return null;
+  return (
+    <div className="content-problems container-wide" role="alert">
+      <strong>콘텐츠 파일 {errors.length}개를 불러오지 못해 목록에서 뺐습니다.</strong>
+      <ul>
+        {errors.map((e) => (
+          <li key={e.file}>
+            <code>{e.file}</code>: {e.problems.join(" / ")}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function NifiFrame({
+  course,
+  steps,
+  tracks,
+  errors = [],
+  children,
+}: {
+  course: string;
+  steps: StepLink[];
+  tracks: TrackGroup[];
+  errors?: ContentProblem[];
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const { user } = useAuth();
   const [done, setDone] = useState<string[]>([]);
@@ -168,6 +199,7 @@ export function NifiFrame({ course, steps, children }: { course: string; steps: 
         <span>NiFiStep — 그림으로 따라 하는 Apache NiFi</span>
         <span style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
           <Link href={`/${course}#roadmap`}>학습 로드맵</Link>
+          <Link href={`/${course}/guides`}>가이드</Link>
           <Link href={`/${course}/qna`}>Q&amp;A</Link>
           <Link href={`/${course}/documents`}>자료실</Link>
         </span>
@@ -178,10 +210,10 @@ export function NifiFrame({ course, steps, children }: { course: string; steps: 
   const body = onLearn ? (
     <div className="learn-shell">
       <aside className="learn-sidebar" aria-label="강의 목록">
-        <StepList course={course} steps={steps} current={current} done={done} />
+        <StepList course={course} steps={steps} tracks={tracks} current={current} done={done} />
       </aside>
       <div className="learn-subbar">
-        <button type="button" className="btn btn-secondary" style={{ minHeight: 40, padding: "0 12px" }} onClick={() => setOpen(true)} aria-expanded={open}>
+        <button type="button" className="btn btn-secondary" style={{ minHeight: 44, padding: "0 12px" }} onClick={() => setOpen(true)} aria-expanded={open}>
           단계 목록
         </button>
         <ProgressBar percent={percent} label="전체 학습 진행률" />
@@ -197,7 +229,7 @@ export function NifiFrame({ course, steps, children }: { course: string; steps: 
                 닫기
               </button>
             </div>
-            <StepList course={course} steps={steps} current={current} done={done} onNavigate={() => setOpen(false)} />
+            <StepList course={course} steps={steps} tracks={tracks} current={current} done={done} onNavigate={() => setOpen(false)} />
           </div>
         </>
       ) : null}
@@ -210,6 +242,7 @@ export function NifiFrame({ course, steps, children }: { course: string; steps: 
   return (
     <ProgressContext.Provider value={{ done, ready, toggle }}>
       <div className="vk-frame">
+        <ContentProblems errors={errors} />
         {body}
         {footer}
       </div>

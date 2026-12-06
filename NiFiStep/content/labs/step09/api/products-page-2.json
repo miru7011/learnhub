@@ -1,0 +1,12 @@
+{
+  "page": 2,
+  "pageSize": 4,
+  "totalPages": 3,
+  "nextPage": 3,
+  "items": [
+    { "productId": 105, "title": "USB-C 허브", "pricing": { "amount": 45000, "currency": "KRW" }, "category": "accessory", "stock": 80 },
+    { "productId": 106, "title": "노트북 거치대", "pricing": { "amount": 38000, "currency": "KRW" }, "stock": 25 },
+    { "productId": 107, "title": "FHD 웹캠", "pricing": { "amount": 69000, "currency": "KRW" }, "category": "camera", "stock": 18 },
+    { "productId": 108, "title": "34인치 모니터", "pricing": { "amount": 590000, "currency": "KRW" }, "category": "monitor", "stock": 6 }
+  ]
+}

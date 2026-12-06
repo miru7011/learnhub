@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">NiFi 설치 폴더 구조</title>
+<desc id="desc">/opt/nifi/nifi-current 아래 bin(nifi.sh, nifi.cmd), conf(nifi.properties, bootstrap.conf, flow.json.gz, keystore.p12), lib, extensions, logs(nifi-app.log, nifi-bootstrap.log, nifi-user.log)와 실행 후 생기는 flowfile, content, provenance, database 저장소 폴더. nifi.properties는 주소·포트·저장소 경로·민감 속성 키를, bootstrap.conf는 힙 메모리를 정한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">NiFi 설치 폴더: /opt/nifi/nifi-current</text>
+<text x="48" y="90" font-size="16" fill="#475569">conf의 두 파일이 동작을 정하고, logs의 세 파일이 상태를 알려 준다</text>
+<rect x="40" y="140" width="260" height="140" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="170" y="185" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">bin/</text>
+<text x="170" y="208" font-size="14" fill="#FDE3D0" text-anchor="middle">nifi.sh (Linux·macOS)</text>
+<text x="170" y="229" font-size="14" fill="#FDE3D0" text-anchor="middle">nifi.cmd (Windows)</text>
+<text x="170" y="250" font-size="14" fill="#FDE3D0" text-anchor="middle">start · stop · status · run</text>
+<rect x="340" y="120" width="520" height="330" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="358" y="150" font-size="16" font-weight="700" fill="#E36B1A">conf/</text>
+<rect x="365" y="165" width="470" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="600" y="201" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">nifi.properties</text>
+<text x="600" y="223" font-size="13" fill="#475569" text-anchor="middle">nifi.web.https.host / port · proxy.host</text>
+<text x="600" y="243" font-size="13" fill="#475569" text-anchor="middle">sensitive.props.key · 저장소 경로</text>
+<text x="600" y="263" font-size="13" fill="#475569" text-anchor="middle">queue.backpressure.count / size</text>
+<rect x="365" y="300" width="225" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="477.5" y="341" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">bootstrap.conf</text>
+<text x="477.5" y="363" font-size="13" fill="#475569" text-anchor="middle">java.arg.2=-Xms1g</text>
+<text x="477.5" y="383" font-size="13" fill="#475569" text-anchor="middle">java.arg.3=-Xmx1g</text>
+<text x="477.5" y="403" font-size="13" fill="#475569" text-anchor="middle">java=(Java 21)</text>
+<rect x="610" y="300" width="225" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="722.5" y="341" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">그 밖</text>
+<text x="722.5" y="363" font-size="13" fill="#475569" text-anchor="middle">flow.json.gz (흐름)</text>
+<text x="722.5" y="383" font-size="13" fill="#475569" text-anchor="middle">keystore.p12</text>
+<text x="722.5" y="403" font-size="13" fill="#475569" text-anchor="middle">logback.xml</text>
+<rect x="40" y="310" width="260" height="140" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="170" y="355" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">lib/ · extensions/</text>
+<text x="170" y="378" font-size="14" fill="#475569" text-anchor="middle">lib: NiFi 본체 NAR</text>
+<text x="170" y="399" font-size="14" fill="#475569" text-anchor="middle">JDBC jar 넣지 않기</text>
+<text x="170" y="420" font-size="14" fill="#475569" text-anchor="middle">extensions: 추가 NAR</text>
+<rect x="900" y="120" width="340" height="330" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="918" y="150" font-size="16" font-weight="700" fill="#047857">실행 후 생김 (운영: 디스크 분리)</text>
+<rect x="925" y="170" width="290" height="40" rx="20" fill="#10B981"/>
+<text x="1070" y="195" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">flowfile_repository</text>
+<rect x="925" y="232" width="290" height="40" rx="20" fill="#10B981"/>
+<text x="1070" y="257" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">content_repository</text>
+<rect x="925" y="294" width="290" height="40" rx="20" fill="#10B981"/>
+<text x="1070" y="319" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">provenance_repository</text>
+<rect x="925" y="356" width="290" height="40" rx="20" fill="#10B981"/>
+<text x="1070" y="381" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">database_repository</text>
+<line x1="835" y1="230" x2="898" y2="230" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="845.0" y="196" width="42.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="866" y="213" font-size="13" fill="#475569" text-anchor="middle">경로</text>
+<line x1="300" y1="210" x2="338" y2="210" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="490" width="1200" height="165" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="520" font-size="16" font-weight="700" fill="#475569">logs/ — 문제가 생기면 이 순서로 읽는다</text>
+<rect x="65" y="535" width="370" height="100" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="250" y="580.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">① nifi-app.log</text>
+<text x="250" y="603.5" font-size="14" fill="#475569" text-anchor="middle">동작·오류·초기 계정(Generated ...)</text>
+<rect x="455" y="535" width="370" height="100" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="580.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">② nifi-bootstrap.log</text>
+<text x="640" y="603.5" font-size="14" fill="#475569" text-anchor="middle">기동·종료, JVM 명령줄</text>
+<rect x="845" y="535" width="370" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1030" y="580.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">③ nifi-user.log</text>
+<text x="1030" y="603.5" font-size="14" fill="#475569" text-anchor="middle">로그인·권한 기록</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="92" y="690" font-size="14" fill="#475569">설정이 가리키는 곳</text>
+<rect x="248.39999999999998" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="292.4" y="690" font-size="14" fill="#475569">설정 파일</text>
+<rect x="388.59999999999997" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="432.59999999999997" y="690" font-size="14" fill="#475569">실행 중 데이터</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">ValidateRecord가 CSV 한 파일을 valid와 invalid 두 FlowFile로 나누는 모습</title>
+<desc id="desc">깨진 행이 섞인 CSV 파일 하나에 다섯 행이 있다. qty가 숫자가 아닌 행, price가 빈 행, sale_id가 빈 행은 스키마에 맞지 않아 invalid FlowFile로 모이고, 나머지 행은 valid FlowFile로 모인다. 두 FlowFile에는 record.count 속성이 붙고, invalid에는 validation.details 속성에 이유가 기록된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">ValidateRecord: 한 파일을 행 단위로 나눈다</text>
+<text x="48" y="90" font-size="16" fill="#475569">파일 전체를 버리지 않고, 스키마에 맞는 행과 맞지 않는 행을 두 FlowFile로 분리한다</text>
+<rect x="40" y="120" width="500" height="470" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">sales-2026-12-03-broken.csv</text>
+<rect x="60" y="170" width="460" height="50" rx="8" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="74" y="201" font-size="13" fill="#0F172A">30001,강남점,SKU-1001,2,15000,2026-12-03 09:10:00</text>
+<rect x="60" y="236" width="460" height="50" rx="8" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="74" y="267" font-size="13" fill="#0F172A">30002,홍대점,SKU-2002,세개,8900,2026-12-03 09:20:00</text>
+<rect x="60" y="302" width="460" height="50" rx="8" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="74" y="333" font-size="13" fill="#0F172A">30003,부산점,SKU-3003,1,,2026-12-03 09:35:00</text>
+<rect x="60" y="368" width="460" height="50" rx="8" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="74" y="399" font-size="13" fill="#0F172A">30004,잠실점,SKU-1001,4,15000,2026-12-03 10:05:00</text>
+<rect x="60" y="434" width="460" height="50" rx="8" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="74" y="465" font-size="13" fill="#0F172A">,대전점,SKU-4004,1,4300,2026-12-03 10:40:00</text>
+<rect x="60" y="500" width="460" height="50" rx="8" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="74" y="531" font-size="13" fill="#0F172A">30006,강남점,SKU-2002,3,8900,2026-12-03 11:15:00</text>
+<line x1="540" y1="300" x2="618" y2="300" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="620" y="240" width="200" height="120" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="720" y="286.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">ValidateRecord</text>
+<text x="720" y="308.5" font-size="13" fill="#FDE3D0" text-anchor="middle">Strict Type Checking</text>
+<text x="720" y="328.5" font-size="13" fill="#FDE3D0" text-anchor="middle">= false</text>
+<line x1="820" y1="270" x2="898" y2="200" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="820" y1="330" x2="898" y2="430" stroke="#B91C1C" stroke-width="3" marker-end="url(#ahr)"/>
+<rect x="900" y="130" width="340" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1070" y="180" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">valid FlowFile</text>
+<text x="1070" y="203" font-size="14" fill="#475569" text-anchor="middle">30001 · 30004 · 30006</text>
+<text x="1070" y="224" font-size="14" fill="#475569" text-anchor="middle">record.count = 3</text>
+<text x="1070" y="245" font-size="14" fill="#475569" text-anchor="middle">→ dw.sales_csv</text>
+<rect x="900" y="360" width="340" height="170" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1070" y="409.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">invalid FlowFile</text>
+<text x="1070" y="432.5" font-size="14" fill="#475569" text-anchor="middle">30002 (qty=&quot;세개&quot;)</text>
+<text x="1070" y="453.5" font-size="14" fill="#475569" text-anchor="middle">30003 (price 빈 값)</text>
+<text x="1070" y="474.5" font-size="14" fill="#475569" text-anchor="middle">(sale_id 빈 값)</text>
+<text x="1070" y="495.5" font-size="14" fill="#475569" text-anchor="middle">validation.details 속성</text>
+<text x="640" y="625" font-size="15" fill="#475569" text-anchor="middle">&quot;3&quot;처럼 바꿀 수 있는 문자열은 int로 바뀌어 통과하고, &quot;세개&quot;·빈 값은 바꿀 수 없어 invalid가 된다</text>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">스키마에 맞는 행</text>
+<rect x="234.39999999999998" y="674" width="30" height="20" rx="5" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="278.4" y="690" font-size="14" fill="#475569">맞지 않는 행</text>
+</svg>

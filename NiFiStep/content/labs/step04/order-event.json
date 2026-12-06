@@ -1,0 +1,8 @@
+{
+  "event": "order.created",
+  "source": "shop-web",
+  "items": [
+    { "sku": "SKU-1001", "qty": 2 },
+    { "sku": "SKU-2040", "qty": 1 }
+  ]
+}

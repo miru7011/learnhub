@@ -1,45 +1,74 @@
 import Link from "next/link";
 import type { Lesson } from "@/lib/native";
-import { Blocks, QuizBox, Troubles } from "./bits";
+import { extractToc } from "@/lib/markdown/toc";
+import { renderLessonMarkdown } from "./markdown/LessonMarkdown";
+import { QuizBox } from "./bits";
 import { CompleteStep } from "./NifiFrame";
+import { TocNav } from "./TocNav";
 
-export function NifiLesson({ course, lessons, lesson }: { course: string; lessons: Lesson[]; lesson: Lesson }) {
-  const index = lessons.findIndex((item) => item.slug === lesson.slug);
-  const prev = index > 0 ? lessons[index - 1] : null;
-  const next = index >= 0 && index < lessons.length - 1 ? lessons[index + 1] : null;
-  const last = lessons[lessons.length - 1]?.step ?? lesson.step;
-  const toc = [
-    ...lesson.sections.map((section, i) => ({ id: `sec-${i}`, label: section.heading })),
-    { id: "troubles", label: "자주 막히는 곳" },
-    { id: "quiz-title", label: "확인 문제" },
-  ];
+type Neighbor = Pick<Lesson, "slug" | "step" | "title"> | null;
+
+/** Markdown lesson page: meta, hero diagram, seeFirst, objectives, body, quiz, complete, pager + TOC. */
+export async function NifiLesson({
+  course,
+  courseTitle,
+  lesson,
+  prev,
+  next,
+  lastStep,
+  diagramReady = true,
+}: {
+  course: string;
+  courseTitle: string;
+  lesson: Lesson;
+  prev: Neighbor;
+  next: Neighbor;
+  lastStep: number;
+  /** false when content/diagrams lacks the frontmatter diagram (still being drawn) → placeholder instead of a broken image */
+  diagramReady?: boolean;
+}) {
+  const body = await renderLessonMarkdown(lesson.body, course);
+  const toc = extractToc(lesson.body, 2);
   return (
     <>
       <article className="lesson-article" aria-labelledby="lesson-title">
         <header className="lesson-head">
           <div className="lesson-head__meta">
             <span className="chip chip-accent">
-              Step {lesson.step} / {last}
+              Step {lesson.step} / {lastStep}
             </span>
+            <span className="chip">{lesson.level}</span>
             <span>{lesson.duration}</span>
           </div>
           <h1 id="lesson-title">{lesson.title}</h1>
           <p className="subtitle">{lesson.subtitle}</p>
         </header>
 
-        <figure className="hero__figure">
-          <img src={`/diagrams/${course}/${lesson.diagram}`} alt={lesson.diagramAlt} />
+        <figure className="hero__figure lesson-hero">
+          {diagramReady ? (
+            <a href={`/diagrams/${course}/${lesson.diagram}`} target="_blank" rel="noopener" aria-label={`그림 크게 보기: ${lesson.diagramAlt} (새 창)`}>
+              <img src={`/diagrams/${course}/${lesson.diagram}`} alt={lesson.diagramAlt} />
+            </a>
+          ) : (
+            <div className="figure-placeholder" role="img" aria-label={lesson.diagramAlt}>
+              <span>그림을 준비하고 있습니다. 아래 &lsquo;그림에서 먼저 볼 곳&rsquo;과 본문으로 먼저 구조를 확인하세요.</span>
+              <small>{lesson.diagramAlt}</small>
+            </div>
+          )}
           <figcaption>{lesson.diagramCaption}</figcaption>
         </figure>
 
-        <dl className="see">
-          {lesson.seeFirst.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <section className="see-first" aria-labelledby="see-first-title">
+          <h2 id="see-first-title">그림에서 먼저 볼 곳</h2>
+          <ol>
+            {lesson.seeFirst.map((item) => (
+              <li key={item.label}>
+                <strong>{item.label}</strong>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className="objectives" aria-labelledby="objectives-title">
           <h2 id="objectives-title">학습 목표</h2>
@@ -50,16 +79,9 @@ export function NifiLesson({ course, lessons, lesson }: { course: string; lesson
           </ol>
         </section>
 
-        <div className="prose">
-          {lesson.sections.map((section, i) => (
-            <section key={section.heading} id={`sec-${i}`}>
-              <h2>{section.heading}</h2>
-              <Blocks blocks={section.blocks} />
-            </section>
-          ))}
-          <Troubles items={lesson.troubles} />
-          <QuizBox items={lesson.quiz} />
-        </div>
+        {body}
+
+        <QuizBox items={lesson.quiz} />
 
         <div className="lesson-footer">
           <CompleteStep course={course} slug={lesson.slug} next={next ? { slug: next.slug, title: next.title } : null} />
@@ -72,7 +94,7 @@ export function NifiLesson({ course, lessons, lesson }: { course: string; lesson
             ) : (
               <Link href={`/${course}`}>
                 <small>← 강의 메인</small>
-                <span>NiFiStep 홈</span>
+                <span>{courseTitle} 홈</span>
               </Link>
             )}
             {next ? (
@@ -80,20 +102,16 @@ export function NifiLesson({ course, lessons, lesson }: { course: string; lesson
                 <small>다음 단계 · Step {next.step} →</small>
                 <span>{next.title}</span>
               </Link>
-            ) : null}
+            ) : (
+              <Link href={`/${course}/guides`} className="pager-next">
+                <small>마지막 단계입니다 →</small>
+                <span>가이드에서 복습하기</span>
+              </Link>
+            )}
           </nav>
         </div>
       </article>
-      <nav className="toc" aria-label="이 페이지의 목차">
-        <p>이 페이지에서</p>
-        <ol>
-          {toc.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`}>{item.label}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <TocNav items={toc} extra={[{ id: "quiz-title", text: "확인 문제" }]} />
     </>
   );
 }

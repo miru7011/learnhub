@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">실습 환경 기동 순서</title>
+<desc id="desc">드라이버 받기, docker compose up, postgres healthy, NiFi 기동, 로그인과 시드 확인의 다섯 단계와 각 단계의 확인 방법. 처음부터 다시 하려면 docker compose down -v를 쓴다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">실습 환경 기동 순서와 단계별 확인</text>
+<text x="48" y="90" font-size="16" fill="#475569">위 칸이 할 일, 아래 칸이 다음으로 넘어가도 되는지 확인하는 방법</text>
+<rect x="40" y="200" width="215" height="150" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="147.5" y="260.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">드라이버 받기</text>
+<text x="147.5" y="283.5" font-size="14" fill="#475569" text-anchor="middle">curl / Invoke-WebRequest</text>
+<text x="147.5" y="304.5" font-size="14" fill="#475569" text-anchor="middle">labs/drivers/*.jar</text>
+<circle cx="64" cy="224" r="13" fill="#E36B1A"/>
+<text x="64" y="229" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<line x1="255" y1="275" x2="283" y2="275" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="285" y="200" width="215" height="150" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="392.5" y="260.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">compose up -d</text>
+<text x="392.5" y="283.5" font-size="14" fill="#475569" text-anchor="middle">이미지 내려받기</text>
+<text x="392.5" y="304.5" font-size="14" fill="#475569" text-anchor="middle">세 컨테이너 생성</text>
+<circle cx="309" cy="224" r="13" fill="#E36B1A"/>
+<text x="309" y="229" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="500" y1="275" x2="528" y2="275" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="530" y="200" width="215" height="150" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="637.5" y="260.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">postgres healthy</text>
+<text x="637.5" y="283.5" font-size="14" fill="#475569" text-anchor="middle">init.sql 실행</text>
+<text x="637.5" y="304.5" font-size="14" fill="#475569" text-anchor="middle">pg_isready 통과</text>
+<circle cx="554" cy="224" r="13" fill="#E36B1A"/>
+<text x="554" y="229" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<line x1="745" y1="275" x2="773" y2="275" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="775" y="200" width="215" height="150" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="882.5" y="260.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">NiFi 기동</text>
+<text x="882.5" y="283.5" font-size="14" fill="#FDE3D0" text-anchor="middle">1~2분 소요</text>
+<text x="882.5" y="304.5" font-size="14" fill="#FDE3D0" text-anchor="middle">logs -f nifi</text>
+<circle cx="799" cy="224" r="13" fill="#E36B1A"/>
+<text x="799" y="229" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<line x1="990" y1="275" x2="1018" y2="275" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1020" y="200" width="215" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1127.5" y="260.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">로그인·확인</text>
+<text x="1127.5" y="283.5" font-size="14" fill="#475569" text-anchor="middle">localhost:8443/nifi</text>
+<text x="1127.5" y="304.5" font-size="14" fill="#475569" text-anchor="middle">psql count 20 / 50</text>
+<circle cx="1044" cy="224" r="13" fill="#E36B1A"/>
+<text x="1044" y="229" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<line x1="147" y1="352" x2="147" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="412" width="215" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="147.5" y="457.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">ls -l labs/drivers</text>
+<text x="147.5" y="479.5" font-size="13" fill="#475569" text-anchor="middle">1MB 남짓</text>
+<line x1="392" y1="352" x2="392" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="285" y="412" width="215" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="392.5" y="457.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">compose ps</text>
+<text x="392.5" y="479.5" font-size="13" fill="#475569" text-anchor="middle">3개 Up</text>
+<line x1="637" y1="352" x2="637" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="530" y="412" width="215" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="637.5" y="457.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">STATUS (healthy)</text>
+<text x="637.5" y="479.5" font-size="13" fill="#475569" text-anchor="middle">없으면 logs postgres</text>
+<line x1="882" y1="352" x2="882" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="775" y="412" width="215" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="882.5" y="457.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">started 문구</text>
+<text x="882.5" y="479.5" font-size="13" fill="#475569" text-anchor="middle">OOM이면 메모리 ↑</text>
+<line x1="1127" y1="352" x2="1127" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1020" y="412" width="215" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1127.5" y="457.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">customers 20</text>
+<text x="1127.5" y="479.5" font-size="13" fill="#475569" text-anchor="middle">orders 50</text>
+<rect x="40" y="545" width="1200" height="105" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="58" y="575" font-size="16" font-weight="700" fill="#B45309">처음부터 다시 하려면</text>
+<text x="60" y="605" font-size="16" fill="#0F172A">docker compose -f labs/step00/docker-compose.yml down -v  →  볼륨 삭제 → 다음 up에서 init.sql 재실행, 캔버스도 비워짐</text>
+<text x="60" y="632" font-size="14" fill="#475569">stop / start 는 데이터와 흐름을 그대로 둔다</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">진행 순서</text>
+<line x1="188.2" y1="685" x2="222.2" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">확인</text>
+</svg>

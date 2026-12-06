@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">GetFile과 ListFile + FetchFile 비교</title>
+<desc id="desc">GetFile은 디렉터리를 훑어 파일을 읽고 기본으로 원본을 지운다. 상태를 남기지 않고 한 Processor가 목록과 읽기를 모두 하므로 클러스터에서 나눠 읽을 수 없다. ListFile은 목록만 만들고 상태에 마지막 수정 시각을 남기며 Primary Node에서 실행한 뒤 부하 분산 연결로 FetchFile에 나눠 줄 수 있다. FetchFile은 읽은 뒤 원본을 그대로 두거나 옮기거나 지운다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">GetFile vs ListFile + FetchFile</text>
+<text x="48" y="90" font-size="16" fill="#475569">목록과 읽기를 나누면 상태 추적·재처리 방지·클러스터 분산이 쉬워진다</text>
+<rect x="40" y="120" width="580" height="450" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">GetFile (한 상자)</text>
+<rect x="70" y="170" width="520" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="330" y="210.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">GetFile</text>
+<text x="330" y="233.5" font-size="14" fill="#475569" text-anchor="middle">디렉터리 훑기 + 내용 읽기를 함께</text>
+<text x="330" y="254.5" font-size="14" fill="#475569" text-anchor="middle">Keep Source File 기본값 false → 원본 삭제</text>
+<text x="80" y="330" font-size="15" fill="#0F172A">• 상태 없음: 지우지 않으면 다음 실행에 또 읽음</text>
+<text x="80" y="382" font-size="15" fill="#0F172A">• 클러스터: 모든 노드가 같은 폴더를 훑어 경합</text>
+<text x="80" y="434" font-size="15" fill="#0F172A">• 실패 시 원본이 이미 지워져 다시 넣기 어려움</text>
+<text x="80" y="486" font-size="15" fill="#047857">• 간단한 단일 노드 실습에는 충분</text>
+<rect x="660" y="120" width="580" height="450" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="678" y="150" font-size="16" font-weight="700" fill="#E36B1A">ListFile + FetchFile (두 상자)</text>
+<rect x="690" y="170" width="230" height="110" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="805" y="211.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">ListFile</text>
+<text x="805" y="233.5" font-size="13" fill="#FDE3D0" text-anchor="middle">목록 FlowFile만 생성</text>
+<text x="805" y="253.5" font-size="13" fill="#FDE3D0" text-anchor="middle">(내용 0바이트 + 경로 속성)</text>
+<line x1="920" y1="225" x2="978" y2="225" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="980" y="170" width="230" height="110" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="1095" y="211.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">FetchFile</text>
+<text x="1095" y="233.5" font-size="13" fill="#475569" text-anchor="middle">${absolute.path}/${filename}</text>
+<text x="1095" y="253.5" font-size="13" fill="#475569" text-anchor="middle">읽은 뒤 None·Move·Delete</text>
+<text x="700" y="330" font-size="15" fill="#0F172A">• 상태: 마지막 수정 시각·파일 목록을 기억</text>
+<text x="700" y="382" font-size="15" fill="#0F172A">• 클러스터: Primary Node에서 목록 → 부하 분산</text>
+<text x="700" y="434" font-size="15" fill="#0F172A">• 원본 보존·이동을 고를 수 있어 재처리가 쉬움</text>
+<text x="700" y="486" font-size="15" fill="#047857">• 운영 환경 권장 패턴 (List/Fetch 쌍)</text>
+<rect x="40" y="590" width="1200" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="620.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">같은 패턴</text>
+<text x="640" y="642.5" font-size="13" fill="#475569" text-anchor="middle">ListSFTP + FetchSFTP · ListS3 + FetchS3Object · ListAzureBlobStorage_v12 + FetchAzureBlobStorage_v12 · ListGCSBucket + FetchGCSObject</text>
+</svg>

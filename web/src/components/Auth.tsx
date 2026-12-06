@@ -88,7 +88,14 @@ export function GoogleSignIn() {
         },
       });
       ref.current.innerHTML = "";
-      window.google.accounts.id.renderButton(ref.current, { theme: "outline", size: "medium", shape: "pill", locale: "ko", text: "signin_with" });
+      // phones: the full "Google 계정으로 로그인" pill (~200px) pushes the header past 360–430px → icon-only button
+      const narrow = window.matchMedia("(max-width: 639px)").matches;
+      window.google.accounts.id.renderButton(
+        ref.current,
+        narrow
+          ? { type: "icon", theme: "outline", size: "large", shape: "circle", locale: "ko" }
+          : { theme: "outline", size: "medium", shape: "pill", locale: "ko", text: "signin_with" },
+      );
     };
     if (window.google?.accounts?.id) {
       paint();

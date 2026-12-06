@@ -1,39 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import type { TrackGroup } from "@/lib/content/tracks";
 import { useCourseProgress } from "./NifiFrame";
 import { Hepta, ProgressBar } from "./vk";
 
-const tracks = [
-  {
-    id: "base",
-    range: "Step 1–2",
-    title: "개념과 설치",
-    description: "NiFi가 데이터를 어떻게 옮기는지 그림으로 보고, 웹 화면에 로그인합니다.",
-    steps: [1, 2],
-  },
-  {
-    id: "apply",
-    range: "Step 3–5",
-    title: "화면과 적용",
-    description: "상자와 선을 잇고, DB 연결과 ETL에서 어느 부분을 쓰는지 확인합니다.",
-    steps: [3, 4, 5],
-  },
-];
-
-export function NifiRoadmap({
-  course,
-  lessons,
-}: {
-  course: string;
-  lessons: { step: number; slug: string; title: string; subtitle: string; duration: string }[];
-}) {
+export function NifiRoadmap({ course, tracks }: { course: string; tracks: TrackGroup[] }) {
   const { done } = useCourseProgress();
-  const next = lessons.find((lesson) => !done.includes(lesson.slug));
+  const next = tracks.flatMap((t) => t.lessons).find((lesson) => !done.includes(lesson.slug));
   return (
     <div className="roadmap">
       {tracks.map((track) => {
-        const group = lessons.filter((lesson) => track.steps.includes(lesson.step));
+        const group = track.lessons;
         const finished = group.filter((lesson) => done.includes(lesson.slug)).length;
         return (
           <section key={track.id} className="track" aria-labelledby={`track-${track.id}`}>
@@ -58,6 +36,7 @@ export function NifiRoadmap({
                       </span>
                       <span className="station__sub">{lesson.subtitle}</span>
                       <span className="station__meta">
+                        <span className="chip">{lesson.level}</span>
                         <span className="chip">{lesson.duration}</span>
                         {state === "current" ? <span className="chip chip-accent">다음 학습</span> : null}
                       </span>

@@ -1,0 +1,6 @@
+[
+  { "id": 101, "name": "무선 마우스", "price": 19900, "category": "accessory" },
+  { "id": 102, "name": "기계식 키보드", "price": 89000, "category": "accessory" },
+  { "id": 103, "name": "27인치 모니터", "price": 329000, "category": "monitor" },
+  { "id": 104, "name": "모니터 받침대", "price": 32000, "category": "uncategorized" }
+]

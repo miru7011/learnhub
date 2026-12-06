@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Mock API 세 페이지와 nextPage 필드로 이어지는 페이지네이션</title>
+<desc id="desc">products-page-1.json은 page 1, nextPage 2와 상품 4개를, products-page-2.json은 page 2, nextPage 3과 상품 4개를, products-page-3.json은 page 3, nextPage null과 상품 2개를 담는다. 흐름은 nextPage가 null이 될 때까지 다음 파일을 요청한다. 모두 10개의 상품이 적재된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">페이지네이션: 응답이 다음 요청을 알려 준다</text>
+<text x="48" y="90" font-size="16" fill="#475569">nextPage가 null이 될 때까지 page 속성을 바꿔 같은 InvokeHTTP를 다시 호출한다</text>
+<rect x="40" y="150" width="380" height="200" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="230" y="224" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">products-page-1.json</text>
+<text x="230" y="248" font-size="15" fill="#475569" text-anchor="middle">&quot;page&quot;: 1</text>
+<text x="230" y="270" font-size="15" fill="#475569" text-anchor="middle">&quot;nextPage&quot;: 2</text>
+<text x="230" y="292" font-size="15" fill="#475569" text-anchor="middle">items: 101 ~ 104 (4개)</text>
+<line x1="420" y1="250" x2="448" y2="250" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="450" y="150" width="380" height="200" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="640" y="224" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">products-page-2.json</text>
+<text x="640" y="248" font-size="15" fill="#475569" text-anchor="middle">&quot;page&quot;: 2</text>
+<text x="640" y="270" font-size="15" fill="#475569" text-anchor="middle">&quot;nextPage&quot;: 3</text>
+<text x="640" y="292" font-size="15" fill="#475569" text-anchor="middle">items: 105 ~ 108 (4개)</text>
+<line x1="830" y1="250" x2="858" y2="250" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="860" y="150" width="380" height="200" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="224" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">products-page-3.json</text>
+<text x="1050" y="248" font-size="15" fill="#475569" text-anchor="middle">&quot;page&quot;: 3</text>
+<text x="1050" y="270" font-size="15" fill="#475569" text-anchor="middle">&quot;nextPage&quot;: null</text>
+<text x="1050" y="292" font-size="15" fill="#475569" text-anchor="middle">items: 109 ~ 110 (2개)</text>
+
+<rect x="40" y="400" width="580" height="160" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="330" y="455" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">이 강좌의 방식: 응답 기반 루프</text>
+<text x="330" y="478" font-size="14" fill="#475569" text-anchor="middle">EvaluateJsonPath → next.page 속성</text>
+<text x="330" y="499" font-size="14" fill="#475569" text-anchor="middle">RouteOnAttribute: ${next.page:isEmpty():not()}</text>
+<text x="330" y="520" font-size="14" fill="#475569" text-anchor="middle">UpdateAttribute: page = ${next.page} → InvokeHTTP</text>
+<rect x="660" y="400" width="580" height="160" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="950" y="455" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">다른 방식</text>
+<text x="950" y="478" font-size="14" fill="#475569" text-anchor="middle">전체 페이지 수를 알면: GenerateFlowFile로 page 1~N 생성</text>
+<text x="950" y="499" font-size="14" fill="#475569" text-anchor="middle">cursor/token 방식: next 토큰을 속성으로 넘김</text>
+<text x="950" y="520" font-size="14" fill="#475569" text-anchor="middle">Link 헤더 방식: 응답 헤더를 속성으로 받아 사용</text>
+<text x="640" y="610" font-size="15" fill="#B91C1C" text-anchor="middle">끝 조건이 없는 루프는 큐를 무한히 채운다 — 최대 페이지 수 같은 안전장치를 함께 둔다</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">다음 요청</text>
+</svg>

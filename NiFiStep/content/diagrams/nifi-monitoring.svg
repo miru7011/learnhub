@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">NiFi 모니터링 구성</title>
+<desc id="desc">NiFi는 /nifi-api/flow/metrics/prometheus 경로로 Prometheus 형식 메트릭을 내보낸다. 인증이 켜진 NiFi에서는 Bearer 토큰이나 클라이언트 인증서로 접근해야 한다. Prometheus가 주기적으로 수집해 Grafana 대시보드와 Alertmanager 알림에 쓴다. 운영자는 같은 REST API의 flow/status, system-diagnostics, flow/bulletin-board를 curl로 직접 확인할 수 있고, 화면에서는 Summary와 Status History, Bulletin Board를 본다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">NiFi 모니터링: 화면 · REST API · Prometheus</text>
+<text x="48" y="90" font-size="16" fill="#475569">사람이 보는 화면과 기계가 긁어 가는 엔드포인트는 같은 정보를 다른 방식으로 보여 준다</text>
+<rect x="40" y="120" width="420" height="520" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#E36B1A">NiFi 2.x (https://nifi:8443)</text>
+<rect x="60" y="170" width="380" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="250" y="211" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">화면 (사람)</text>
+<text x="250" y="233" font-size="13" fill="#475569" text-anchor="middle">Summary · Status History · Bulletin Board</text>
+<rect x="60" y="280" width="380" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="250" y="321" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">REST API (curl · 스크립트)</text>
+<text x="250" y="343" font-size="13" fill="#475569" text-anchor="middle">/nifi-api/flow/status</text>
+<text x="250" y="363" font-size="13" fill="#475569" text-anchor="middle">/nifi-api/system-diagnostics</text>
+<rect x="60" y="410" width="380" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="250" y="450.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">/nifi-api/flow/bulletin-board</text>
+<text x="250" y="472.5" font-size="13" fill="#475569" text-anchor="middle">최근 오류·경고 메시지</text>
+<rect x="60" y="520" width="380" height="100" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="250" y="555.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">/nifi-api/flow/metrics/prometheus</text>
+<text x="250" y="577.5" font-size="13" fill="#FDE3D0" text-anchor="middle">Prometheus 텍스트 형식</text>
+<text x="250" y="597.5" font-size="13" fill="#FDE3D0" text-anchor="middle">인증 필요 (Bearer 토큰 · 인증서)</text>
+<line x1="440" y1="570" x2="558" y2="400" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="457.3" y="484" width="85.4" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="500" y="501" font-size="13" fill="#047857" text-anchor="middle">scrape 30s</text>
+<rect x="560" y="330" width="260" height="140" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="690" y="386.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Prometheus</text>
+<text x="690" y="408.5" font-size="13" fill="#475569" text-anchor="middle">수집 · 저장 · 규칙 평가</text>
+<text x="690" y="428.5" font-size="13" fill="#475569" text-anchor="middle">labs/step12/prometheus.yml</text>
+<line x1="820" y1="370" x2="898" y2="250" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<line x1="820" y1="430" x2="898" y2="530" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<rect x="900" y="170" width="340" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1070" y="230.5" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Grafana</text>
+<text x="1070" y="253.5" font-size="14" fill="#475569" text-anchor="middle">큐 적체 · 처리량</text>
+<text x="1070" y="274.5" font-size="14" fill="#475569" text-anchor="middle">스레드 · 힙 · 저장소 사용률</text>
+<rect x="900" y="450" width="340" height="170" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1070" y="510" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Alertmanager</text>
+<text x="1070" y="533" font-size="14" fill="#475569" text-anchor="middle">큐 Back Pressure 도달</text>
+<text x="1070" y="554" font-size="14" fill="#475569" text-anchor="middle">Bulletin 오류 증가</text>
+<text x="1070" y="575" font-size="14" fill="#475569" text-anchor="middle">힙 80% · 디스크 85% 초과</text>
+<rect x="500" y="150" width="360" height="130" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="680" y="201" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">운영자 curl</text>
+<text x="680" y="223" font-size="13" fill="#475569" text-anchor="middle">토큰: POST /nifi-api/access/token</text>
+<text x="680" y="243" font-size="13" fill="#475569" text-anchor="middle">Authorization: Bearer …</text>
+<line x1="500" y1="230" x2="442" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">메트릭 수집·조회</text>
+<line x1="238.04" y1="685" x2="272.03999999999996" y2="685" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="282.03999999999996" y="690" font-size="14" fill="#475569">알림</text>
+</svg>

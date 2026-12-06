@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Lesson } from "@/lib/native";
-import { Blocks, QuizBox, Troubles } from "./bits";
-import { NifiLesson } from "./NifiLesson";
+import { renderLessonMarkdown } from "./markdown/LessonMarkdown";
+import { QuizBox } from "./bits";
 
-export function LessonViewer({ course, lessons, lesson }: { course: string; lessons: Lesson[]; lesson: Lesson }) {
-  if (course === "nifistep") return <NifiLesson course={course} lessons={lessons} lesson={lesson} />;
-  const index = lessons.findIndex((item) => item.slug === lesson.slug);
-  const prev = index > 0 ? lessons[index - 1] : null;
-  const next = index >= 0 && index < lessons.length - 1 ? lessons[index + 1] : null;
+type Neighbor = Pick<Lesson, "slug" | "step" | "title"> | null;
+
+/** Plain lesson view for native courses that use the generic CourseFrame (no progress context, no TOC). */
+export async function LessonViewer({ course, lesson, prev, next }: { course: string; lesson: Lesson; prev: Neighbor; next: Neighbor }) {
+  const body = await renderLessonMarkdown(lesson.body, course);
   return (
     <article className="lesson">
       <figure className="canvas">
@@ -15,7 +15,7 @@ export function LessonViewer({ course, lessons, lesson }: { course: string; less
         <figcaption>{lesson.diagramCaption}</figcaption>
       </figure>
       <p className="meta">
-        {lesson.step}단계 · {lesson.duration}
+        Step {lesson.step} · {lesson.level} · {lesson.duration}
       </p>
       <h1>{lesson.title}</h1>
       <p className="sub">{lesson.subtitle}</p>
@@ -35,16 +35,8 @@ export function LessonViewer({ course, lessons, lesson }: { course: string; less
           ))}
         </ul>
       </section>
-      <div className="prose">
-        {lesson.sections.map((section) => (
-          <section key={section.heading}>
-            <h2>{section.heading}</h2>
-            <Blocks blocks={section.blocks} />
-          </section>
-        ))}
-        <Troubles items={lesson.troubles} />
-        <QuizBox items={lesson.quiz} />
-      </div>
+      {body}
+      <QuizBox items={lesson.quiz} />
       <nav className="pager" aria-label="단계 이동">
         {prev ? <Link href={`/${course}/learn/${prev.slug}`}>이전 · {prev.title}</Link> : <Link href={`/${course}`}>강의 메인</Link>}
         {next ? <Link href={`/${course}/learn/${next.slug}`}>다음 · {next.title}</Link> : <Link href={`/${course}`}>강의 처음으로</Link>}

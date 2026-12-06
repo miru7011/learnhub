@@ -1,0 +1,12 @@
+{
+  "page": 1,
+  "pageSize": 4,
+  "totalPages": 3,
+  "nextPage": 2,
+  "items": [
+    { "productId": 101, "title": "무선 마우스", "pricing": { "amount": 19900, "currency": "KRW" }, "category": "accessory", "stock": 120 },
+    { "productId": 102, "title": "기계식 키보드", "pricing": { "amount": 89000, "currency": "KRW" }, "category": "accessory", "stock": 45 },
+    { "productId": 103, "title": "27인치 모니터", "pricing": { "amount": 329000, "currency": "KRW" }, "category": "monitor", "stock": 12 },
+    { "productId": 104, "title": "모니터 받침대", "pricing": { "amount": 32000, "currency": "KRW" }, "stock": 30 }
+  ]
+}

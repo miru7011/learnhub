@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">NiFi 클러스터 구조</title>
+<desc id="desc">세 노드가 같은 흐름을 실행한다. 노드 중 하나는 Cluster Coordinator로 선출되어 노드 연결과 흐름 변경을 조정하고, 하나는 Primary Node로 선출되어 Primary Node 전용으로 설정된 Processor를 실행한다. 선출과 클러스터 상태 저장은 ZooKeeper 또는 2.x에서 Kubernetes Lease와 ConfigMap으로 한다. 각 노드는 자기 저장소를 가지며 부하 분산 연결로 FlowFile을 다른 노드로 보낸다. 사용자는 어느 노드의 UI에 접속해도 된다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">NiFi 클러스터: 모든 노드가 같은 흐름, 데이터는 나눠서</text>
+<text x="48" y="90" font-size="16" fill="#475569">&quot;제로 마스터&quot; 구조 — 역할(Coordinator·Primary)은 선출로 정해지고 언제든 바뀔 수 있다</text>
+<rect x="440" y="120" width="400" height="90" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="161" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">ZooKeeper 또는 Kubernetes (Lease · ConfigMap)</text>
+<text x="640" y="183" font-size="13" fill="#475569" text-anchor="middle">리더 선출 · 클러스터 범위 상태(State) 저장</text>
+<rect x="40" y="250" width="360" height="300" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="280" font-size="16" font-weight="700" fill="#475569">노드 1</text>
+<rect x="230" y="262" width="155" height="26" rx="13" fill="#E36B1A"/>
+<text x="307.5" y="280" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Cluster Coordinator</text>
+<rect x="60" y="310" width="320" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="220" y="340.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">같은 흐름 (flow.json.gz)</text>
+<text x="220" y="362.5" font-size="13" fill="#475569" text-anchor="middle">모든 노드가 동일하게 실행</text>
+<rect x="60" y="395" width="320" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="220" y="425.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">(Primary 전용 Processor 쉼)</text>
+<text x="220" y="447.5" font-size="13" fill="#475569" text-anchor="middle">목록은 Primary만 만든다</text>
+<rect x="60" y="480" width="320" height="56" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="220" y="512.5" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">자기 저장소: flowfile · content · provenance</text>
+<line x1="220" y1="248" x2="640" y2="212" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="450" y="250" width="360" height="300" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="468" y="280" font-size="16" font-weight="700" fill="#E36B1A">노드 2</text>
+<rect x="640" y="262" width="155" height="26" rx="13" fill="#B45309"/>
+<text x="717.5" y="280" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Primary Node</text>
+<rect x="470" y="310" width="320" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="630" y="340.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">같은 흐름 (flow.json.gz)</text>
+<text x="630" y="362.5" font-size="13" fill="#475569" text-anchor="middle">모든 노드가 동일하게 실행</text>
+<rect x="470" y="395" width="320" height="70" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="630" y="425.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">ListFile · GenerateTableFetch</text>
+<text x="630" y="447.5" font-size="13" fill="#475569" text-anchor="middle">Execution: Primary node</text>
+<rect x="470" y="480" width="320" height="56" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="630" y="512.5" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">자기 저장소: flowfile · content · provenance</text>
+<line x1="630" y1="248" x2="640" y2="212" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="860" y="250" width="360" height="300" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="878" y="280" font-size="16" font-weight="700" fill="#475569">노드 3</text>
+<rect x="1050" y="262" width="155" height="26" rx="13" fill="#475569"/>
+<text x="1127.5" y="280" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">일반 노드</text>
+<rect x="880" y="310" width="320" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1040" y="340.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">같은 흐름 (flow.json.gz)</text>
+<text x="1040" y="362.5" font-size="13" fill="#475569" text-anchor="middle">모든 노드가 동일하게 실행</text>
+<rect x="880" y="395" width="320" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1040" y="425.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">(Primary 전용 Processor 쉼)</text>
+<text x="1040" y="447.5" font-size="13" fill="#475569" text-anchor="middle">목록은 Primary만 만든다</text>
+<rect x="880" y="480" width="320" height="56" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1040" y="512.5" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">자기 저장소: flowfile · content · provenance</text>
+<line x1="1040" y1="248" x2="640" y2="212" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="402" y1="430" x2="448" y2="430" stroke="#10B981" stroke-width="3" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+<line x1="812" y1="430" x2="858" y2="430" stroke="#10B981" stroke-width="3" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+<rect x="40" y="575" width="1200" height="80" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="640" y="611" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">부하 분산 연결 (Load Balance Strategy)</text>
+<text x="640" y="633" font-size="13" fill="#475569" text-anchor="middle">Do not load balance(기본) · Round robin · Partition by attribute(같은 키는 같은 노드) · Single node  —  ListFile → FetchFile 사이에 Round robin</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="92" y="690" font-size="14" fill="#475569">선출·상태</text>
+<line x1="191.84" y1="685" x2="225.84" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="235.84" y="690" font-size="14" fill="#475569">노드 간 FlowFile 이동</text>
+</svg>

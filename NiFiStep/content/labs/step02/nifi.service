@@ -1,0 +1,21 @@
+# 실습 파일: labs/step02/nifi.service
+# /etc/systemd/system/nifi.service 로 복사한 뒤: sudo systemctl daemon-reload && sudo systemctl enable --now nifi
+[Unit]
+Description=Apache NiFi
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=nifi
+Group=nifi
+Environment=JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+WorkingDirectory=/opt/nifi/nifi-current
+ExecStart=/opt/nifi/nifi-current/bin/nifi.sh start
+ExecStop=/opt/nifi/nifi-current/bin/nifi.sh stop
+Restart=on-failure
+LimitNOFILE=50000
+LimitNPROC=10000
+
+[Install]
+WantedBy=multi-user.target

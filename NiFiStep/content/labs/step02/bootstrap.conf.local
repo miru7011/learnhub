@@ -1,0 +1,4 @@
+# 실습 파일: labs/step02/bootstrap.conf.local
+# conf/bootstrap.conf 의 힙 설정. 번호(java.arg.N)는 파일에 이미 있는 줄을 고친다
+java.arg.2=-Xms4g
+java.arg.3=-Xmx4g

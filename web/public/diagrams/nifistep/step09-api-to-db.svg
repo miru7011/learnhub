@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">실습 C: Mock API의 페이지 JSON을 읽어 dw.products_api에 UPSERT하는 흐름</title>
+<desc id="desc">GenerateFlowFile이 page=1 속성을 가진 시작 FlowFile을 만든다. InvokeHTTP가 http://mockapi/products-page-${page}.json을 GET으로 호출하고 Response로 응답 JSON을 내보낸다. EvaluateJsonPath가 nextPage 값을 next.page 속성에 넣는다. 한 갈래는 JoltTransformJSON이 items 배열을 표 열 이름으로 바꾸고 PutDatabaseRecord가 UPSERT로 dw.products_api에 넣는다. 다른 갈래는 RouteOnAttribute가 다음 페이지가 있으면 UpdateAttribute로 page를 바꿔 InvokeHTTP로 되돌린다. 4xx는 No Retry, 5xx는 Retry, 통신 오류는 Failure로 간다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">실습 C: REST API(JSON) → dw.products_api</text>
+<text x="48" y="90" font-size="16" fill="#475569">응답에서 다음 페이지 번호를 꺼내 루프를 돌고, 본문은 Jolt로 표 모양에 맞춰 UPSERT한다</text>
+<rect x="40" y="150" width="150" height="110" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="115" y="199.5" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">GenerateFlowFile</text>
+<text x="115" y="222.5" font-size="14" fill="#475569" text-anchor="middle">page = 1</text>
+<line x1="190" y1="205" x2="228" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="230" y="130" width="220" height="150" rx="12" fill="#E36B1A" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="340" y="181.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">InvokeHTTP</text>
+<text x="340" y="203.5" font-size="13" fill="#FDE3D0" text-anchor="middle">GET http://mockapi/</text>
+<text x="340" y="223.5" font-size="13" fill="#FDE3D0" text-anchor="middle">products-page-${page}.json</text>
+<text x="340" y="243.5" font-size="13" fill="#FDE3D0" text-anchor="middle">Read Timeout 15 secs</text>
+<line x1="450" y1="205" x2="538" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="456.9" y="169" width="74.2" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="494" y="186" font-size="13" fill="#047857" text-anchor="middle">Response</text>
+<rect x="540" y="140" width="200" height="130" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="640" y="191" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">EvaluateJsonPath</text>
+<text x="640" y="213" font-size="13" fill="#475569" text-anchor="middle">→ 속성(attribute)</text>
+<text x="640" y="233" font-size="13" fill="#475569" text-anchor="middle">next.page = $.nextPage</text>
+<line x1="740" y1="205" x2="818" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="745.5" y="169" width="67.0" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="779" y="186" font-size="13" fill="#047857" text-anchor="middle">matched</text>
+<rect x="820" y="140" width="190" height="130" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="915" y="191" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">JoltTransformJSON</text>
+<text x="915" y="213" font-size="13" fill="#475569" text-anchor="middle">items → id, name,</text>
+<text x="915" y="233" font-size="13" fill="#475569" text-anchor="middle">price, category</text>
+<line x1="1010" y1="205" x2="1048" y2="205" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="1050" y="130" width="190" height="150" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1145" y="182" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">PutDatabaseRecord</text>
+<text x="1145" y="203" font-size="12" fill="#475569" text-anchor="middle">JsonTreeReader</text>
+<text x="1145" y="222" font-size="12" fill="#475569" text-anchor="middle">UPSERT · Update Keys id</text>
+<text x="1145" y="241" font-size="12" fill="#475569" text-anchor="middle">→ dw.products_api</text>
+<path d="M 640 270 L 640 365 L 618 365" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="420" y="320" width="196" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="518" y="361" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">RouteOnAttribute</text>
+<text x="518" y="383" font-size="13" fill="#475569" text-anchor="middle">has.next</text>
+<line x1="420" y1="365" x2="368" y2="365" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="170" y="320" width="196" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="268" y="361" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">UpdateAttribute</text>
+<text x="268" y="383" font-size="13" fill="#475569" text-anchor="middle">page = ${next.page}</text>
+<line x1="268" y1="320" x2="268" y2="283" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<rect x="107.6" y="289" width="84.9" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="150" y="306" font-size="13" fill="#047857" text-anchor="middle">다음 페이지</text>
+<text x="520" y="440" font-size="13" fill="#475569" text-anchor="middle">nextPage가 null이면 unmatched → 자동 종료(루프 끝)</text>
+<rect x="40" y="470" width="1200" height="180" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="500" font-size="16" font-weight="700" fill="#475569">InvokeHTTP 응답 관계 (요청 FlowFile과 응답 FlowFile이 따로 나온다)</text>
+<rect x="60" y="520" width="220" height="100" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="170" y="566" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Response</text>
+<text x="170" y="589" font-size="14" fill="#475569" text-anchor="middle">2xx 응답 본문</text>
+<rect x="296" y="520" width="220" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="406" y="566" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Original</text>
+<text x="406" y="589" font-size="14" fill="#475569" text-anchor="middle">2xx일 때 요청 FlowFile</text>
+<rect x="532" y="520" width="220" height="100" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="642" y="566" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Retry</text>
+<text x="642" y="589" font-size="14" fill="#475569" text-anchor="middle">5xx → 다시 시도</text>
+<rect x="768" y="520" width="220" height="100" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="878" y="566" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">No Retry</text>
+<text x="878" y="589" font-size="14" fill="#475569" text-anchor="middle">4xx → 고쳐야 함</text>
+<rect x="1004" y="520" width="220" height="100" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1114" y="566" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Failure</text>
+<text x="1114" y="589" font-size="14" fill="#475569" text-anchor="middle">연결·DNS·타임아웃</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">데이터·루프 흐름</text>
+<rect x="238.04000000000002" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="282.04" y="690" font-size="14" fill="#475569">JSON 변환 단계</text>
+</svg>

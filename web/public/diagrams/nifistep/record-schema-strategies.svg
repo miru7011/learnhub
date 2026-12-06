@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">스키마 전략 세 가지 비교</title>
+<desc id="desc">Infer Schema는 데이터를 보고 추론해 쉽지만 타입이 흔들릴 수 있다. Use Schema Text Property는 Reader 속성에 Avro 스키마를 직접 넣어 정확하다. Use Schema Name Property는 schema.name 속성으로 Schema Registry에서 조회해 여러 흐름이 공유한다. Writer는 기본으로 Inherit Record Schema를 쓴다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">스키마를 얻는 세 가지 길</text>
+<text x="48" y="90" font-size="16" fill="#475569">추론(Infer) · 속성에 직접(Schema Text) · 레지스트리에서 이름으로(Schema Name)</text>
+<rect x="40" y="150" width="380" height="190" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="219" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">Infer Schema</text>
+<text x="230" y="243" font-size="15" fill="#475569" text-anchor="middle">데이터를 보고 추론</text>
+<text x="230" y="265" font-size="15" fill="#475569" text-anchor="middle">설정이 가장 쉬움</text>
+<text x="230" y="287" font-size="15" fill="#475569" text-anchor="middle">01234 → 1234 위험</text>
+<rect x="450" y="150" width="380" height="190" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="640" y="219" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">Use 'Schema Text' Property</text>
+<text x="640" y="243" font-size="15" fill="#475569" text-anchor="middle">Reader 속성에 Avro 스키마</text>
+<text x="640" y="265" font-size="15" fill="#475569" text-anchor="middle">타입이 정확</text>
+<text x="640" y="287" font-size="15" fill="#475569" text-anchor="middle">실습 6강 CSVReader</text>
+<rect x="860" y="150" width="380" height="190" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="1050" y="219" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">Use 'Schema Name' Property</text>
+<text x="1050" y="243" font-size="15" fill="#475569" text-anchor="middle">schema.name 속성 → 레지스트리</text>
+<text x="1050" y="265" font-size="15" fill="#475569" text-anchor="middle">여러 흐름이 공유</text>
+<text x="1050" y="287" font-size="15" fill="#475569" text-anchor="middle">AvroSchemaRegistry 등</text>
+<rect x="40" y="400" width="380" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="441" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Reader</text>
+<text x="230" y="464" font-size="14" fill="#475569" text-anchor="middle">CSVReader · JsonTreeReader</text>
+<line x1="230" y1="342" x2="230" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="640" y1="342" x2="300" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="860" y="400" width="380" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="441" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Schema Registry</text>
+<text x="1050" y="464" font-size="14" fill="#475569" text-anchor="middle">AvroSchemaRegistry · Confluent</text>
+<line x1="1050" y1="342" x2="1050" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M 860 445 L 422 445" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="569.9" y="429" width="140.3" height="23" rx="11.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="640" y="446" font-size="13" fill="#475569" text-anchor="middle">schema.name = sale</text>
+<rect x="40" y="525" width="1200" height="130" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="58" y="555" font-size="16" font-weight="700" fill="#E36B1A">Writer 쪽 기본값</text>
+<text x="64" y="585" font-size="16" fill="#0F172A">Schema Access Strategy = Inherit Record Schema → Reader가 읽은 스키마를 그대로 쓴다</text>
+<text x="64" y="620" font-size="16" fill="#475569">Schema Write Strategy = Do Not Write Schema → 출력에 스키마를 붙이지 않는다</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="92" y="690" font-size="14" fill="#475569">스키마 전달</text>
+<rect x="202.2" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="246.2" y="690" font-size="14" fill="#475569">이 강좌 실습의 선택</text>
+</svg>

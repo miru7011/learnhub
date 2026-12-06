@@ -1,0 +1,15 @@
+# 실습 파일: labs/step12/prometheus-compose.yml
+# 00강 compose에 Prometheus를 덧붙인다 (NiFiStep/content 에서 실행):
+#   bash labs/step12/nifi-api.sh token > labs/step12/nifi-token
+#   docker compose -f labs/step00/docker-compose.yml -f labs/step12/prometheus-compose.yml up -d prometheus
+# 웹 화면: http://localhost:19090/targets
+services:
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: nifistep-prometheus
+    ports:
+      - "19090:9090"
+    volumes:
+      - ../step12/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../step12/nifi-token:/etc/prometheus/nifi-token:ro
+    restart: unless-stopped

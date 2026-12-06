@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { curriculum } from '../../NiFiStep/content/curriculum.ts';
 import { loadCourses } from './courses.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -21,14 +20,8 @@ for (const name of diagrams) {
   assert.match(svg, /[\uac00-\ud7a3]/, `${name} should include Korean labels`);
 }
 
-assert.equal(curriculum.length, 5);
-for (const lesson of curriculum) {
-  assert.ok(diagrams.includes(lesson.diagram), lesson.slug);
-  assert.ok(lesson.seeFirst.length >= 3, lesson.slug);
-  assert.ok(lesson.quiz.length >= 2 && lesson.quiz.length <= 3, lesson.slug);
-  for (const quiz of lesson.quiz) {
-    assert.ok(quiz.answer >= 0 && quiz.answer < quiz.options.length);
-  }
-}
+// 강의 상세 계약(frontmatter·섹션·그림·실습 파일)은 web/test/content-contract.test.ts가 검사한다.
+const lessonFiles = fs.readdirSync(path.join(root, 'NiFiStep', 'content', 'lessons')).filter((f) => /^\d{2}-[a-z0-9-]+\.md$/.test(f));
+assert.equal(lessonFiles.length, 13, 'NiFiStep lessons 00..12');
 
 console.log('learnhub course registry ok');

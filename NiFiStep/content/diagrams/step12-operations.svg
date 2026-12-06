@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">NiFi 운영의 네 영역: 보안, 모니터링, 성능, 클러스터와 백업</title>
+<desc id="desc">보안은 TLS 인증서와 keystore, truststore, 단일 사용자에서 LDAP이나 OIDC로의 전환, Access Policies 권한으로 이루어진다. 모니터링은 Summary와 Status History, Bulletin, REST API의 flow status, Prometheus 메트릭 엔드포인트로 한다. 성능은 Concurrent Tasks, Run Duration, 스레드 풀, 힙, 저장소 디스크 분리, Back Pressure 값으로 조정한다. 클러스터는 Cluster Coordinator와 Primary Node를 ZooKeeper 또는 Kubernetes로 선출하고, 백업은 conf의 flow.json.gz와 설정 파일, 저장소를 대상으로 한다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">NiFi 운영: 네 영역을 한 장에</text>
+<text x="48" y="90" font-size="16" fill="#475569">보안 → 관측 → 튜닝 → 확장·복구 순서로 준비한다</text>
+<rect x="40" y="120" width="590" height="250" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#E36B1A">① 보안</text>
+<text x="60" y="180" font-size="15" fill="#0F172A">• TLS: keystore(서버 인증서) · truststore(신뢰할 CA)</text>
+<text x="60" y="224" font-size="15" fill="#0F172A">• 인증: 단일 사용자 → LDAP · OIDC · 클라이언트 인증서</text>
+<text x="60" y="268" font-size="15" fill="#0F172A">• 인가: authorizers.xml + Access Policies (사용자·그룹)</text>
+<text x="60" y="312" font-size="15" fill="#0F172A">• 민감 속성 암호화 키: nifi.sensitive.props.key</text>
+<rect x="650" y="120" width="590" height="250" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="668" y="150" font-size="16" font-weight="700" fill="#047857">② 모니터링</text>
+<text x="670" y="180" font-size="15" fill="#0F172A">• 화면: Summary · Status History · Bulletin Board</text>
+<text x="670" y="224" font-size="15" fill="#0F172A">• REST: /nifi-api/flow/status · system-diagnostics</text>
+<text x="670" y="268" font-size="15" fill="#0F172A">• Prometheus: /nifi-api/flow/metrics/prometheus</text>
+<text x="670" y="312" font-size="15" fill="#0F172A">• 알림: 큐 적체 · Bulletin 오류 · 힙 · 디스크</text>
+<rect x="40" y="390" width="590" height="250" rx="16" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="58" y="420" font-size="16" font-weight="700" fill="#B45309">③ 성능 튜닝</text>
+<text x="60" y="450" font-size="15" fill="#0F172A">• Processor: Concurrent Tasks · Run Duration · Run Schedule</text>
+<text x="60" y="488" font-size="15" fill="#0F172A">• 전역: Maximum Timer Driven Thread Count</text>
+<text x="60" y="526" font-size="15" fill="#0F172A">• JVM 힙: bootstrap.conf (-Xms · -Xmx)</text>
+<text x="60" y="564" font-size="15" fill="#0F172A">• 디스크: flowfile · content · provenance 저장소 분리</text>
+<text x="60" y="602" font-size="15" fill="#0F172A">• Connection: Back Pressure 임계값</text>
+<rect x="650" y="390" width="590" height="250" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="668" y="420" font-size="16" font-weight="700" fill="#475569">④ 클러스터 · 백업 · 업그레이드</text>
+<text x="670" y="450" font-size="15" fill="#0F172A">• 선출: Cluster Coordinator · Primary Node</text>
+<text x="670" y="488" font-size="15" fill="#0F172A">• 조정: ZooKeeper 또는 Kubernetes Lease (2.x)</text>
+<text x="670" y="526" font-size="15" fill="#0F172A">• 분산: Connection Load Balance Strategy</text>
+<text x="670" y="564" font-size="15" fill="#0F172A">• 백업: conf/flow.json.gz · 설정 파일 · 저장소</text>
+<text x="670" y="602" font-size="15" fill="#0F172A">• 업그레이드: 백업 → 새 버전 설치 → 설정 이전</text>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">접근 통제</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">관측</text>
+<rect x="296.2" y="674" width="30" height="20" rx="5" fill="#FFFAF2" stroke="#F1C98A" stroke-width="1.5"/>
+<text x="340.2" y="690" font-size="14" fill="#475569">자원</text>
+<rect x="404.2" y="674" width="30" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="448.2" y="690" font-size="14" fill="#475569">가용성</text>
+</svg>

@@ -2,14 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NifiHome } from "@/components/NifiHome";
 import { findCourse } from "@/lib/catalog";
-import { lessonsFor } from "@/lib/native";
+import { guideSummaries, nativeCourse, summaries } from "@/lib/native";
 
 export default async function CourseHome({ params }: { params: Promise<{ course: string }> }) {
   const { course } = await params;
   const manifest = findCourse(course);
-  const lessons = lessonsFor(course);
   if (!manifest || manifest.kind !== "native") notFound();
-  if (course === "nifistep" && lessons) return <NifiHome course={course} lessons={lessons} />;
+  const data = nativeCourse(course);
+  const lessons = data?.lessons ?? null;
+  if (course === "nifistep" && data)
+    return <NifiHome course={course} lessons={summaries(data.lessons)} tracks={data.tracks} guides={guideSummaries(data.guides)} />;
   const first = lessons?.[0];
   return (
     <main className="course-home">
@@ -25,7 +27,7 @@ export default async function CourseHome({ params }: { params: Promise<{ course:
       {first ? (
         <p>
           <Link className="btn btn-primary" href={`/${course}/learn/${first.slug}`}>
-            1단계 그림부터 시작
+            Step {first.step} 그림부터 시작
           </Link>
         </p>
       ) : (

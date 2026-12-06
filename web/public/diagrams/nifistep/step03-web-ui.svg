@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Processor 설정 창의 다섯 탭</title>
+<desc id="desc">Settings(이름, Penalty Duration 30 sec, Yield Duration 1 sec, Bulletin Level WARN), Scheduling(Timer driven, CRON driven Quartz 형식, Concurrent Tasks, Run Schedule, Run Duration), Properties(굵은 글씨 필수, EL 지원 표시, 민감 값, 동적 속성), Relationships(terminate, retry와 재시도 횟수 10, Back Off Penalize, 최대 10 mins), Comments(메모). 저장은 Apply.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Processor 설정 창: 다섯 탭</text>
+<text x="48" y="90" font-size="16" fill="#475569">이름·벌점 → 언제 → 무엇을 → 결과를 어디로 → 메모</text>
+<rect x="40" y="120" width="1200" height="540" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="64" y="152" font-size="17" font-weight="700" fill="#0F172A">Edit Processor — GenerateFlowFile</text>
+<rect x="1080" y="134" width="140" height="30" rx="15" fill="#E36B1A"/>
+<text x="1150" y="154" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Apply</text>
+<rect x="64" y="172" width="210" height="34" rx="17" fill="#E36B1A"/>
+<text x="169" y="194" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Settings</text>
+<rect x="294" y="172" width="210" height="34" rx="17" fill="#E36B1A"/>
+<text x="399" y="194" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Scheduling</text>
+<rect x="524" y="172" width="210" height="34" rx="17" fill="#E36B1A"/>
+<text x="629" y="194" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Properties</text>
+<rect x="754" y="172" width="210" height="34" rx="17" fill="#E36B1A"/>
+<text x="859" y="194" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Relationships</text>
+<rect x="984" y="172" width="210" height="34" rx="17" fill="#E36B1A"/>
+<text x="1089" y="194" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Comments</text>
+<rect x="64" y="222" width="210" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="78" y="258" font-size="14" font-weight="600" fill="#0F172A">Name: 하는 일</text>
+<text x="78" y="304" font-size="14" font-weight="600" fill="#0F172A">Penalty Duration 30 sec</text>
+<text x="78" y="350" font-size="14" fill="#475569">  실패 FlowFile만 대기</text>
+<text x="78" y="396" font-size="14" font-weight="600" fill="#0F172A">Yield Duration 1 sec</text>
+<text x="78" y="442" font-size="14" fill="#475569">  Processor 전체 휴식</text>
+<text x="78" y="488" font-size="14" font-weight="600" fill="#0F172A">Bulletin Level WARN</text>
+<rect x="294" y="222" width="210" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="308" y="258" font-size="14" font-weight="600" fill="#0F172A">Timer driven</text>
+<text x="308" y="304" font-size="14" fill="#475569">  Run Schedule 5 sec</text>
+<text x="308" y="350" font-size="14" font-weight="600" fill="#0F172A">CRON driven (Quartz)</text>
+<text x="308" y="396" font-size="14" fill="#475569">  0 0 2 * * ?</text>
+<text x="308" y="442" font-size="14" font-weight="600" fill="#0F172A">Concurrent Tasks 1</text>
+<text x="308" y="488" font-size="14" font-weight="600" fill="#0F172A">Run Duration 0ms</text>
+<rect x="524" y="222" width="210" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="538" y="258" font-size="14" font-weight="600" fill="#0F172A">굵은 글씨 = 필수</text>
+<text x="538" y="304" font-size="14" font-weight="600" fill="#0F172A">(i) EL 지원 범위</text>
+<text x="538" y="350" font-size="14" font-weight="600" fill="#0F172A">Sensitive value set</text>
+<text x="538" y="396" font-size="14" font-weight="600" fill="#0F172A">+ 동적 속성</text>
+<text x="538" y="442" font-size="14" font-weight="600" fill="#0F172A">No value set /</text>
+<text x="538" y="488" font-size="14" fill="#475569">  Empty string set</text>
+<rect x="754" y="222" width="210" height="330" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="768" y="258" font-size="14" font-weight="600" fill="#0F172A">☐ terminate = 버림</text>
+<text x="768" y="304" font-size="14" font-weight="600" fill="#0F172A">☐ retry = 다시 시도</text>
+<text x="768" y="350" font-size="14" fill="#475569">  Retry Attempts 10</text>
+<text x="768" y="396" font-size="14" fill="#475569">  Back Off: Penalize</text>
+<text x="768" y="442" font-size="14" fill="#475569">  Max Back Off 10 mins</text>
+<text x="768" y="488" font-size="14" font-weight="600" fill="#0F172A">둘 다 없음 → 연결</text>
+<rect x="984" y="222" width="210" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="998" y="258" font-size="14" font-weight="600" fill="#0F172A">담당자</text>
+<text x="998" y="304" font-size="14" font-weight="600" fill="#0F172A">원본 시스템</text>
+<text x="998" y="350" font-size="14" font-weight="600" fill="#0F172A">변경 이유</text>
+<text x="998" y="396" font-size="14" font-weight="600" fill="#0F172A">장애 시 연락처</text>
+<text x="169" y="590" font-size="16" font-weight="700" fill="#E36B1A" text-anchor="middle">이름·벌점</text>
+<line x1="246" y1="585" x2="290" y2="585" stroke="#E36B1A" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="399" y="590" font-size="16" font-weight="700" fill="#E36B1A" text-anchor="middle">언제</text>
+<line x1="476" y1="585" x2="520" y2="585" stroke="#E36B1A" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="629" y="590" font-size="16" font-weight="700" fill="#E36B1A" text-anchor="middle">무엇을</text>
+<line x1="706" y1="585" x2="750" y2="585" stroke="#E36B1A" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="859" y="590" font-size="16" font-weight="700" fill="#E36B1A" text-anchor="middle">결과를 어디로</text>
+<line x1="936" y1="585" x2="980" y2="585" stroke="#E36B1A" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="1089" y="590" font-size="16" font-weight="700" fill="#E36B1A" text-anchor="middle">메모</text>
+<text x="640" y="635" font-size="15" fill="#475569" text-anchor="middle">Running 상태에서는 대부분 회색: Stop → 수정 → Apply</text>
+<rect x="48" y="674" width="30" height="20" rx="5" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="92" y="690" font-size="14" fill="#475569">연결하지 않으면 Invalid가 되는 탭</text>
+<rect x="353.68000000000006" y="674" width="30" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="397.68000000000006" y="690" font-size="14" fill="#475569">탭 내용</text>
+</svg>

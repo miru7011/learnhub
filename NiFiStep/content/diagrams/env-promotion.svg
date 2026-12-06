@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">개발에서 운영까지 흐름을 승격하는 절차</title>
+<desc id="desc">개발 NiFi에서 흐름을 고치고 Show Local Changes로 차이를 본 뒤 Commit한다. 검증 환경에서 Change Version으로 새 버전을 받고 그 환경의 orders 컨텍스트 값으로 테스트 데이터를 흘려 psql로 결과를 확인한다. 운영에서는 흐름을 멈추고 큐를 비운 뒤 Change Version으로 올리고 다시 시작해 모니터링한다. 문제가 있으면 이전 버전으로 Change Version하여 되돌린다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">환경 승격: dev → stage → prod</text>
+<text x="48" y="90" font-size="16" fill="#475569">같은 버전을 그대로 옮기고, 바뀌는 것은 Parameter Context뿐이어야 한다</text>
+<rect x="40" y="150" width="285" height="230" rx="12" fill="#FDF0E7" stroke="#E36B1A" stroke-width="1.5"/>
+<text x="182.5" y="239.5" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">1. 개발</text>
+<text x="182.5" y="263.5" font-size="15" fill="#475569" text-anchor="middle">흐름 수정</text>
+<text x="182.5" y="285.5" font-size="15" fill="#475569" text-anchor="middle">Show Local Changes</text>
+<text x="182.5" y="307.5" font-size="15" fill="#475569" text-anchor="middle">Commit (v3)</text>
+<line x1="325" y1="265" x2="343" y2="265" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="345" y="150" width="285" height="230" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="487.5" y="239.5" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">2. 검증(stage)</text>
+<text x="487.5" y="263.5" font-size="15" fill="#475569" text-anchor="middle">Change Version → v3</text>
+<text x="487.5" y="285.5" font-size="15" fill="#475569" text-anchor="middle">stage의 orders 컨텍스트</text>
+<text x="487.5" y="307.5" font-size="15" fill="#475569" text-anchor="middle">테스트 데이터 · psql 확인</text>
+<line x1="630" y1="265" x2="648" y2="265" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="650" y="150" width="285" height="230" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="792.5" y="239.5" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">3. 운영 반영</text>
+<text x="792.5" y="263.5" font-size="15" fill="#475569" text-anchor="middle">PG Stop · 큐 비우기</text>
+<text x="792.5" y="285.5" font-size="15" fill="#475569" text-anchor="middle">Change Version → v3</text>
+<text x="792.5" y="307.5" font-size="15" fill="#475569" text-anchor="middle">Start · 상태 확인</text>
+<line x1="935" y1="265" x2="953" y2="265" stroke="#B91C1C" stroke-width="3" marker-end="url(#ahr)"/>
+<rect x="955" y="150" width="285" height="230" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="1097.5" y="239.5" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">4. 문제 시</text>
+<text x="1097.5" y="263.5" font-size="15" fill="#475569" text-anchor="middle">Change Version → v2</text>
+<text x="1097.5" y="285.5" font-size="15" fill="#475569" text-anchor="middle">(이전 버전으로 되돌림)</text>
+<text x="1097.5" y="307.5" font-size="15" fill="#475569" text-anchor="middle">dead-letter 재처리</text>
+
+<rect x="40" y="420" width="590" height="220" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="335" y="448" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">승격 전에 확인</text>
+<text x="335" y="471" font-size="14" fill="#475569" text-anchor="middle">같은 이름의 Parameter Context가 각 환경에 있는가</text>
+<text x="335" y="492" font-size="14" fill="#475569" text-anchor="middle">sensitive 값(비밀번호)을 대상 환경에 입력했는가</text>
+<text x="335" y="513" font-size="14" fill="#475569" text-anchor="middle">Controller Service가 Enabled인가</text>
+<text x="335" y="534" font-size="14" fill="#475569" text-anchor="middle">외부 Controller Service 참조가 없는가</text>
+<rect x="650" y="420" width="590" height="220" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="945" y="448" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">하지 말 것</text>
+<text x="945" y="471" font-size="14" fill="#475569" text-anchor="middle">운영 캔버스에서 직접 고치기 (Local Changes 발생)</text>
+<text x="945" y="492" font-size="14" fill="#475569" text-anchor="middle">환경마다 다른 값을 흐름 안에 하드코딩</text>
+<text x="945" y="513" font-size="14" fill="#475569" text-anchor="middle">Template 찾기 — NiFi 2.x에는 없다</text>
+<text x="945" y="534" font-size="14" fill="#475569" text-anchor="middle">flow.json.gz 파일을 다른 환경에 그대로 복사</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">승격</text>
+<line x1="156" y1="685" x2="190" y2="685" stroke="#B91C1C" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="200" y="690" font-size="14" fill="#475569">되돌리기</text>
+</svg>

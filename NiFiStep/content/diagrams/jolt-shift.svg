@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Jolt default와 shift로 API 응답을 표 열 모양으로 바꾸는 과정</title>
+<desc id="desc">입력 JSON은 page, nextPage, items 배열을 가지며 각 상품은 productId, title, pricing.amount, category를 가진다. default 연산이 category가 없는 상품에 uncategorized를 채우고, shift 연산이 items 배열의 각 원소를 최상위 배열로 꺼내며 productId를 id, title을 name, pricing.amount를 price, category를 category로 옮긴다. page와 nextPage는 spec에 없으므로 버려진다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">Jolt: default로 빈 값을 채우고, shift로 자리를 옮긴다</text>
+<text x="48" y="90" font-size="16" fill="#475569">spec은 &quot;입력의 이 위치 → 출력의 저 위치&quot; 지도다. spec에 없는 필드는 버려진다</text>
+<rect x="40" y="120" width="360" height="500" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="150" font-size="16" font-weight="700" fill="#475569">입력 (응답 본문)</text>
+<text x="60" y="175" font-size="14" fill="#0F172A">{</text>
+<text x="60" y="205" font-size="14" fill="#0F172A">  &quot;page&quot;: 1, &quot;nextPage&quot;: 2,</text>
+<text x="60" y="235" font-size="14" fill="#0F172A">  &quot;items&quot;: [</text>
+<text x="60" y="265" font-size="14" fill="#0F172A">    { &quot;productId&quot;: 101,</text>
+<text x="60" y="295" font-size="14" fill="#0F172A">      &quot;title&quot;: &quot;무선 마우스&quot;,</text>
+<text x="60" y="325" font-size="14" fill="#0F172A">      &quot;pricing&quot;: { &quot;amount&quot;: 19900,</text>
+<text x="60" y="355" font-size="14" fill="#0F172A">                   &quot;currency&quot;: &quot;KRW&quot; },</text>
+<text x="60" y="385" font-size="14" fill="#0F172A">      &quot;category&quot;: &quot;accessory&quot; },</text>
+<text x="60" y="415" font-size="14" fill="#0F172A">    { &quot;productId&quot;: 104,</text>
+<text x="60" y="445" font-size="14" fill="#0F172A">      &quot;title&quot;: &quot;모니터 받침대&quot;,</text>
+<text x="60" y="475" font-size="14" fill="#0F172A">      &quot;pricing&quot;: { &quot;amount&quot;: 32000 } }</text>
+<text x="60" y="505" font-size="14" fill="#0F172A">  ]</text>
+<text x="60" y="535" font-size="14" fill="#0F172A">}</text>
+<line x1="400" y1="370" x2="448" y2="370" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="450" y="120" width="380" height="500" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="468" y="150" font-size="16" font-weight="700" fill="#E36B1A">spec (Chain)</text>
+<rect x="470" y="165" width="340" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="214.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">1. default</text>
+<text x="640" y="237.5" font-size="14" fill="#475569" text-anchor="middle">items[] 의 각 원소(*)에</text>
+<text x="640" y="258.5" font-size="14" fill="#475569" text-anchor="middle">category가 없으면</text>
+<text x="640" y="279.5" font-size="14" fill="#475569" text-anchor="middle">&quot;uncategorized&quot;</text>
+<line x1="640" y1="315" x2="640" y2="338" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="470" y="340" width="340" height="260" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="413" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">2. shift</text>
+<text x="640" y="436" font-size="14" fill="#475569" text-anchor="middle">items.*.productId → [&amp;1].id</text>
+<text x="640" y="457" font-size="14" fill="#475569" text-anchor="middle">items.*.title → [&amp;1].name</text>
+<text x="640" y="478" font-size="14" fill="#475569" text-anchor="middle">items.*.pricing.amount</text>
+<text x="640" y="499" font-size="14" fill="#475569" text-anchor="middle">      → [&amp;2].price</text>
+<text x="640" y="520" font-size="14" fill="#475569" text-anchor="middle">items.*.category → [&amp;1].category</text>
+<text x="640" y="541" font-size="14" fill="#475569" text-anchor="middle">(page·nextPage·currency 버림)</text>
+<line x1="830" y1="370" x2="878" y2="370" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="880" y="120" width="360" height="500" rx="16" fill="#F3FBF8" stroke="#9FDCC4" stroke-width="1.5"/>
+<text x="898" y="150" font-size="16" font-weight="700" fill="#047857">출력 (표 한 행 = 객체 하나)</text>
+<text x="900" y="175" font-size="14" fill="#0F172A">[</text>
+<text x="900" y="205" font-size="14" fill="#0F172A">  { &quot;id&quot;: 101,</text>
+<text x="900" y="235" font-size="14" fill="#0F172A">    &quot;name&quot;: &quot;무선 마우스&quot;,</text>
+<text x="900" y="265" font-size="14" fill="#0F172A">    &quot;price&quot;: 19900,</text>
+<text x="900" y="295" font-size="14" fill="#0F172A">    &quot;category&quot;: &quot;accessory&quot; },</text>
+<text x="900" y="325" font-size="14" fill="#0F172A">  { &quot;id&quot;: 104,</text>
+<text x="900" y="355" font-size="14" fill="#0F172A">    &quot;name&quot;: &quot;모니터 받침대&quot;,</text>
+<text x="900" y="385" font-size="14" fill="#0F172A">    &quot;price&quot;: 32000,</text>
+<text x="900" y="415" font-size="14" fill="#0F172A">    &quot;category&quot;: &quot;uncategorized&quot; }</text>
+<text x="900" y="445" font-size="14" fill="#0F172A">]</text>
+<text x="640" y="655" font-size="14" fill="#475569" text-anchor="middle">&amp;1 = 한 단계 위에서 *에 맞은 값(배열 번호), &amp;2 = 두 단계 위. 번호를 유지해야 같은 상품의 필드가 한 객체로 모인다</text>
+</svg>

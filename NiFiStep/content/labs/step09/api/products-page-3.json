@@ -1,0 +1,10 @@
+{
+  "page": 3,
+  "pageSize": 4,
+  "totalPages": 3,
+  "nextPage": null,
+  "items": [
+    { "productId": 109, "title": "무선 헤드셋", "pricing": { "amount": 120000, "currency": "KRW" }, "category": "audio", "stock": 40 },
+    { "productId": 110, "title": "블루투스 스피커", "pricing": { "amount": 75000, "currency": "KRW" }, "category": "audio", "stock": 33 }
+  ]
+}

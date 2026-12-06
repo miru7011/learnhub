@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc" font-family="'Pretendard','Noto Sans KR',system-ui,sans-serif">
+<title id="title">Maximum-value Columns 상태로 증분 조회가 진행되는 과정</title>
+<desc id="desc">첫 실행에는 상태가 없으므로 src.orders 전체 50행을 읽고 updated_at 최대값을 상태에 저장한다. 두 번째 실행에서는 WHERE updated_at &gt; 저장값 조건으로 새로 넣은 2행과 수정한 1행, 모두 3행만 읽고 상태를 새 최대값으로 바꾼다. 세 번째 실행에서는 바뀐 행이 없어 0행을 읽고 FlowFile을 만들지 않는다. Clear State를 누르면 다시 처음부터 읽는다.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E36B1A"/></marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="58" font-size="28" font-weight="700" fill="#0F172A">증분 조회: 상태에 남긴 최대값이 다음 실행의 WHERE가 된다</text>
+<text x="48" y="90" font-size="16" fill="#475569">QueryDatabaseTableRecord는 실행할 때마다 상태를 읽고, 끝나면 새 최대값을 저장한다</text>
+<rect x="40" y="130" width="380" height="400" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="58" y="160" font-size="16" font-weight="700" fill="#475569">1회차</text>
+<rect x="60" y="180" width="340" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="210" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">읽기 전 상태</text>
+<text x="230" y="233" font-size="14" fill="#475569" text-anchor="middle">상태 없음</text>
+<line x1="230" y1="250" x2="230" y2="278" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="280" width="340" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="230" y="310.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">실행되는 SQL</text>
+<text x="230" y="332.5" font-size="13" fill="#475569" text-anchor="middle">SELECT … FROM src.orders</text>
+<line x1="230" y1="350" x2="230" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="380" width="340" height="60" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="230" y="405" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">결과</text>
+<text x="230" y="428" font-size="14" fill="#475569" text-anchor="middle">50행 → FlowFile 1개</text>
+<line x1="230" y1="440" x2="230" y2="458" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="460" width="340" height="56" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="230" y="483" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">저장되는 상태</text>
+<text x="230" y="505" font-size="13" fill="#475569" text-anchor="middle">T1 (시드의 최댓값)</text>
+<line x1="422" y1="330" x2="448" y2="330" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="450" y="130" width="380" height="400" rx="16" fill="#FFF8F3" stroke="#F3B98F" stroke-width="1.5"/>
+<text x="468" y="160" font-size="16" font-weight="700" fill="#E36B1A">2회차</text>
+<rect x="470" y="180" width="340" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="210" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">읽기 전 상태</text>
+<text x="640" y="233" font-size="14" fill="#475569" text-anchor="middle">updated_at = T1</text>
+<line x1="640" y1="250" x2="640" y2="278" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="470" y="280" width="340" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="640" y="310.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">실행되는 SQL</text>
+<text x="640" y="332.5" font-size="13" fill="#475569" text-anchor="middle">… WHERE updated_at &gt; T1</text>
+<line x1="640" y1="350" x2="640" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="470" y="380" width="340" height="60" rx="12" fill="#E7F8F1" stroke="#10B981" stroke-width="1.5"/>
+<text x="640" y="405" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">결과</text>
+<text x="640" y="428" font-size="14" fill="#475569" text-anchor="middle">3행 (새 2 + 수정 1)</text>
+<line x1="640" y1="440" x2="640" y2="458" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="470" y="460" width="340" height="56" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="640" y="483" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">저장되는 상태</text>
+<text x="640" y="505" font-size="13" fill="#475569" text-anchor="middle">T2</text>
+<line x1="832" y1="330" x2="858" y2="330" stroke="#10B981" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="860" y="130" width="380" height="400" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="878" y="160" font-size="16" font-weight="700" fill="#475569">3회차</text>
+<rect x="880" y="180" width="340" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="210" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">읽기 전 상태</text>
+<text x="1050" y="233" font-size="14" fill="#475569" text-anchor="middle">updated_at = T2</text>
+<line x1="1050" y1="250" x2="1050" y2="278" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="280" width="340" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="310.5" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">실행되는 SQL</text>
+<text x="1050" y="332.5" font-size="13" fill="#475569" text-anchor="middle">… WHERE updated_at &gt; T2</text>
+<line x1="1050" y1="350" x2="1050" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="380" width="340" height="60" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="1050" y="405" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">결과</text>
+<text x="1050" y="428" font-size="14" fill="#475569" text-anchor="middle">0행 → 출력 없음</text>
+<line x1="1050" y1="440" x2="1050" y2="458" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="460" width="340" height="56" rx="12" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="1050" y="483" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">저장되는 상태</text>
+<text x="1050" y="505" font-size="13" fill="#475569" text-anchor="middle">T2 (그대로)</text>
+
+<rect x="40" y="560" width="1200" height="90" rx="12" fill="#FDECEC" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="640" y="600.5" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">상태를 지우면 처음부터 (View State → Clear State)</text>
+<text x="640" y="623.5" font-size="14" fill="#475569" text-anchor="middle">Processor를 멈춘 뒤 우클릭 → View State에서 저장값 확인 · Clear State로 삭제 → 다음 실행은 전체 50행을 다시 읽는다 (대상이 UPSERT면 안전)</text>
+<line x1="48" y1="685" x2="82" y2="685" stroke="#10B981" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="92" y="690" font-size="14" fill="#475569">다음 실행</text>
+<rect x="188.2" y="674" width="30" height="20" rx="5" fill="#FEF3E2" stroke="#B45309" stroke-width="1.5"/>
+<text x="232.2" y="690" font-size="14" fill="#475569">상태(State) 저장소</text>
+</svg>
